@@ -1,0 +1,37 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { getAllProspectSlugs, getProspectBySlug } from "@/data/prospects";
+import { TradeSiteRenderer } from "@/components/themes/TradeSiteRenderer";
+
+interface PreviewPageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  return getAllProspectSlugs().map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PreviewPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const config = getProspectBySlug(slug);
+  if (!config) {
+    return { title: "Preview Not Found" };
+  }
+  return {
+    title: `${config.businessName} — ${config.city}, ${config.state}`,
+    description: config.heroSubheadline,
+  };
+}
+
+export default async function PreviewPage({ params }: PreviewPageProps) {
+  const { slug } = await params;
+  const config = getProspectBySlug(slug);
+
+  if (!config) {
+    notFound();
+  }
+
+  return <TradeSiteRenderer config={config} />;
+}

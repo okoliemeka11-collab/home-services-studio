@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+:root {
+  --studio-bg: #f9f8f6;
+  --studio-surface: #f2efea;
+  --studio-ink: #141c18;
+  --studio-muted: #5c6560;
+  --studio-line: #e6e1d8;
+  --studio-accent: #b85028;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--studio-bg);
+  color: var(--studio-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Halaska-inspired dual-arrow sliding pill CTA */
+.studio-pill-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--studio-ink);
+  color: #ffffff;
+  font-weight: 500;
+  transition: transform 0.62s cubic-bezier(0.2, 1, 0.25, 1),
+    background-color 0.25s ease;
+}
+
+.studio-pill-cta:hover {
+  transform: scaleY(0.96);
+  background-color: #24312b;
+}
+
+.studio-pill-cta:active {
+  transform: scaleY(0.93) translateX(2px);
+}
+
+.studio-pill-cta .cta-inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.studio-pill-cta .cta-arrow-in {
+  position: absolute;
+  left: -20px;
+  opacity: 0;
+  transform: translate3d(-8px, 0, 0);
+  transition: transform 0.62s cubic-bezier(0.2, 1, 0.25, 1), opacity 0.35s ease;
+}
+
+.studio-pill-cta .cta-copy,
+.studio-pill-cta .cta-arrow-out {
+  transition: transform 0.62s cubic-bezier(0.2, 1, 0.25, 1), opacity 0.35s ease;
+}
+
+.studio-pill-cta:hover .cta-arrow-in {
+  opacity: 1;
+  transform: translate3d(20px, 0, 0);
+}
+
+.studio-pill-cta:hover .cta-copy {
+  transform: translate3d(18px, 0, 0);
+}
+
+.studio-pill-cta:hover .cta-arrow-out {
+  opacity: 0;
+  transform: translate3d(22px, 0, 0);
+}
+
+/* Edge-faded horizontal work strip */
+.studio-strip-mask {
+  scrollbar-width: none;
+}
+.studio-strip-mask::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .studio-strip-mask {
+    mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 calc(100% - 40px),
+      transparent 100%
+    );
+  }
+}
+
+.hanging-quote {
+  text-indent: -0.4em;
+}

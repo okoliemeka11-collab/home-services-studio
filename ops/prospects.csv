@@ -1,0 +1,4 @@
+slug,business_name,trade,city,state,current_url,mobile_flaw,contact_email,fb_ig_url,preview_url,channel,status,sent_date,followup_date,notes
+demo-plumbing,Red River Plumbing & Drain,plumbing,Austin,TX,,,demo,,/preview/demo-plumbing,demo,live,,,Flagship plumbing demo
+demo-roofing,Front Range Roofing & Exterior,roofing,Denver,CO,,,demo,,/preview/demo-roofing,demo,live,,,Flagship roofing demo
+demo-hvac,Summit Air & Heating,hvac,Phoenix,AZ,,,demo,,/preview/demo-hvac,demo,live,,,Flagship HVAC demo
