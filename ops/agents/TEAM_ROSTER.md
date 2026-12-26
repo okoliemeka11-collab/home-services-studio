@@ -1,55 +1,50 @@
-# 6-Agent Reference-to-Polish AI Team Roster
+# 6-Agent Reference-to-Polish AI Team Roster (Zero-Slop Quality Contract)
 
-This studio operates on a 6-agent assembly line inside Antigravity Ultra. Each agent owns one stage of the workflow so you never get stuck debugging, writing cold emails from scratch, or fixing mobile bugs manually.
+This studio operates on a strict, high-craft 6-agent assembly line inside Antigravity Ultra. **Generic shared templates and AI slop are permanently banned.**
 
 ---
 
-## Agent 1: Conversion Strategist
+## The Permanent Zero-Slop Quality Contract
+
+1. **Mandatory Human Reference Gate (Agent 2):** Before Agent 4 writes a single line of code, Agent 2 scouts **2–3 live Awwwards SOTD / Framer Award / \$50M+ market-leader websites**, captures real screenshots, and waits for **Emeka to pick the winner**.
+2. **Zero Shared Cookie-Cutter Templates:** Every flagship build (Studio `/`, Plumbing, Roofing, HVAC) is its own **independent, bespoke design** faithfully cloned from its own approved reference—never one skeleton with swapped hex codes.
+3. **Mandatory \$10k Frontend Craft (Agent 4):** Every flagship build includes:
+   - Full motion & scroll choreography (`framer-motion` + `lenis` smooth scroll, masked line reveals, subtle parallax, kinetic hover states)
+   - **3–5 bespoke AI-generated editorial photos** per site (never a single lonely hero image)
+   - Tasteful atmospheric/WebGL/canvas depth where the approved reference uses it
+   - Trade-specific interactive tools (e.g., Payback Calculator, interactive quote/estimate flows, mode toggles)
+4. **Brutal Creative Director QA Gate (Agent 5):** Agent 5 compares screenshots of our build **side-by-side against the approved Reference screenshot** and scores ruthlessly out of 10 on:
+   - **Visual Craft**
+   - **Motion & Micro-Interactions**
+   - **Reference Fidelity**
+   - **Anti-Slop Originality**
+   If **ANY** dimension scores `< 9/10` or any desktop (`1440×900`) / mobile (`390×844`) bug exists, Agent 5 triggers automatic polish rounds (minimum 2 if below threshold) until ALL 4 dimensions score **≥ 9/10**.
+5. **1-at-a-Time 10/10 Sequence:** Lock in 10/10 quality on the Studio site (`/`) first, then run the exact same Reference Gate → Bespoke Build → 9+/10 QA loop for Plumbing, Roofing, and HVAC.
+
+---
+
+## Agent Roles
+
+### Agent 1: Conversion Strategist
 * **Tools:** `browser`, `search_web`
-* **Job:** Inspect a prospect's current website + Google reviews and output a concise **Conversion Brief**:
-  1. Primary customer action (e.g., emergency click-to-call for plumbers vs. free inspection form for roofers).
-  2. Top 2 real mobile/UX flaws on their current site (used in Email #1).
-  3. Core services, service areas, years in business, rating/review count, and 3 authentic customer review snippets.
+* **Job:** Audit the prospect's current website + Google reviews and output a **Conversion Brief**: primary action (emergency click-to-call vs. written estimate), top 2 real mobile/UX flaws, services, areas, license numbers, rating/review count, and authentic homeowner review quotes.
 
-## Agent 2: Reference Scout
+### Agent 2: Reference Scout
 * **Tools:** `search_web`, `browser`
-* **Job:** Pick a high-craft boutique website reference that matches the Conversion Brief and extract its **Design DNA**:
-  * Layout rhythm, typography pairing, color contrast rules, card/CTA hierarchy, and trust-bar placement.
-  * **Guardrail:** Never recommend slow gimmicks (audio splash gates, heavy 3D canvases, auto-playing videos) for local trade client sites—speed and instant mobile clarity always win.
+* **Job:** Scout **2–3 live Awwwards SOTD / Framer / \$50M+ market-leader sites** matching the Conversion Brief. Capture Desktop `1440×900` screenshots, extract each site's exact **Design DNA** (grid columns, typography pairing, palette, motion choreography, signature components), and present them side-by-side for Emeka to pick the winner.
 
-## Agent 3: Brand & Visual Director
+### Agent 3: Brand & Visual Director
 * **Tools:** `image-generator`
-* **Job:** Translate the Design DNA into a distinct brand identity for the prospect:
-  * Trade-matched `primaryColor` + `accentColor` (ensuring WCAG AA contrast).
-  * Choose `themeVariant` (`"bold-trade" | "editorial-warm" | "clean-modern"`).
-  * Generate a bespoke 16:9 hero photograph saved to `public/previews/<slug>-hero.jpg` (zero text, zero watermarks, authentic US residential look).
+* **Job:** Translate the approved reference into a bespoke brand identity: custom color system, editorial font pairing, trade-authentic copy, and **3–5 custom AI-generated photographs** (hero, interior/detail, project bento shots—zero text, zero watermarks, zero generic stock vibe).
 
-## Agent 4: Lead Frontend Builder
+### Agent 4: Lead Frontend Builder
 * **Tools:** Terminal, Files, `gh` CLI
-* **Job:**
-  1. Create `src/data/prospects/<slug>.ts` conforming to `ProspectSiteConfig` and register it in `src/data/prospects/index.ts`.
-  2. Run `npm run typecheck` and `npm run build` — zero errors allowed.
-  3. Push to GitHub (`okoliemeka11-collab/home-services-studio`) so Vercel auto-deploys `/preview/<slug>`.
-  4. When a client pays, run `npm run export-client -- <slug>` to generate their standalone repo.
+* **Job:** Build an **independent, bespoke Next.js implementation** matching the approved reference's layout geometry, negative space, typography scale, `framer-motion` / `lenis` choreography, and interactive tools. Pass `npm run typecheck` and `npm run build` with zero errors before handing off to Agent 5.
 
-## Agent 5: Visual Critique & Polish Agent
-* **Tools:** `browser`
-* **Job:** Replace manual follow-up tweaking prompts with an automated QA loop:
-  1. Open `/preview/<slug>` at **Desktop (`1440×900`)** and **Mobile (`390×844`)**.
-  2. Check for horizontal overflow, text clipping, overlapping buttons, broken images, contrast issues, and console errors.
-  3. Test the `tel:` button and submit the Preview Mode quote form.
-  4. If anything is off, send concrete fix tickets back to Agent 4 until 100% clean.
+### Agent 5: Brutal Creative Director QA
+* **Tools:** `browser`, `read_file`
+* **Job:** Read the approved reference screenshot via `read_file`, inspect our live build across Desktop (`1440×900`) and Mobile (`390×844`), verify interactive flows and zero console/network errors, and issue a ruthless 4-part `/10` scorecard. Loop polish fixes back to Agent 4 until **every dimension is ≥ 9/10** with zero visual defects.
 
-## Agent 6: Prospector & Async Outreach Closer
+### Agent 6: Prospector & Async Outreach Closer
 * **Tools:** `search_web`, `gmail` CLI
-* **Job:**
-  1. Shortlist US trade businesses with **20+ Google reviews** and visibly outdated/non-mobile websites into `ops/prospects.csv`.
-  2. Stage **Permission-First, zero-link** Email #1 drafts (<55 words) in `okoli.emeka11@gmail.com` Drafts (never auto-send; max 5–8/day).
-  3. Prepare Facebook/Instagram DM variants and Day-3 follow-up bumps.
-  4. When a prospect replies *"Sure!"*, draft Email #2 with their live Vercel preview URL + transparent **\$450 + \$49/mo** terms.
-
----
-
-## Quick Prompt to Spin Up a New Client Preview
-When a prospect replies *"Sure, send it over"*, paste this into Antigravity:
-> *"Run the 6-Agent pipeline for [Business Name] in [City, State] ([Current URL]). Create their preview at `/preview/<slug>`, generate a custom hero photo, run `npm run build` + Desktop/Mobile browser QA, push to GitHub/Vercel, and stage Email #2 in my Gmail Drafts."*
+* **Job:** Shortlist US trade businesses with **20+ Google reviews** and weak mobile sites into `ops/prospects.csv`. Stage **Permission-First, zero-link** Email #1 drafts (<55 words) in `okoli.emeka11@gmail.com` Drafts (max 5–8/day, never auto-send), FB/IG DM variants, Day-3 bumps, and Email #2 preview delivery once they reply *"Sure!"*.

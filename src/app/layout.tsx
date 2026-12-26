@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-geist",
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -14,16 +23,10 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Emeka Okoli — Websites for US Home Service Businesses",
+  title: "Emeka Okoli — Architectural Web Design for US Home Services",
   description:
-    "Fast, mobile-first website makeovers for US plumbers, roofers, HVAC, and home service contractors. $450 flat setup + $49/mo care plan. 100% async over email.",
+    "Bespoke, high-converting websites for US plumbers, roofers, HVAC, and home service contractors. $450 flat setup + $49/mo care plan. 100% async over email.",
 };
 
 export default function RootLayout({
@@ -34,9 +37,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${geistMono.variable} ${fraunces.variable}`}
+      className={`${cormorant.variable} ${jakarta.variable} ${geistMono.variable}`}
     >
-      <body className="font-sans antialiased overflow-x-hidden">{children}</body>
+      <body className="font-sans antialiased overflow-x-hidden bg-[#FAF9F6] text-[#1B1714]">
+        {children}
+      </body>
     </html>
   );
 }

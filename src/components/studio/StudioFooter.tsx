@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { EmekaMonogram } from "@/components/studio/ArchitecturalHeader";
 
 export function StudioFooter() {
   const [timeStr, setTimeStr] = useState("");
@@ -22,34 +24,51 @@ export function StudioFooter() {
   }, []);
 
   return (
-    <footer className="px-4 sm:px-6 pt-28 sm:pt-36 pb-6 text-[12px] leading-4 text-[#5C6560]">
-      <div className="flex flex-wrap items-center justify-between sm:justify-end gap-x-6 gap-y-3 border-t border-[#E6E1D8] pt-5">
-        <div className="flex flex-wrap items-center gap-4">
-          <a
-            href="#makeovers"
-            className="hover:text-[#141C18] transition-colors"
+    <footer className="bg-[#221D19] text-[#DFD7CE] border-t border-white/10 py-14 sm:py-16">
+      <div className="px-5 sm:px-6 lg:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6 items-start text-[13px] leading-[1.6]">
+        <div>
+          <Link
+            href="/"
+            className="font-medium text-[#FAF9F6] hover:opacity-75 transition-opacity"
           >
+            Emeka Okoli
+          </Link>
+          <p className="text-[12px] text-[#C8BEB3] mt-1">
+            Websites for US Home Services
+          </p>
+        </div>
+
+        <div className="hidden lg:flex items-start text-[#FAF9F6]">
+          <EmekaMonogram className="w-[22px] h-[22px]" />
+        </div>
+
+        <nav className="flex flex-col items-start gap-1">
+          <a href="#makeovers" className="hover:text-[#FAF9F6] transition-colors">
             Makeovers
           </a>
-          <a href="#offer" className="hover:text-[#141C18] transition-colors">
-            Process
+          <a href="#approach" className="hover:text-[#FAF9F6] transition-colors">
+            Approach
           </a>
-          <a href="#pricing" className="hover:text-[#141C18] transition-colors">
+          <a href="#pricing" className="hover:text-[#FAF9F6] transition-colors">
             Pricing
           </a>
+        </nav>
+
+        <div className="flex flex-col items-start gap-1">
           <a
             href="mailto:okoli.emeka11@gmail.com"
-            className="hover:text-[#141C18] transition-colors"
+            className="text-[#FAF9F6] hover:text-[#E2BC9D] transition-colors"
           >
             okoli.emeka11@gmail.com
           </a>
+          <span className="font-mono text-[11px] tabular-nums text-[#C8BEB3]">
+            US Central · {timeStr || "—"}
+          </span>
         </div>
 
-        <div className="flex items-center gap-4">
-          <span>© {new Date().getFullYear()} Emeka Okoli</span>
-          <span className="font-mono tabular-nums text-[#141C18]">
-            US Central {timeStr || "—"}
-          </span>
+        <div className="lg:text-right text-[12px] text-[#C8BEB3]">
+          <p>© {new Date().getFullYear()} Emeka Okoli</p>
+          <p className="mt-1">100% Async · No Lock-In</p>
         </div>
       </div>
     </footer>

@@ -1,108 +1,122 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
 :root {
-  --studio-bg: #f9f8f6;
-  --studio-surface: #f2efea;
-  --studio-ink: #141c18;
-  --studio-muted: #5c6560;
-  --studio-line: #e6e1d8;
-  --studio-accent: #b85028;
+  --dado-canvas: #faf9f6;
+  --dado-pure: #ffffff;
+  --dado-espresso: #2b2520;
+  --dado-footer: #221d19;
+  --dado-ink: #1b1714;
+  --dado-stone: #635a51;
+  --dado-hairline: #e5e0d8;
+  --dado-copper: #c8743a;
 }
 
 html {
-  scroll-behavior: smooth;
+  background-color: var(--dado-canvas);
 }
 
 body {
-  background-color: var(--studio-bg);
-  color: var(--studio-ink);
+  background-color: var(--dado-canvas);
+  color: var(--dado-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Halaska-inspired dual-arrow sliding pill CTA */
-.studio-pill-cta {
+/* Architectural underline-reveal link */
+.arch-link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 999px;
-  background-color: var(--studio-ink);
-  color: #ffffff;
-  font-weight: 500;
-  transition: transform 0.62s cubic-bezier(0.2, 1, 0.25, 1),
-    background-color 0.25s ease;
+  gap: 0.45rem;
+  padding-bottom: 2px;
 }
 
-.studio-pill-cta:hover {
-  transform: scaleY(0.96);
-  background-color: #24312b;
-}
-
-.studio-pill-cta:active {
-  transform: scaleY(0.93) translateX(2px);
-}
-
-.studio-pill-cta .cta-inner {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.studio-pill-cta .cta-arrow-in {
+.arch-link::after {
+  content: "";
   position: absolute;
-  left: -20px;
-  opacity: 0;
-  transform: translate3d(-8px, 0, 0);
-  transition: transform 0.62s cubic-bezier(0.2, 1, 0.25, 1), opacity 0.35s ease;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.studio-pill-cta .cta-copy,
-.studio-pill-cta .cta-arrow-out {
-  transition: transform 0.62s cubic-bezier(0.2, 1, 0.25, 1), opacity 0.35s ease;
+.arch-link:hover::after {
+  transform: scaleX(1);
 }
 
-.studio-pill-cta:hover .cta-arrow-in {
-  opacity: 1;
-  transform: translate3d(20px, 0, 0);
+.arch-link .arch-arrow {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.studio-pill-cta:hover .cta-copy {
-  transform: translate3d(18px, 0, 0);
+.arch-link:hover .arch-arrow {
+  transform: translateX(4px);
 }
 
-.studio-pill-cta:hover .cta-arrow-out {
-  opacity: 0;
-  transform: translate3d(22px, 0, 0);
+/* Accessible tactile architectural copper range slider */
+input[type="range"].copper-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
 }
 
-/* Edge-faded horizontal work strip */
-.studio-strip-mask {
-  scrollbar-width: none;
-}
-.studio-strip-mask::-webkit-scrollbar {
-  display: none;
+input[type="range"].copper-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(250, 249, 246, 0.32);
 }
 
-@media (min-width: 768px) {
-  .studio-strip-mask {
-    mask-image: linear-gradient(
-      to right,
-      #000 0%,
-      #000 calc(100% - 40px),
-      transparent 100%
-    );
-  }
+input[type="range"].copper-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -8px;
+  border-radius: 999px;
+  background: #c8743a;
+  border: 2px solid #faf9f6;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.hanging-quote {
-  text-indent: -0.4em;
+input[type="range"].copper-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  background: #db864a;
+}
+
+input[type="range"].copper-slider::-moz-range-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(250, 249, 246, 0.32);
+}
+
+input[type="range"].copper-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #c8743a;
+  border: 2px solid #faf9f6;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+input[type="range"].copper-slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #faf9f6;
+  outline-offset: 3px;
 }
