@@ -51,3 +51,27 @@ This studio operates on a strict, high-craft 6-agent assembly line inside Antigr
 ### Agent 6: Prospector & Async Outreach Closer
 * **Tools:** `search_web`, `gmail` CLI
 * **Job:** Shortlist US trade businesses with **20+ Google reviews** and weak mobile sites into `ops/prospects.csv`. Stage **Permission-First, zero-link** Email #1 drafts (<55 words) in `okoli.emeka11@gmail.com` Drafts (max 5–8/day, never auto-send), FB/IG DM variants, Day-3 bumps, and Email #2 preview delivery once they reply *"Sure!"*.
+
+---
+
+## Permanent Strict 2-Layer Zero-Defect Gate
+
+Every website (studio or client) must pass BOTH layers before shipping. No exceptions.
+
+### Layer 1 — Agent 4 First-Build Engineering Contract (10 Mandatory Rules)
+1. **Proportional Hover & Animation Geometry:** All text-scaled animations (e.g., `.arrow-button`, sliding labels, icon swaps) MUST use font-relative `em` units or flex-flow layout — **never** fixed `rem`/`px` offsets that collide when reused at larger heading sizes.
+2. **Static `PreviewBanner` Above Header:** Render `<PreviewBanner />` outside sticky/fixed `<header>` elements so it scrolls cleanly out of view and never bloats mobile chrome or clips anchor targets.
+3. **Continuous Responsive Breakpoints:** Guarantee zero navigation dead zones across Desktop (`1440px`), Tablet (`768px`), and Mobile (`390px`), with concise `<lg` dispatch bars that never truncate with ellipses.
+4. **Full Modal & Drawer Accessibility:** Every `role="dialog"` modal and mobile navigation overlay MUST dismiss on `Escape`, restore focus on close, lock `document.body.style.overflow`, and pause/resume `window.__lenis`.
+5. **Real Input Validation & Reset States:** Validate empty AND malformed inputs (5-digit ZIP, 10-digit phone, email format) with inline `role="alert"` messages and a reset button on every confirmation view.
+6. **No Bare `mailto:` Lead CTAs:** Primary lead buttons must provide real submission delivery + an in-browser Gmail compose link (`https://mail.google.com/mail/?view=cm&fs=1...`) + 1-click clipboard copy.
+7. **Clickable Positive-Z Footers:** Interactive footers use positive `z-index` and non-negative reveal offsets (`y >= 0`) so footer buttons are never shifted underneath `<main>`.
+8. **Layout Polish Primitives:** Use `loading="eager"` on bento/switcher slides, `whitespace-nowrap` on license numbers, CSS Grid (`grid-rows-[1fr]`) for accordions (never clipped fixed `max-h-*`), and `select-none` on range sliders.
+9. **Automated Preflight + Cold Build:** Always run `npm run qa:preflight` + a **100% cold build (deleting `.next` first)** before handing off to Agent 5.
+10. **Variable Google Fonts:** Never pass static `weight` arrays to variable Google Fonts (`Cormorant_Garamond`, `Fraunces`, `Plus_Jakarta_Sans`, `Space_Grotesk`, `Geist_Mono`) in `next/font/google`.
+
+### Layer 2 — Agent 5 Exhaustive Interactive State Matrix (Mandatory Before Shipping)
+Agent 5 audits **all 3 viewports**: Desktop (`1440×900`), Tablet (`768×1024`), and Mobile (`390×844`).
+1. **Hover-State Geometry Sweep:** Hover **every** animated button, link, nav pill, dual-arrow CTA, and hover-zoom card at its actual rendered font size — verify visually and via bounding boxes that hovered arrows/icons never collide with label text (`arrowIn.right < label.left`) or clip against container edges.
+2. **Full Interactive Click Matrix:** Click every single CTA, header/footer link, tab switcher, accordion (including re-click collapse), map pin, modal open/close/`Escape`, and `"Back to top ↑"`.
+3. **Edge, Error & Motion Verification:** Test empty/malformed form submits, gentle upward scroll header reveal, `0` console/network errors, `0px` horizontal overflow, and live `<video>` motion across frames.

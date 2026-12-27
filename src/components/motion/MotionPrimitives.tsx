@@ -342,7 +342,7 @@ export function DualArrowLink({
       <button
         type="button"
         onClick={onClick}
-        className={`arrow-button uline inline-flex items-center gap-2 font-medium cursor-pointer bg-transparent border-0 p-0 text-left ${className}`}
+        className={`arrow-button uline inline-flex items-center font-medium cursor-pointer bg-transparent border-0 p-0 text-left ${className}`}
       >
         {inner}
       </button>
@@ -353,7 +353,7 @@ export function DualArrowLink({
     <a
       href={href}
       onClick={onClick}
-      className={`arrow-button uline inline-flex items-center gap-2 font-medium cursor-pointer ${className}`}
+      className={`arrow-button uline inline-flex items-center font-medium cursor-pointer ${className}`}
     >
       {inner}
     </a>

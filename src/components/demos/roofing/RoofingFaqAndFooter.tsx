@@ -78,12 +78,12 @@ export function RoofingFaqAndFooter() {
                       type="button"
                       onClick={() => setOpenIdx(isOpen ? null : idx)}
                       aria-expanded={isOpen}
-                      className="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left cursor-pointer"
+                      className="group w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left cursor-pointer hover:text-[#C84B28] transition-colors"
                     >
-                      <span className="text-[18px] sm:text-[21px] leading-[1.3] text-[#0B0D0E]">
+                      <span className="text-[18px] sm:text-[21px] leading-[1.3] text-[#0B0D0E] group-hover:text-[#C84B28] transition-colors">
                         {item.q}
                       </span>
-                      <span className="text-[#6B6B6B] shrink-0">
+                      <span className="text-[#6B6B6B] group-hover:text-[#C84B28] transition-colors shrink-0">
                         {isOpen ? (
                           <Minus className="h-5 w-5" />
                         ) : (
@@ -151,14 +151,18 @@ export function RoofingFaqAndFooter() {
                 <div className="font-span font-bold text-[#E05D38] leading-[0.82] tracking-[-0.05em] select-none transition-all duration-500">
                   <span
                     className={`block text-[64px] sm:text-[84px] transition-transform duration-500 ${
-                      spread ? "translate-x-4 rotate-[-3deg]" : ""
+                      spread
+                        ? "translate-x-4 rotate-[-3deg]"
+                        : "group-hover:translate-x-1.5"
                     }`}
                   >
                     FR
                   </span>
                   <span
-                    className={`block text-[28px] sm:text-[34px] uppercase tracking-[0.14em] transition-transform duration-500 ${
-                      spread ? "translate-x-10 text-[#0B0D0E]" : "text-[#E05D38]/85"
+                    className={`block text-[28px] sm:text-[34px] uppercase tracking-[0.14em] transition-all duration-500 ${
+                      spread
+                        ? "translate-x-10 text-[#0B0D0E]"
+                        : "text-[#E05D38]/85 group-hover:translate-x-2 group-hover:text-[#0B0D0E]"
                     }`}
                   >
                     Roofing

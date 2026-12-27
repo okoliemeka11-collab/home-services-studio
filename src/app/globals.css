@@ -130,39 +130,53 @@ body {
 .arrow-button {
   position: relative;
   overflow: hidden;
+  gap: 0.45em;
   padding-bottom: 3px;
+}
+
+.arrow-button .arrow-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05em;
+  flex-shrink: 0;
 }
 
 .arrow-button .arrow-in {
   position: absolute;
   left: 0;
+  top: 50%;
   opacity: 0;
-  transform: translate3d(-110%, 0, 0);
+  transform: translate3d(-1.5em, -50%, 0);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
 .arrow-button .arrow-label {
   display: inline-block;
+  transform: translate3d(0, 0, 0);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .arrow-button .arrow-out {
-  display: inline-block;
+  transform: translate3d(0, 0, 0);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
-.arrow-button:hover .arrow-in {
+.arrow-button:hover .arrow-in,
+.arrow-button:focus-visible .arrow-in {
   opacity: 1;
-  transform: translate3d(0%, 0, 0);
+  transform: translate3d(0, -50%, 0);
 }
 
-.arrow-button:hover .arrow-label {
-  transform: translate3d(1.25rem, 0, 0);
+.arrow-button:hover .arrow-label,
+.arrow-button:focus-visible .arrow-label {
+  transform: translate3d(1.5em, 0, 0);
 }
 
-.arrow-button:hover .arrow-out {
+.arrow-button:hover .arrow-out,
+.arrow-button:focus-visible .arrow-out {
   opacity: 0;
-  transform: translate3d(110%, 0, 0);
+  transform: translate3d(1.5em, 0, 0);
 }
 
 .uline::after {

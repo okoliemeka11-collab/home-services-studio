@@ -157,17 +157,27 @@ export function RoofingDenverMapAndEstimator() {
                         setSelectedPin(proj.id);
                       }
                     }}
-                    className="cursor-pointer focus:outline-none"
+                    className="group cursor-pointer focus:outline-none"
                   >
+                    {/* Generous transparent hit target covering pin + label gap */}
+                    <rect x="-42" y="-44" width="84" height="62" fill="transparent" />
                     {active && (
                       <circle r="24" fill="#E05D38" opacity="0.22" />
+                    )}
+                    {!active && (
+                      <circle
+                        r="18"
+                        fill="#E05D38"
+                        opacity="0"
+                        className="transition-opacity duration-200 group-hover:opacity-15"
+                      />
                     )}
                     <circle
                       r={active ? 11 : 8}
                       fill={active ? "#E05D38" : "#0B0D0E"}
                       stroke="#FFFFFF"
                       strokeWidth="2.5"
-                      className="transition-all duration-200"
+                      className="transition-all duration-200 group-hover:fill-[#E05D38]"
                     />
                     <text
                       y={active ? -30 : -18}
@@ -409,7 +419,7 @@ export function RoofingDenverMapAndEstimator() {
                         setStepError("");
                         setStep((s) => Math.max(0, s - 1));
                       }}
-                      className="rounded-lg bg-[#EFEBE9] px-5 py-3 text-[14px] font-medium text-[#0B0D0E] disabled:opacity-40 cursor-pointer"
+                      className="rounded-lg bg-[#EFEBE9] px-5 py-3 text-[14px] font-medium text-[#0B0D0E] hover:bg-[#DCD5CE] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[#EFEBE9] transition-colors cursor-pointer"
                     >
                       ← Back
                     </button>
