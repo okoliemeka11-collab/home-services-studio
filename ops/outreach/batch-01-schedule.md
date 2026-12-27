@@ -4,45 +4,46 @@
 * **Permission-First, Zero Links in Touch #1:** Plain text, **<50 words**, lowercase customer-style subject line, real mobile bug tied to **missed calls**, *"no charge to look"* ask.
 * **Gmail Safety Cap (`$0` Upfront Mode):** Send **6 emails/day** from `okoli.emeka11@gmail.com` until Client #1 pays `$450`.
 * **Reinvestment Trigger (After Client #1):** Reinvest **`$18`** (`~$12` lookalike sending domain + `$6/mo` Google Workspace with SPF/DKIM/DMARC, warmed 14 days) to protect your personal Gmail and scale safely to **30/day**.
-* **Best Send Window (Use Gmail Schedule Send):** **Tuesday – Thursday at 7:30 AM LOCAL TIME** (before crews roll out — **avoid 10:00 AM–2:00 PM**, when owners are on active job sites):
-  * **Charlotte / Raleigh, NC:** `7:30 AM EST`
-  * **Nashville / Hendersonville, TN:** `7:30 AM CST` (`8:30 AM EST`)
+* **Best Send Window (Use Gmail Schedule Send in UK Time):** Set your UK Gmail picker so emails land at **7:30 AM US LOCAL TIME** on **Tuesday – Thursday** (before crews roll out — **avoid `3:00 PM – 8:00 PM UK`**, which is the `10:00 AM – 2:00 PM` US job-site dead zone):
+  * **Charlotte / Raleigh, NC (US Eastern, 5 hrs behind UK):** **`12:30 PM UK`** *(arrives `7:30 AM` NC)* · Backup: **`10:00 PM UK`** *(`5:00 PM` NC)*
+  * **Nashville / Hendersonville, TN (US Central, 6 hrs behind UK):** **`1:30 PM UK`** *(arrives `7:30 AM` TN)* · Backup: **`11:00 PM UK`** *(`5:00 PM` TN)*
+  * *DST Overlap Note:* During the brief ~2–3 week windows in **March & late October** when the UK and US shift clocks on different Sundays, subtract **1 hour** from your UK picker (**`11:30 AM UK`** for NC, **`12:30 PM UK`** for TN).
 
-> **How to use Schedule Send in Gmail (10 seconds per email):** Open the draft → click the little **`▾` arrow next to Send** → **Schedule send** → pick Tue/Wed/Thu at **7:30 AM** local time.
+> **How to use Schedule Send in UK Gmail (10 seconds per email):** Open the draft → click the little **`▾` arrow next to Send** → **Schedule send** → pick Tue/Wed/Thu at **`12:30 PM UK`** (NC) or **`1:30 PM UK`** (Nashville/TN).
 
 ---
 
 ## 3 Daily Gmail Draft Batches (All 18 Upgraded Drafts Ready in Gmail)
 
 ### Day 1 (Tuesday) — Highest-Impact Broken Links & Empty Heroes (6 Drafts)
-| # | Business | Email | Type | Schedule Send | Upgraded Lowercase Subject |
+| # | Business | Email | Type | Schedule Send (UK Time) | Upgraded Lowercase Subject |
 |---|---|---|---|---|---|
-| 1 | **Anthony's Air Service LLC** (Cary, NC) | `afutrell12@gmail.com` | Direct Owner | Tue `7:30 AM EST` | `broken call link on Anthonys Air mobile site` |
-| 2 | **American Heating & Cooling** (Nashville, TN) | `service@americanheatingandcooling.com` | Generic → **DM Double-Tap** | Tue `7:30 AM CST` | `under-construction banner on your mobile site` |
-| 3 | **4 Square Roofing** (Hendersonville, TN) | `support@4squareroofing.org` | Generic → **DM Double-Tap** | Tue `7:30 AM CST` | `blank hero screen on 4 Square mobile site` |
-| 4 | **Joe B. Sullivan & Sons Plumbing** (Nashville, TN) | `Info@joebsullivanandsons.com` | Generic → **DM Double-Tap** | Tue `7:30 AM CST` | `phone number not clickable on mobile` |
-| 5 | **H&S Roofing and Gutters** (Charlotte, NC) | `sales@hsroofing.com` | Generic → **DM Double-Tap** | Tue `7:30 AM EST` | `empty top box on H and S mobile site` |
-| 6 | **Oakes AC Services** (Raleigh, NC) | `info@oakesacservices.com` | Generic → **DM Double-Tap** | Tue `7:30 AM EST` | `no call button up top on Oakes AC mobile` |
+| 1 | **Anthony's Air Service LLC** (Cary, NC) | `afutrell12@gmail.com` | Direct Owner | Tue `12:30 PM UK` (`7:30 AM` NC) | `broken call link on Anthonys Air mobile site` |
+| 2 | **American Heating & Cooling** (Nashville, TN) | `service@americanheatingandcooling.com` | Generic → **DM Double-Tap** | Tue `1:30 PM UK` (`7:30 AM` TN) | `under-construction banner on your mobile site` |
+| 3 | **4 Square Roofing** (Hendersonville, TN) | `support@4squareroofing.org` | Generic → **DM Double-Tap** | Tue `1:30 PM UK` (`7:30 AM` TN) | `blank hero screen on 4 Square mobile site` |
+| 4 | **Joe B. Sullivan & Sons Plumbing** (Nashville, TN) | `Info@joebsullivanandsons.com` | Generic → **DM Double-Tap** | Tue `1:30 PM UK` (`7:30 AM` TN) | `phone number not clickable on mobile` |
+| 5 | **H&S Roofing and Gutters** (Charlotte, NC) | `sales@hsroofing.com` | Generic → **DM Double-Tap** | Tue `12:30 PM UK` (`7:30 AM` NC) | `empty top box on H and S mobile site` |
+| 6 | **Oakes AC Services** (Raleigh, NC) | `info@oakesacservices.com` | Generic → **DM Double-Tap** | Tue `12:30 PM UK` (`7:30 AM` NC) | `no call button up top on Oakes AC mobile` |
 
 ### Day 2 (Wednesday) — Popups, Broken Fonts & Staging Titles (6 Drafts)
-| # | Business | Email | Type | Schedule Send | Upgraded Lowercase Subject |
+| # | Business | Email | Type | Schedule Send (UK Time) | Upgraded Lowercase Subject |
 |---|---|---|---|---|---|
-| 7 | **Jack Ward & Sons Plumbing Co.** (Nashville, TN) | `MACLAIN@WARDP-M.COM` | Direct (Maclain) | Wed `7:30 AM CST` | `broken map on Jack Ward contact page` |
-| 8 | **Wonderful World of Plumbing** (Charlotte, NC) | `wonderfulplumber@gmail.com` | Direct Owner | Wed `7:30 AM EST` | `stuck loading spinner on mobile site` |
-| 9 | **Adam's Plumbing** (Charlotte, NC) | `adamsplumbing07@yahoo.com` | Direct Owner | Wed `7:30 AM EST` | `popup blocking Adams Plumbing mobile site` |
-| 10 | **Caryl Mechanicals** (Charlotte, NC) | `support@carylmechanicals.com` | Generic → **DM Double-Tap** | Wed `7:30 AM EST` | `chat box covering Caryl Mechanicals mobile site` |
-| 11 | **Hutson Brothers Plumbing** (Nashville, TN) | `hutsonbrothersplumbing@gmail.com` | Direct Owner | Wed `7:30 AM CST` | `staging title and missing phone on homepage` |
-| 12 | **Pine Knot Roofing** (Hendersonville, TN) | `info@pineknotroofing.com` | Generic → **DM Double-Tap** | Wed `7:30 AM CST` | `missing top image on Pine Knot mobile site` |
+| 7 | **Jack Ward & Sons Plumbing Co.** (Nashville, TN) | `MACLAIN@WARDP-M.COM` | Direct (Maclain) | Wed `1:30 PM UK` (`7:30 AM` TN) | `broken map on Jack Ward contact page` |
+| 8 | **Wonderful World of Plumbing** (Charlotte, NC) | `wonderfulplumber@gmail.com` | Direct Owner | Wed `12:30 PM UK` (`7:30 AM` NC) | `stuck loading spinner on mobile site` |
+| 9 | **Adam's Plumbing** (Charlotte, NC) | `adamsplumbing07@yahoo.com` | Direct Owner | Wed `12:30 PM UK` (`7:30 AM` NC) | `popup blocking Adams Plumbing mobile site` |
+| 10 | **Caryl Mechanicals** (Charlotte, NC) | `support@carylmechanicals.com` | Generic → **DM Double-Tap** | Wed `12:30 PM UK` (`7:30 AM` NC) | `chat box covering Caryl Mechanicals mobile site` |
+| 11 | **Hutson Brothers Plumbing** (Nashville, TN) | `hutsonbrothersplumbing@gmail.com` | Direct Owner | Wed `1:30 PM UK` (`7:30 AM` TN) | `staging title and missing phone on homepage` |
+| 12 | **Pine Knot Roofing** (Hendersonville, TN) | `info@pineknotroofing.com` | Generic → **DM Double-Tap** | Wed `1:30 PM UK` (`7:30 AM` TN) | `missing top image on Pine Knot mobile site` |
 
 ### Day 3 (Thursday) — Mobile Friction, Headers & Typos (6 Drafts)
-| # | Business | Email | Type | Schedule Send | Upgraded Lowercase Subject |
+| # | Business | Email | Type | Schedule Send (UK Time) | Upgraded Lowercase Subject |
 |---|---|---|---|---|---|
-| 13 | **Reese Heating and Air** (Nashville, TN) | `service@reeseair.com` | Generic → **DM Double-Tap** | Thu `7:30 AM CST` | `quick note on Reese Heating mobile site` |
-| 14 | **Cumberland Cooling** (Nashville, TN) | `cci@cumberlandcooling.com` | Generic → **DM Double-Tap** | Thu `7:30 AM CST` | `privacy popup hiding Cumberland Cooling CTAs` |
-| 15 | **McClintock Heating & Cooling** (Charlotte, NC) | `comfort@mcclintockhvac.com` | Generic → **DM Double-Tap** | Thu `7:30 AM EST` | `headline pushed offscreen on McClintock mobile` |
-| 16 | **Greer's Heating & Air** (Cary/Raleigh, NC) | `office@greers-service.com` | Generic → **DM Double-Tap** | Thu `7:30 AM EST` | `quick note on Greers Heating mobile site` |
-| 17 | **GarriCo Plumbing** (Raleigh, NC) | `garricoplumbing@gmail.com` | Direct Owner | Thu `7:30 AM EST` | `small typo and buried form on GarriCo mobile` |
-| 18 | **J & J's Plumbing Services LLC** (Raleigh, NC) | `Jandjsplumbing@gmail.com` | Direct Owner | Thu `7:30 AM EST` | `leftover handyman links on J and Js site` |
+| 13 | **Reese Heating and Air** (Nashville, TN) | `service@reeseair.com` | Generic → **DM Double-Tap** | Thu `1:30 PM UK` (`7:30 AM` TN) | `quick note on Reese Heating mobile site` |
+| 14 | **Cumberland Cooling** (Nashville, TN) | `cci@cumberlandcooling.com` | Generic → **DM Double-Tap** | Thu `1:30 PM UK` (`7:30 AM` TN) | `privacy popup hiding Cumberland Cooling CTAs` |
+| 15 | **McClintock Heating & Cooling** (Charlotte, NC) | `comfort@mcclintockhvac.com` | Generic → **DM Double-Tap** | Thu `12:30 PM UK` (`7:30 AM` NC) | `headline pushed offscreen on McClintock mobile` |
+| 16 | **Greer's Heating & Air** (Cary/Raleigh, NC) | `office@greers-service.com` | Generic → **DM Double-Tap** | Thu `12:30 PM UK` (`7:30 AM` NC) | `quick note on Greers Heating mobile site` |
+| 17 | **GarriCo Plumbing** (Raleigh, NC) | `garricoplumbing@gmail.com` | Direct Owner | Thu `12:30 PM UK` (`7:30 AM` NC) | `small typo and buried form on GarriCo mobile` |
+| 18 | **J & J's Plumbing Services LLC** (Raleigh, NC) | `Jandjsplumbing@gmail.com` | Direct Owner | Thu `12:30 PM UK` (`7:30 AM` NC) | `leftover handyman links on J and Js site` |
 
 ---
 
@@ -50,18 +51,18 @@
 
 Data shows **30%–40% of positive replies come from follow-ups**. Always reply inside the **same Gmail thread**, keep **zero links**, and stop immediately if they reply *"not interested"*.
 
-* **Touch 1 (Day 1 — Scheduled 7:30 AM Local):** The `<50`-word Email #1 already staged in your Gmail Drafts.
-* **Touch 2 (Day 4 — Same Thread, 7:30 AM Local):**
+* **Touch 1 (Day 1 — Scheduled `12:30 PM UK` NC / `1:30 PM UK` TN):** The `<50`-word Email #1 already staged in your Gmail Drafts.
+* **Touch 2 (Day 4 — Same Thread, `12:30 PM UK` NC / `1:30 PM UK` TN):**
   > Hey [Name / Team], just floating this up in case you were out on jobs. Still happy to send that cleaner mobile preview link over — no charge to look.
   >
   > Best,
   > Emeka
-* **Touch 3 (Day 8 — Same Thread, 7:30 AM Local):**
+* **Touch 3 (Day 8 — Same Thread, `12:30 PM UK` NC / `1:30 PM UK` TN):**
   > Hey [Name / Team], quick reason I flagged [their exact bug]: most homeowners searching Google Maps on a phone tap the next company within 3 seconds if the call button or top screen breaks. Want me to send over the cleaner mockup I put together?
   >
   > Best,
   > Emeka
-* **Touch 4 (Day 14 — Polite Breakup, Same Thread):**
+* **Touch 4 (Day 14 — Polite Breakup, Same Thread, `12:30 PM UK` NC / `1:30 PM UK` TN):**
   > Hey [Name / Team], assuming a website refresh isn't a priority right now — totally understand with the busy season. I won't bug you again, best of luck this year!
   >
   > Best,

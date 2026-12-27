@@ -15,7 +15,7 @@
 > Emeka
 
 * **Deliverability & Timing Rules:**
-  * **Now (`$0` Upfront Mode):** Cap at **5–6 cold emails/day** from `okoli.emeka11@gmail.com`. Use **Gmail Schedule Send** for **7:30 AM local time** on **Tue / Wed / Thu** (7:30 AM EST for NC; 7:30 AM CST for Nashville). Avoid 10 AM–2 PM (owners are on job sites).
+  * **Now (`$0` Upfront Mode):** Cap at **5–6 cold emails/day** from `okoli.emeka11@gmail.com`. Use **Gmail Schedule Send (UK time)** so emails arrive at **7:30 AM US local time** on **Tue / Wed / Thu**: **`12:30 PM UK`** for NC (US Eastern) and **`1:30 PM UK`** for Nashville/TN (US Central). Avoid **`3:00 PM – 8:00 PM UK`** (`10 AM – 2 PM` US job-site dead zone). Backup late window: **`10:00 PM UK`** (NC) / **`11:00 PM UK`** (TN). *(During the brief ~2–3 week March/late-October DST mismatch windows, subtract 1 hr UK time: `11:30 AM UK` NC / `12:30 PM UK` TN.)*
   * **After Client #1 (`$450` paid):** Reinvest **`$18`** (`~$12` lookalike sending domain + `$6/mo` Google Workspace with SPF/DKIM/DMARC, warmed 14 days) to protect your personal Gmail and scale safely to **30/day**.
   * **Never drop a link in Touch #1.**
 
@@ -24,7 +24,7 @@ Office managers often filter generic inboxes. Pair them with a short `<35`-word 
 > *"Hey [Name/Team]! Sent a quick email earlier — heads-up on phones [specific bug]. No charge to look, mind if I drop a cleaner preview link here?"*
 
 ### Full 4-Touch Email Sequence (Over 14 Days — Always Same Thread, Zero Links)
-* **Touch 1 (Day 1 — 7:30 AM Local):** Upgraded `<50`-word Email #1.
+* **Touch 1 (Day 1 — `12:30 PM UK` NC / `1:30 PM UK` TN):** Upgraded `<50`-word Email #1.
 * **Touch 2 (Day 4 — Same Thread):** *"Hey [Name / Team], just floating this up in case you were out on jobs. Still happy to send that cleaner mobile preview link over — no charge to look."*
 * **Touch 3 (Day 8 — Same Thread):** *"Hey [Name / Team], quick reason I flagged [bug]: most homeowners searching Google Maps on a phone tap the next company within 3 seconds if the call button or top screen breaks. Want me to send over the cleaner mockup?"*
 * **Touch 4 (Day 14 — Polite Breakup):** *"Hey [Name / Team], assuming a website refresh isn't a priority right now — totally understand with the busy season. I won't bug you again, best of luck this year!"*
@@ -82,6 +82,6 @@ Attach a **side-by-side Before (`390×844` old broken site) vs. After (`390×844
 
 ## 4. Low-Maintenance Weekly Routine (Once Busy: 3–5 hrs/week)
 
-* **Tuesday (20 mins):** Check Gmail replies, Schedule Send 6 Day-1 emails (`7:30 AM` local), send Day 4/8/14 follow-ups.
+* **Tuesday (20 mins):** Check Gmail replies, Schedule Send 6 Day-1 emails (**`12:30 PM UK`** NC / **`1:30 PM UK`** TN), send Day 4/8/14 follow-ups.
 * **Wednesday/Thursday (20 mins):** Send Day 2–3 FB/IG DM double-taps + next 6 scheduled emails.
 * **Weekend Block (2–3 hrs):** Let Antigravity build on-demand previews (+ Before/After phone screenshots) for anyone who replied *"Sure!"* and audit the next batch of 20 prospects.
