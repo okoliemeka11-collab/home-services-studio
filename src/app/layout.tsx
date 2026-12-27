@@ -3,6 +3,7 @@ import {
   Cormorant_Garamond,
   Fraunces,
   Plus_Jakarta_Sans,
+  Space_Grotesk,
   Geist_Mono,
 } from "next/font/google";
 import "./globals.css";
@@ -27,6 +28,12 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
@@ -47,7 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${fraunces.variable} ${jakarta.variable} ${geistMono.variable}`}
+      className={`${cormorant.variable} ${fraunces.variable} ${jakarta.variable} ${spaceGrotesk.variable} ${geistMono.variable}`}
     >
       {/* overflow-x-clip (never overflow-x-hidden) preserves Lenis momentum & ScrollTrigger */}
       <body className="font-sans antialiased overflow-x-clip bg-[#FFFFFF] text-[#1B1714]">

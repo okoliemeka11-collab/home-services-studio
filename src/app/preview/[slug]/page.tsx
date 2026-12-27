@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllProspectSlugs, getProspectBySlug } from "@/data/prospects";
-import { TradeSiteRenderer } from "@/components/themes/TradeSiteRenderer";
 import { PlumbingFlagshipPage } from "@/components/demos/plumbing/PlumbingFlagshipPage";
+import { RoofingFlagshipPage } from "@/components/demos/roofing/RoofingFlagshipPage";
+import { HvacFlagshipPage } from "@/components/demos/hvac/HvacFlagshipPage";
+import { TradeSiteRenderer } from "@/components/themes/TradeSiteRenderer";
 import { SmoothScrollEngine } from "@/components/motion/SmoothScrollEngine";
 
 interface PreviewPageProps {
@@ -35,9 +37,15 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
     notFound();
   }
 
-  // Bespoke independent flagship builds (zero shared template slop)
+  // Zero shared templates: every flagship demo is an independent bespoke build
   if (slug === "demo-plumbing") {
     return <PlumbingFlagshipPage />;
+  }
+  if (slug === "demo-roofing") {
+    return <RoofingFlagshipPage />;
+  }
+  if (slug === "demo-hvac") {
+    return <HvacFlagshipPage />;
   }
 
   return (
