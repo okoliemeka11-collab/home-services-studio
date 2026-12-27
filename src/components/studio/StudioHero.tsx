@@ -17,9 +17,9 @@ const HERO_SLIDES = [
     caption: "Architectural Living & Daylight",
   },
   {
-    src: "/videos/studio-inset.mp4",
+    src: "/videos/studio-hero-2.mp4",
     poster: "/studio/hero-architectural-2.jpg",
-    alt: "Spacious modern kitchen interior with natural skylight shadows",
+    alt: "Warm sunlit architectural home interior gliding gently across timber and stone",
     caption: "Bespoke Interior & Materiality",
   },
 ];
@@ -29,7 +29,7 @@ const SLIDE_DURATION_MS = 6500;
 /**
  * M2 — Preload 1px hairline draw (origin-left scaleX 0 -> 1)
  * M3 — Staggered split-line reveals post-curtain
- * M4 — Crossfading full-bleed architectural reel
+ * M4 — Crossfading full-bleed architectural reel with distinct MP4 sources
  * M5 — Continuous GSAP ScrollTrigger hero parallax & receding scale (yPercent: 0->22%, scale: 1.0->1.1)
  */
 export function StudioHero() {
@@ -39,12 +39,13 @@ export function StudioHero() {
   const mediaRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
 
+  // Reset full 6.5s slide timer whenever active changes (including manual clicks)
   useEffect(() => {
-    const id = setInterval(() => {
+    const id = setTimeout(() => {
       setActive((prev) => (prev + 1) % HERO_SLIDES.length);
     }, SLIDE_DURATION_MS);
-    return () => clearInterval(id);
-  }, []);
+    return () => clearTimeout(id);
+  }, [active]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -154,7 +155,7 @@ export function StudioHero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(16,12,9,0.62) 0%, rgba(16,12,9,0.38) 38%, rgba(16,12,9,0.52) 64%, rgba(16,12,9,0.8) 100%)",
+              "linear-gradient(180deg, rgba(16,12,9,0.68) 0%, rgba(16,12,9,0.52) 40%, rgba(16,12,9,0.6) 66%, rgba(16,12,9,0.86) 100%)",
           }}
         />
       </div>
@@ -205,8 +206,8 @@ export function StudioHero() {
         </div>
 
         {/* M3 — Bottom-Anchored Monumental Split-Line Headline + Clean Sibling Controls */}
-        <div className="px-5 sm:px-6 lg:px-10 pb-6 sm:pb-8 lg:pb-10 pt-6">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="px-5 sm:px-6 lg:px-10 pb-8 sm:pb-10 lg:pb-10 pt-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <SplitLineReveal
               as="h1"
               immediate

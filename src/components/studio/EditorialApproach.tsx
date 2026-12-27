@@ -36,7 +36,7 @@ export function EditorialApproach() {
   return (
     <section
       id="approach"
-      className="scroll-mt-20 relative z-10 bg-white text-[#1B1714] pt-20 sm:pt-28 lg:pt-36 pb-20 sm:pb-24 lg:pb-28"
+      className="scroll-mt-28 relative z-10 bg-white text-[#1B1714] pt-20 sm:pt-28 lg:pt-36 pb-20 sm:pb-24 lg:pb-28"
     >
       <div className="px-5 sm:px-6 lg:px-10">
         {/* Top Row: Large Editorial Statement + Floating Inset 3:2 Parallax Frame (M12) */}

@@ -6,10 +6,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { EmekaMonogram } from "@/components/studio/ArchitecturalHeader";
 import { DualArrowLink } from "@/components/motion/MotionPrimitives";
+import { openPreviewRequestModal } from "@/components/studio/PreviewRequestModal";
 
 /**
- * M17 — Footer Curtain Parallax Reveal (sits beneath z-10 content sheet, scrubbing y: -120 -> 0)
- * M18 — Back to top Lenis weighted smooth return
+ * M17 — Footer Curtain Parallax Reveal (sits beneath z-10 content sheet, scrubbing y: -50 -> 0)
+ * M18 — Back to top Lenis weighted smooth return synced with header visibility
  */
 export function StudioFooter() {
   const [timeStr, setTimeStr] = useState("");
@@ -41,7 +42,7 @@ export function StudioFooter() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         inner,
-        { y: -120 },
+        { y: -50 },
         {
           y: 0,
           ease: "none",
@@ -58,11 +59,17 @@ export function StudioFooter() {
     return () => ctx.revert();
   }, []);
 
-  const handleBackToTop = () => {
+  const handleBackToTop = (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
     if (window.__lenis) {
-      window.__lenis.scrollTo(0, { duration: 1.5 });
+      window.__lenis.scrollTo(0, {
+        duration: 0.9,
+        force: true,
+        onComplete: () => window.dispatchEvent(new Event("studio:scroll-top")),
+      });
     } else {
       window.scrollTo({ top: 0, behavior: "smooth" });
+      window.dispatchEvent(new Event("studio:scroll-top"));
     }
   };
 
@@ -79,12 +86,13 @@ export function StudioFooter() {
           {/* Top Bar */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 items-start pb-14 border-b border-white/15">
             <div>
-              <Link
-                href="/"
+              <a
+                href="#top"
+                onClick={handleBackToTop}
                 className="font-medium text-[#FAF9F6] hover:opacity-75 transition-opacity text-[15px]"
               >
                 Emeka Okoli
-              </Link>
+              </a>
               <p className="text-[12px] text-[#C8BEB3] mt-1">
                 Websites for US Home Services
               </p>
@@ -99,7 +107,11 @@ export function StudioFooter() {
             <div className="sm:text-right">
               <p className="text-[12px] text-[#C8BEB3] mb-1">Work together?</p>
               <DualArrowLink
-                href="mailto:okoli.emeka11@gmail.com?subject=Start%20My%20Website%20Makeover"
+                onClick={() =>
+                  openPreviewRequestModal({
+                    subject: "Start My Website Makeover",
+                  })
+                }
                 label="Contact"
                 className="text-[14px] text-[#FAF9F6]"
               />
@@ -177,7 +189,7 @@ export function StudioFooter() {
             <span>100% Async · US Home Services</span>
             <button
               type="button"
-              onClick={handleBackToTop}
+              onClick={() => handleBackToTop()}
               className="text-[#FAF9F6] hover:text-[#E2BC9D] transition-colors cursor-pointer font-medium"
             >
               Back to top ↑

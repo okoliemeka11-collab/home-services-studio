@@ -26,21 +26,21 @@ export function CurtainPreloader() {
     tl.fromTo(
       mark,
       { opacity: 0, scale: 0.9, z: -80 },
-      { opacity: 1, scale: 1, z: 0, duration: 0.42, ease: "power3.out" }
+      { opacity: 1, scale: 1, z: 0, duration: 0.32, ease: "power3.out" }
     )
       .to(
         mark,
-        { opacity: 0, y: -18, duration: 0.28, ease: "power2.in" },
-        "+=0.08"
+        { opacity: 0, y: -16, duration: 0.2, ease: "power2.in" },
+        "+=0.05"
       )
       .to(
         curtain,
         {
           clipPath: "inset(0% 0% 100% 0%)",
-          duration: 0.72,
+          duration: 0.55,
           ease: "expo.inOut",
         },
-        "-=0.18"
+        "-=0.14"
       );
 
     return () => {
@@ -270,13 +270,13 @@ export function SplitLineReveal({
           { yPercent: 108 },
           {
             yPercent: 0,
-            duration: 0.9,
+            duration: 0.78,
             delay,
-            stagger: 0.08,
+            stagger: 0.07,
             ease: "power4.out",
             scrollTrigger: {
               trigger: el,
-              start: "top 92%",
+              start: "top 96%",
               once: true,
               fastScrollEnd: true,
             },
@@ -295,7 +295,7 @@ export function SplitLineReveal({
       {lines.map((line, i) => (
         <span
           key={`${line}-${i}`}
-          className="block overflow-clip leading-[inherit]"
+          className="block overflow-clip leading-[inherit] py-[0.08em] -my-[0.08em]"
         >
           <span
             className={`split-line-inner block will-change-transform ${lineClassName}`}
@@ -313,7 +313,7 @@ export function SplitLineReveal({
  * M8 — Studio DADO Dual-Arrow Swap + Directional Underline (.arrow-button.uline)
  */
 interface DualArrowLinkProps {
-  href: string;
+  href?: string;
   label: string;
   className?: string;
   onClick?: () => void;
@@ -325,12 +325,8 @@ export function DualArrowLink({
   className = "",
   onClick,
 }: DualArrowLinkProps) {
-  return (
-    <a
-      href={href}
-      onClick={onClick}
-      className={`arrow-button uline inline-flex items-center gap-2 font-medium cursor-pointer ${className}`}
-    >
+  const inner = (
+    <>
       <span className="arrow-slot arrow-in" aria-hidden="true">
         →
       </span>
@@ -338,6 +334,28 @@ export function DualArrowLink({
       <span className="arrow-slot arrow-out" aria-hidden="true">
         →
       </span>
+    </>
+  );
+
+  if (!href) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        className={`arrow-button uline inline-flex items-center gap-2 font-medium cursor-pointer bg-transparent border-0 p-0 text-left ${className}`}
+      >
+        {inner}
+      </button>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      onClick={onClick}
+      className={`arrow-button uline inline-flex items-center gap-2 font-medium cursor-pointer ${className}`}
+    >
+      {inner}
     </a>
   );
 }

@@ -7,6 +7,7 @@ import { BentoShowcase } from "@/components/studio/BentoShowcase";
 import { PricingPaybackBand } from "@/components/studio/PricingPaybackBand";
 import { WordmarkInterlude } from "@/components/studio/WordmarkInterlude";
 import { StudioFooter } from "@/components/studio/StudioFooter";
+import { PreviewRequestModal } from "@/components/studio/PreviewRequestModal";
 
 export default function StudioHomePage() {
   return (
@@ -23,6 +24,7 @@ export default function StudioHomePage() {
           <WordmarkInterlude />
         </main>
         <StudioFooter />
+        <PreviewRequestModal />
       </div>
     </SmoothScrollEngine>
   );

@@ -5,6 +5,7 @@ import {
   DualArrowLink,
   SplitLineReveal,
 } from "@/components/motion/MotionPrimitives";
+import { openPreviewRequestModal } from "@/components/studio/PreviewRequestModal";
 
 export function PricingPaybackBand() {
   const [avgJob, setAvgJob] = useState(850);
@@ -17,7 +18,7 @@ export function PricingPaybackBand() {
   return (
     <section
       id="pricing"
-      className="scroll-mt-20 relative z-10 bg-[#2B2520] text-[#FAF9F6] pt-24 pb-20 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32"
+      className="scroll-mt-28 relative z-10 bg-[#2B2520] text-[#FAF9F6] pt-24 pb-20 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32"
     >
       <div className="px-5 sm:px-6 lg:px-10">
         {/* 5-Column Monumental Header */}
@@ -57,7 +58,7 @@ export function PricingPaybackBand() {
                 <p className="font-serif text-[48px] leading-none font-light tabular-nums text-[#FAF9F6]">
                   $450
                 </p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#DFD7CE]">
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#E6DDD3]">
                   one-time setup
                 </p>
               </div>
@@ -65,13 +66,13 @@ export function PricingPaybackBand() {
 
             <div className="border-t border-white/15 py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#E09158]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#E8A26F]">
                   02 / Care
                 </p>
                 <h3 className="mt-1.5 text-[18px] font-medium text-[#FAF9F6]">
                   Hosting &amp; Care Plan
                 </h3>
-                <p className="mt-2 text-[14px] leading-[1.6] text-[#DFD7CE] max-w-sm">
+                <p className="mt-2 text-[14px] leading-[1.6] text-[#E6DDD3] max-w-sm">
                   Fast global cloud hosting, automatic SSL, uptime monitoring,
                   and unlimited small text or photo edits over email.
                 </p>
@@ -80,13 +81,13 @@ export function PricingPaybackBand() {
                 <p className="font-serif text-[48px] leading-none font-light tabular-nums text-[#FAF9F6]">
                   $49
                 </p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#DFD7CE]">
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#E6DDD3]">
                   per month
                 </p>
               </div>
             </div>
 
-            <p className="border-t border-white/15 pt-5 text-[12px] text-[#DFD7CE] leading-relaxed">
+            <p className="border-t border-white/15 pt-5 text-[12px] text-[#E6DDD3] leading-relaxed">
               100% domain ownership stays in your GoDaddy, Namecheap, or
               Cloudflare account. Cancel the care plan anytime.
             </p>
@@ -94,25 +95,25 @@ export function PricingPaybackBand() {
 
           <div className="hidden lg:block" aria-hidden="true" />
 
-          <div className="lg:col-span-2 border-t border-white/15 lg:border-t-0 pt-8 lg:pt-0">
+          <div className="lg:col-span-2 border-t border-white/15 lg:border-t-0 pt-8 lg:pt-0 select-none">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#E09158]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#E8A26F]">
                 Payback Estimator
               </p>
-              <p className="font-mono text-[12px] tabular-nums text-[#E2BC9D]">
+              <p className="font-mono text-[12px] tabular-nums text-[#F0C8A8]">
                 Breaks even in {breakEvenJobs}{" "}
                 {breakEvenJobs === 1 ? "job" : "jobs"}
               </p>
             </div>
 
             <div className="mt-7">
-              <p className="text-[12px] uppercase tracking-[0.1em] text-[#DFD7CE]">
+              <p className="text-[12px] uppercase tracking-[0.1em] text-[#E6DDD3]">
                 Projected annual upside
               </p>
               <p className="mt-2 font-serif font-light text-[clamp(3.2rem,5.5vw,5rem)] leading-none tabular-nums tracking-[-0.02em] text-[#FAF9F6]">
                 ${annualUpside.toLocaleString()}
               </p>
-              <p className="mt-2 font-mono text-[13px] tabular-nums text-[#DFD7CE]">
+              <p className="mt-2 font-mono text-[13px] tabular-nums text-[#E6DDD3]">
                 +${monthlyUpside.toLocaleString()} / month from extra booked work
               </p>
             </div>
@@ -120,7 +121,7 @@ export function PricingPaybackBand() {
             <div className="mt-9 space-y-5">
               <div>
                 <div className="flex items-baseline justify-between text-[13px] mb-1">
-                  <label htmlFor="studio-avg-job" className="text-[#E8E1D9]">
+                  <label htmlFor="studio-avg-job" className="text-[#FAF9F6]">
                     Average job ticket
                   </label>
                   <span className="font-mono text-[14px] tabular-nums text-[#FAF9F6]">
@@ -138,7 +139,7 @@ export function PricingPaybackBand() {
                   onChange={(e) => setAvgJob(Number(e.target.value))}
                   className="copper-slider"
                 />
-                <div className="flex justify-between font-mono text-[11px] text-[#C8BEB3]">
+                <div className="flex justify-between font-mono text-[11px] text-[#D8CFC5]">
                   <span>$200</span>
                   <span>$8,000</span>
                 </div>
@@ -146,7 +147,7 @@ export function PricingPaybackBand() {
 
               <div>
                 <div className="flex items-baseline justify-between text-[13px] mb-1">
-                  <label htmlFor="studio-extra-jobs" className="text-[#E8E1D9]">
+                  <label htmlFor="studio-extra-jobs" className="text-[#FAF9F6]">
                     Extra booked jobs / month
                   </label>
                   <span className="font-mono text-[14px] tabular-nums text-[#FAF9F6]">
@@ -164,7 +165,7 @@ export function PricingPaybackBand() {
                   onChange={(e) => setExtraJobs(Number(e.target.value))}
                   className="copper-slider"
                 />
-                <div className="flex justify-between font-mono text-[11px] text-[#C8BEB3]">
+                <div className="flex justify-between font-mono text-[11px] text-[#D8CFC5]">
                   <span>1 job</span>
                   <span>10 jobs</span>
                 </div>
@@ -173,11 +174,15 @@ export function PricingPaybackBand() {
 
             <div className="mt-10 pt-7 border-t border-white/15 flex flex-wrap items-center gap-6">
               <DualArrowLink
-                href="mailto:okoli.emeka11@gmail.com?subject=Request%20My%20Free%20Website%20Preview"
+                onClick={() =>
+                  openPreviewRequestModal({
+                    subject: "Request My Free Website Preview",
+                  })
+                }
                 label="Request Your Free Preview"
                 className="text-[14px] text-[#FAF9F6]"
               />
-              <span className="text-[12px] text-[#DFD7CE]">
+              <span className="text-[12px] text-[#E6DDD3]">
                 Reply under 24 hrs
               </span>
             </div>
