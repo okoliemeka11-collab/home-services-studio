@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import {
+  DualArrowLink,
+  SplitLineReveal,
+} from "@/components/motion/MotionPrimitives";
 
 export function PricingPaybackBand() {
   const [avgJob, setAvgJob] = useState(850);
@@ -14,10 +17,10 @@ export function PricingPaybackBand() {
   return (
     <section
       id="pricing"
-      className="scroll-mt-20 bg-[#2B2520] text-[#FAF9F6] pt-24 pb-20 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32"
+      className="scroll-mt-20 relative z-10 bg-[#2B2520] text-[#FAF9F6] pt-24 pb-20 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32"
     >
       <div className="px-5 sm:px-6 lg:px-10">
-        {/* 5-Column Monumental Section Header (ALWAYS visible) */}
+        {/* 5-Column Monumental Header */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start pb-10 lg:pb-16">
           <div className="text-[12px] uppercase tracking-[0.14em] text-[#DFD7CE] pt-2">
             Transparent Pricing
@@ -26,22 +29,16 @@ export function PricingPaybackBand() {
           <div className="hidden lg:block" aria-hidden="true" />
 
           <div className="lg:col-span-3">
-            <motion.h2
-              initial={{ opacity: 0.92, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            <SplitLineReveal
+              as="h2"
+              lines={["One flat price.", "Zero agency retainers."]}
               className="font-serif font-light uppercase text-[clamp(2.2rem,4.6vw,4.35rem)] leading-[0.98] tracking-[-0.015em] text-[#FAF9F6]"
-            >
-              <span className="block">One flat price.</span>
-              <span className="block text-[#E2BC9D]">Zero agency retainers.</span>
-            </motion.h2>
+            />
           </div>
         </div>
 
-        {/* 5-Column Split: Pricing Ledger + Interactive Payback Estimator */}
+        {/* Hairline Split Ledger + Interactive Payback Estimator */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-6 items-start border-t border-white/15 pt-10 lg:pt-14">
-          {/* Cols 1–2: Two-Tier Hairline Ledger */}
           <div className="lg:col-span-2">
             <div className="pb-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
               <div>
@@ -97,7 +94,6 @@ export function PricingPaybackBand() {
 
           <div className="hidden lg:block" aria-hidden="true" />
 
-          {/* Cols 4–5: Editorial Payback Estimator */}
           <div className="lg:col-span-2 border-t border-white/15 lg:border-t-0 pt-8 lg:pt-0">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#E09158]">
@@ -175,14 +171,12 @@ export function PricingPaybackBand() {
               </div>
             </div>
 
-            <div className="mt-10 pt-7 border-t border-white/15 flex flex-col sm:flex-row sm:items-center gap-4">
-              <a
+            <div className="mt-10 pt-7 border-t border-white/15 flex flex-wrap items-center gap-6">
+              <DualArrowLink
                 href="mailto:okoli.emeka11@gmail.com?subject=Request%20My%20Free%20Website%20Preview"
-                className="inline-flex items-center justify-center gap-3 bg-[#FAF9F6] text-[#1B1714] px-7 py-4 text-[13px] font-medium tracking-[0.02em] hover:bg-[#C8743A] hover:text-white transition-colors duration-300"
-              >
-                <span>Request Your Free Preview</span>
-                <span aria-hidden="true">→</span>
-              </a>
+                label="Request Your Free Preview"
+                className="text-[14px] text-[#FAF9F6]"
+              />
               <span className="text-[12px] text-[#DFD7CE]">
                 Reply under 24 hrs
               </span>

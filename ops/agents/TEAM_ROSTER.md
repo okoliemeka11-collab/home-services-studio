@@ -1,25 +1,26 @@
-# 6-Agent Reference-to-Polish AI Team Roster (Zero-Slop Quality Contract)
+# 6-Agent Reference-to-Polish AI Team Roster (Zero-Slop & Motion Parity Contract)
 
-This studio operates on a strict, high-craft 6-agent assembly line inside Antigravity Ultra. **Generic shared templates and AI slop are permanently banned.**
+This studio operates on a strict, high-craft 6-agent assembly line inside Antigravity Ultra. **Generic shared templates, AI slop, and blocky/missing scroll motion are permanently banned.**
 
 ---
 
-## The Permanent Zero-Slop Quality Contract
+## The Permanent Zero-Slop & Motion Parity Contract
 
-1. **Mandatory Human Reference Gate (Agent 2):** Before Agent 4 writes a single line of code, Agent 2 scouts **2–3 live Awwwards SOTD / Framer Award / \$50M+ market-leader websites**, captures real screenshots, and waits for **Emeka to pick the winner**.
-2. **Zero Shared Cookie-Cutter Templates:** Every flagship build (Studio `/`, Plumbing, Roofing, HVAC) is its own **independent, bespoke design** faithfully cloned from its own approved reference—never one skeleton with swapped hex codes.
-3. **Mandatory \$10k Frontend Craft (Agent 4):** Every flagship build includes:
-   - Full motion & scroll choreography (`framer-motion` + `lenis` smooth scroll, masked line reveals, subtle parallax, kinetic hover states)
+1. **Mandatory Human Reference Gate (Agent 2 — Phase 1):** Before Agent 4 writes a single line of code, Agent 2 scouts **2–3 live Awwwards SOTD / Framer Award / \$50M+ market-leader websites**, captures real screenshots, and waits for **Emeka to pick the winner**.
+2. **Mandatory 0% → 100% Motion, Scroll & Graphics Forensics (Agent 2 — Phase 2):** Once Emeka picks the winner, Agent 2 returns to that reference, **wheel-scrolls slowly from 0% to 100%**, inspects live DOM/CSS/JS scroll physics (`Lenis`, `GSAP`, `ScrollTrigger`, `clip-path`, `transform`, curtain loaders, smart headers, hover swaps), and produces a numbered **`M1..Mn` Motion & Graphics Blueprint** saved under `ops/motion/<slug>-blueprint.md`.
+3. **Zero Shared Cookie-Cutter Templates:** Every flagship build (Studio `/`, Plumbing, Roofing, HVAC) is its own **independent, bespoke design** faithfully matching its own approved reference—never one skeleton with swapped hex codes.
+4. **Standardized Silky Scroll Engine + \$10k Craft (Agent 4):** Every build (Studio `/` + all client makeovers) MUST use:
+   - `SmoothScrollEngine` (`Lenis` with `lerp: 0.075`, `lenis/dist/lenis.css`, `overflow-x: clip` — **never** `overflow-x: hidden` on `html`/`body`) synced with `gsap.ticker` + `ScrollTrigger.update`
+   - Fast crisp **`~0.8–0.9s` curtain/monogram intro** whenever the approved reference has one (never slow 3-second loaders)
    - **3–5 bespoke AI-generated editorial photos** per site (never a single lonely hero image)
-   - Tasteful atmospheric/WebGL/canvas depth where the approved reference uses it
-   - Trade-specific interactive tools (e.g., Payback Calculator, interactive quote/estimate flows, mode toggles)
-4. **Brutal Creative Director QA Gate (Agent 5):** Agent 5 compares screenshots of our build **side-by-side against the approved Reference screenshot** and scores ruthlessly out of 10 on:
+   - Every numbered `M1..Mn` item implemented faithfully (parallax frames, masked split-line reveals, dual-arrow underlines, direction-aware header, footer curtain reveal, etc.)
+5. **Brutal Creative Director & Active Wheel-Scroll Parity QA (Agent 5):** Agent 5 reads the approved reference screenshot + `ops/motion/<slug>-blueprint.md`, **actively wheel-scrolls our live build from 0% to 100%**, verifies live DOM `transform`/`clip-path` deltas for **every single `M1..Mn` item**, and scores ruthlessly out of 10 on:
    - **Visual Craft**
-   - **Motion & Micro-Interactions**
+   - **Motion & Scroll Parity (vs. `M1..Mn`)**
    - **Reference Fidelity**
    - **Anti-Slop Originality**
-   If **ANY** dimension scores `< 9/10` or any desktop (`1440×900`) / mobile (`390×844`) bug exists, Agent 5 triggers automatic polish rounds (minimum 2 if below threshold) until ALL 4 dimensions score **≥ 9/10**.
-5. **1-at-a-Time 10/10 Sequence:** Lock in 10/10 quality on the Studio site (`/`) first, then run the exact same Reference Gate → Bespoke Build → 9+/10 QA loop for Plumbing, Roofing, and HVAC.
+   If **ANY** `M1..Mn` item fails, scroll feels blocky, or **ANY** score is `< 9/10`, Agent 5 triggers automatic polish rounds until **100% of `M1..Mn` pass and all 4 scores are ≥ 9/10**.
+6. **1-at-a-Time 10/10 Sequence:** Lock in 10/10 visual + motion parity on the Studio site (`/`) first, then run the exact same workflow for Plumbing, Roofing, and HVAC.
 
 ---
 
@@ -27,23 +28,25 @@ This studio operates on a strict, high-craft 6-agent assembly line inside Antigr
 
 ### Agent 1: Conversion Strategist
 * **Tools:** `browser`, `search_web`
-* **Job:** Audit the prospect's current website + Google reviews and output a **Conversion Brief**: primary action (emergency click-to-call vs. written estimate), top 2 real mobile/UX flaws, services, areas, license numbers, rating/review count, and authentic homeowner review quotes.
+* **Job:** Audit the prospect's current website + Google reviews and output a **Conversion Brief** (primary CTA, top 2 real mobile flaws, services, areas, license numbers, rating/reviews, authentic review quotes).
 
-### Agent 2: Reference Scout
+### Agent 2: Reference Scout (Phase 1 Visuals + Phase 2 `M1..Mn` Motion Forensics)
 * **Tools:** `search_web`, `browser`
-* **Job:** Scout **2–3 live Awwwards SOTD / Framer / \$50M+ market-leader sites** matching the Conversion Brief. Capture Desktop `1440×900` screenshots, extract each site's exact **Design DNA** (grid columns, typography pairing, palette, motion choreography, signature components), and present them side-by-side for Emeka to pick the winner.
+* **Job:**
+  * **Phase 1:** Present 2–3 live Awwwards SOTD / Framer / \$50M+ market-leader URLs + Desktop screenshots for Emeka to choose from.
+  * **Phase 2:** Slowly wheel-scroll the chosen reference `0% → 100%`, documenting scroll physics, every section in order, and every animation/graphic into `ops/motion/<slug>-blueprint.md` (`M1..Mn`).
 
 ### Agent 3: Brand & Visual Director
 * **Tools:** `image-generator`
-* **Job:** Translate the approved reference into a bespoke brand identity: custom color system, editorial font pairing, trade-authentic copy, and **3–5 custom AI-generated photographs** (hero, interior/detail, project bento shots—zero text, zero watermarks, zero generic stock vibe).
+* **Job:** Translate the approved reference into a bespoke brand identity: custom color system, editorial font pairing, trade-authentic copy, and **3–5 custom AI-generated photographs** (zero text, zero watermarks).
 
 ### Agent 4: Lead Frontend Builder
 * **Tools:** Terminal, Files, `gh` CLI
-* **Job:** Build an **independent, bespoke Next.js implementation** matching the approved reference's layout geometry, negative space, typography scale, `framer-motion` / `lenis` choreography, and interactive tools. Pass `npm run typecheck` and `npm run build` with zero errors before handing off to Agent 5.
+* **Job:** Build an **independent, bespoke Next.js implementation** wired to `SmoothScrollEngine` (Lenis + GSAP ScrollTrigger) implementing every single `M1..Mn` item. Pass `npm run typecheck` and `npm run build` with zero errors before handing off to Agent 5.
 
-### Agent 5: Brutal Creative Director QA
+### Agent 5: Brutal Creative Director & Motion Parity QA
 * **Tools:** `browser`, `read_file`
-* **Job:** Read the approved reference screenshot via `read_file`, inspect our live build across Desktop (`1440×900`) and Mobile (`390×844`), verify interactive flows and zero console/network errors, and issue a ruthless 4-part `/10` scorecard. Loop polish fixes back to Agent 4 until **every dimension is ≥ 9/10** with zero visual defects.
+* **Job:** Compare our build side-by-side against the approved reference screenshot and **actively wheel-scroll `0% → 100%`** to verify every `M1..Mn` item (confirming live `transform` deltas while scrolling), Desktop (`1440×900`) & Mobile (`390×844`) zero defects, and `≥ 9/10` across all 4 dimensions.
 
 ### Agent 6: Prospector & Async Outreach Closer
 * **Tools:** `search_web`, `gmail` CLI

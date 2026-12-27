@@ -1,11 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { EmekaMonogram } from "@/components/studio/ArchitecturalHeader";
+import { DualArrowLink } from "@/components/motion/MotionPrimitives";
 
+/**
+ * M17 — Footer Curtain Parallax Reveal (sits beneath z-10 content sheet, scrubbing y: -120 -> 0)
+ * M18 — Back to top Lenis weighted smooth return
+ */
 export function StudioFooter() {
   const [timeStr, setTimeStr] = useState("");
+  const footerWrapRef = useRef<HTMLDivElement>(null);
+  const footerInnerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const update = () => {
@@ -23,54 +32,159 @@ export function StudioFooter() {
     return () => clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const wrap = footerWrapRef.current;
+    const inner = footerInnerRef.current;
+    if (!wrap || !inner) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        inner,
+        { y: -120 },
+        {
+          y: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrap,
+            start: "top bottom",
+            end: "bottom bottom",
+            scrub: true,
+          },
+        }
+      );
+    }, wrap);
+
+    return () => ctx.revert();
+  }, []);
+
+  const handleBackToTop = () => {
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, { duration: 1.5 });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
-    <footer className="bg-[#221D19] text-[#DFD7CE] border-t border-white/10 py-14 sm:py-16">
-      <div className="px-5 sm:px-6 lg:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6 items-start text-[13px] leading-[1.6]">
-        <div>
-          <Link
-            href="/"
-            className="font-medium text-[#FAF9F6] hover:opacity-75 transition-opacity"
-          >
-            Emeka Okoli
-          </Link>
-          <p className="text-[12px] text-[#C8BEB3] mt-1">
-            Websites for US Home Services
-          </p>
-        </div>
+    <div
+      ref={footerWrapRef}
+      className="relative z-0 overflow-hidden bg-[#2B2520]"
+    >
+      <footer
+        ref={footerInnerRef}
+        className="js-footer bg-[#2B2520] text-[#DFD7CE] pt-16 sm:pt-20 pb-10 sm:pb-12 will-change-transform"
+      >
+        <div className="px-5 sm:px-6 lg:px-10">
+          {/* Top Bar */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 items-start pb-14 border-b border-white/15">
+            <div>
+              <Link
+                href="/"
+                className="font-medium text-[#FAF9F6] hover:opacity-75 transition-opacity text-[15px]"
+              >
+                Emeka Okoli
+              </Link>
+              <p className="text-[12px] text-[#C8BEB3] mt-1">
+                Websites for US Home Services
+              </p>
+            </div>
 
-        <div className="hidden lg:flex items-start text-[#FAF9F6]">
-          <EmekaMonogram className="w-[22px] h-[22px]" />
-        </div>
+            <div className="hidden lg:flex items-start text-[#FAF9F6]">
+              <EmekaMonogram className="w-[24px] h-[24px]" />
+            </div>
 
-        <nav className="flex flex-col items-start gap-1">
-          <a href="#makeovers" className="hover:text-[#FAF9F6] transition-colors">
-            Makeovers
-          </a>
-          <a href="#approach" className="hover:text-[#FAF9F6] transition-colors">
-            Approach
-          </a>
-          <a href="#pricing" className="hover:text-[#FAF9F6] transition-colors">
-            Pricing
-          </a>
-        </nav>
+            <div className="hidden lg:block lg:col-span-2" aria-hidden="true" />
 
-        <div className="flex flex-col items-start gap-1">
-          <a
-            href="mailto:okoli.emeka11@gmail.com"
-            className="text-[#FAF9F6] hover:text-[#E2BC9D] transition-colors"
-          >
-            okoli.emeka11@gmail.com
-          </a>
-          <span className="font-mono text-[11px] tabular-nums text-[#C8BEB3]">
-            US Central · {timeStr || "—"}
-          </span>
-        </div>
+            <div className="sm:text-right">
+              <p className="text-[12px] text-[#C8BEB3] mb-1">Work together?</p>
+              <DualArrowLink
+                href="mailto:okoli.emeka11@gmail.com?subject=Start%20My%20Website%20Makeover"
+                label="Contact"
+                className="text-[14px] text-[#FAF9F6]"
+              />
+            </div>
+          </div>
 
-        <div className="lg:text-right text-[12px] text-[#C8BEB3]">
-          <p>© {new Date().getFullYear()} Emeka Okoli</p>
-          <p className="mt-1">100% Async · No Lock-In</p>
+          {/* Middle 4-Column Info Row */}
+          <div className="py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-[13px] leading-[1.7]">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#E09158] mb-3">
+                Contact
+              </p>
+              <a
+                href="mailto:okoli.emeka11@gmail.com"
+                className="block text-[#FAF9F6] hover:text-[#E2BC9D] transition-colors"
+              >
+                okoli.emeka11@gmail.com
+              </a>
+              <span className="font-mono text-[11px] tabular-nums text-[#C8BEB3]">
+                US Central · {timeStr || "—"}
+              </span>
+            </div>
+
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#E09158] mb-3">
+                Sitemap
+              </p>
+              <nav className="flex flex-col items-start gap-0.5">
+                <a href="#top" className="hover:text-[#FAF9F6] transition-colors">
+                  Home
+                </a>
+                <a href="#approach" className="hover:text-[#FAF9F6] transition-colors">
+                  Approach
+                </a>
+                <a href="#makeovers" className="hover:text-[#FAF9F6] transition-colors">
+                  Makeovers
+                </a>
+                <a href="#pricing" className="hover:text-[#FAF9F6] transition-colors">
+                  Pricing
+                </a>
+              </nav>
+            </div>
+
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#E09158] mb-3">
+                Live Demos
+              </p>
+              <nav className="flex flex-col items-start gap-0.5">
+                <Link href="/preview/demo-plumbing" className="hover:text-[#FAF9F6] transition-colors">
+                  Red River Plumbing
+                </Link>
+                <Link href="/preview/demo-roofing" className="hover:text-[#FAF9F6] transition-colors">
+                  Front Range Roofing
+                </Link>
+                <Link href="/preview/demo-hvac" className="hover:text-[#FAF9F6] transition-colors">
+                  Summit Air &amp; Heating
+                </Link>
+              </nav>
+            </div>
+
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#E09158] mb-3">
+                Terms
+              </p>
+              <p className="text-[12px] text-[#DFD7CE] leading-relaxed">
+                $450 flat setup · $49/month hosting &amp; edits. 100% domain
+                ownership stays in your own registrar account. Cancel anytime.
+              </p>
+            </div>
+          </div>
+
+          {/* Bottom Bar + M18 Back to Top */}
+          <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#C8BEB3]">
+            <span>© {new Date().getFullYear()} Emeka Okoli</span>
+            <span>100% Async · US Home Services</span>
+            <button
+              type="button"
+              onClick={handleBackToTop}
+              className="text-[#FAF9F6] hover:text-[#E2BC9D] transition-colors cursor-pointer font-medium"
+            >
+              Back to top ↑
+            </button>
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </div>
   );
 }

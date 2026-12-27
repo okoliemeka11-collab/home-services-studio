@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllProspectSlugs, getProspectBySlug } from "@/data/prospects";
 import { TradeSiteRenderer } from "@/components/themes/TradeSiteRenderer";
+import { SmoothScrollEngine } from "@/components/motion/SmoothScrollEngine";
 
 interface PreviewPageProps {
   params: Promise<{ slug: string }>;
@@ -33,5 +34,9 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
     notFound();
   }
 
-  return <TradeSiteRenderer config={config} />;
+  return (
+    <SmoothScrollEngine>
+      <TradeSiteRenderer config={config} />
+    </SmoothScrollEngine>
+  );
 }

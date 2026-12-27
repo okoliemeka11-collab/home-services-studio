@@ -39,7 +39,8 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${jakarta.variable} ${geistMono.variable}`}
     >
-      <body className="font-sans antialiased overflow-x-hidden bg-[#FAF9F6] text-[#1B1714]">
+      {/* overflow-x-clip (never overflow-x-hidden) preserves Lenis momentum & ScrollTrigger */}
+      <body className="font-sans antialiased overflow-x-clip bg-[#FFFFFF] text-[#1B1714]">
         {children}
       </body>
     </html>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -25,52 +25,92 @@ export function EmekaMonogram({ className = "" }: { className?: string }) {
   );
 }
 
+/**
+ * M6 — Smart Fixed Header (is-light over hero -> opaque #FFFFFF past threshold;
+ *      hides -translate-y-full when scrolling DOWN past 180px, reveals on scroll UP or y<=180)
+ * M7 — Dot-Menu Hover Tracking (active dot + sibling opacity dimming)
+ */
 export function ArchitecturalHeader() {
-  const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const lastYRef = useRef(0);
 
   useEffect(() => {
-    const update = () => {
-      const y = window.scrollY || document.documentElement.scrollTop || 0;
-      setScrolled(y > 48);
+    const syncScroll = () => {
+      const y =
+        window.__lenis?.scroll ??
+        window.scrollY ??
+        document.documentElement.scrollTop ??
+        0;
+      const threshold = 520;
+      setPastHero(y >= threshold);
+
+      const delta = y - lastYRef.current;
+      if (y <= 180) {
+        setHidden(false);
+      } else if (delta > 6) {
+        setHidden(true);
+      } else if (delta < -4) {
+        setHidden(false);
+      }
+      lastYRef.current = y;
     };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
+
+    syncScroll();
+    window.addEventListener("scroll", syncScroll, { passive: true });
+    // Also listen for Lenis scroll completion/ticks if attached later
+    const checkId = setInterval(() => {
+      if (window.__lenis) {
+        window.__lenis.on("scroll", syncScroll);
+        clearInterval(checkId);
+      }
+    }, 150);
+
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      clearInterval(checkId);
+      window.removeEventListener("scroll", syncScroll);
+      window.__lenis?.off("scroll", syncScroll);
     };
   }, []);
 
-  const isLightBar = scrolled || menuOpen;
+  const isLightMode = pastHero || menuOpen;
+  const shouldHide = hidden && !menuOpen;
 
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 ${
-          isLightBar
-            ? "bg-[#FAF9F6] text-[#1B1714] border-b border-[#E5E0D8] py-3.5"
-            : "bg-transparent text-white py-5 lg:py-6"
+        data-scrolled={shouldHide ? "true" : "false"}
+        data-mode={isLightMode ? "gradient" : "light"}
+        style={{
+          transform: shouldHide ? "translateY(-100%)" : "translateY(0%)",
+        }}
+        className={`js-header fixed top-0 inset-x-0 z-50 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          shouldHide ? "is-scrolled" : ""
+        } ${
+          isLightMode
+            ? "bg-white text-[#1B1714] border-b border-black/10"
+            : "bg-transparent text-white border-b border-transparent"
         }`}
       >
-        {!isLightBar && (
+        {/* Subtle dark top scrim ONLY while transparent over the hero */}
+        {!isLightMode && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 h-28"
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28"
             style={{
               background:
-                "linear-gradient(to bottom, rgba(18,14,11,0.68) 0%, rgba(18,14,11,0.32) 60%, rgba(18,14,11,0) 100%)",
+                "linear-gradient(to bottom, rgba(18,14,11,0.62) 0%, rgba(18,14,11,0.22) 62%, rgba(18,14,11,0) 100%)",
             }}
           />
         )}
 
-        {/* Desktop: Strict 5-Column Architectural Grid */}
-        <div className="hidden lg:grid grid-cols-5 gap-6 px-6 lg:px-10 items-start text-[13px] leading-[1.38] tracking-[0.005em]">
+        {/* Desktop: Strict 5-Column Architectural Grid with M7 dot-menu */}
+        <div className="hidden lg:grid grid-cols-5 gap-6 px-6 lg:px-10 py-4 items-start text-[13px] leading-[1.4]">
           <div>
             <Link
               href="/"
-              className="font-medium hover:opacity-70 transition-opacity"
+              className="font-medium hover:opacity-65 transition-opacity"
             >
               Emeka Okoli
             </Link>
@@ -80,25 +120,28 @@ export function ArchitecturalHeader() {
             <Link
               href="/"
               aria-label="Emeka Okoli Studio"
-              className="hover:opacity-70 transition-opacity"
+              className="hover:opacity-65 transition-opacity"
             >
               <EmekaMonogram className="w-[22px] h-[22px]" />
             </Link>
           </div>
 
-          <nav className="flex flex-col items-start gap-0.5">
-            <a href="#makeovers" className="hover:opacity-65 transition-opacity">
+          <nav
+            aria-label="Primary navigation"
+            className="dot-menu flex flex-col items-start gap-0.5"
+          >
+            <a href="#makeovers" className="dot-menu__item">
               Makeovers
             </a>
-            <a href="#approach" className="hover:opacity-65 transition-opacity">
+            <a href="#approach" className="dot-menu__item">
               Approach
             </a>
-            <a href="#pricing" className="hover:opacity-65 transition-opacity">
+            <a href="#pricing" className="dot-menu__item">
               Pricing
             </a>
           </nav>
 
-          <div className="flex flex-col items-start gap-0.5 opacity-90">
+          <div className="flex flex-col items-start gap-0.5 opacity-80">
             <span>US Home Services</span>
             <span>100% Async Studio</span>
           </div>
@@ -106,18 +149,21 @@ export function ArchitecturalHeader() {
           <div className="flex justify-end">
             <a
               href="mailto:okoli.emeka11@gmail.com?subject=Free%20Website%20Preview%20Request"
-              className="arch-link font-medium"
+              className="arrow-button uline inline-flex items-center gap-2 font-medium"
             >
-              <span>Request Preview</span>
-              <span className="arch-arrow" aria-hidden="true">
+              <span className="arrow-slot arrow-in" aria-hidden="true">
+                →
+              </span>
+              <span className="arrow-label">Request Preview</span>
+              <span className="arrow-slot arrow-out" aria-hidden="true">
                 →
               </span>
             </a>
           </div>
         </div>
 
-        {/* Mobile & Tablet Bar with real navigation toggle */}
-        <div className="flex lg:hidden items-center justify-between gap-3 px-5 text-[13px]">
+        {/* Mobile & Tablet Header */}
+        <div className="flex lg:hidden items-center justify-between gap-3 px-5 py-3.5 text-[13px]">
           <Link href="/" className="flex items-center gap-2.5 font-medium shrink-0">
             <EmekaMonogram className="w-[20px] h-[20px]" />
             <span>Emeka Okoli</span>
@@ -152,19 +198,20 @@ export function ArchitecturalHeader() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             aria-label="Mobile navigation"
-            className="fixed inset-0 z-40 lg:hidden bg-[#FAF9F6] text-[#1B1714] pt-24 px-6 pb-10 flex flex-col justify-between"
+            className="fixed inset-0 z-40 lg:hidden bg-white text-[#1B1714] pt-24 px-6 pb-10 flex flex-col justify-between"
           >
-            <div className="flex flex-col border-b border-[#E5E0D8]">
+            <div className="flex flex-col border-b border-black/10">
               {[
                 { label: "Makeovers", href: "#makeovers", num: "01" },
                 { label: "Approach", href: "#approach", num: "02" },
                 { label: "Pricing", href: "#pricing", num: "03" },
+                { label: "Studio", href: "#studio-note", num: "04" },
               ].map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="border-t border-[#E5E0D8] py-5 flex items-baseline justify-between font-serif text-[36px] font-light uppercase tracking-[-0.01em]"
+                  className="border-t border-black/10 py-5 flex items-baseline justify-between font-serif text-[34px] font-light uppercase tracking-[-0.01em]"
                 >
                   <span>{item.label}</span>
                   <span className="font-mono text-[12px] text-[#B86B35]">
@@ -178,7 +225,7 @@ export function ArchitecturalHeader() {
               <a
                 href="mailto:okoli.emeka11@gmail.com?subject=Free%20Website%20Preview%20Request"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full bg-[#1B1714] text-[#FAF9F6] py-4 text-[13px] font-medium uppercase tracking-[0.08em]"
+                className="flex items-center justify-center gap-2 w-full bg-[#1B1714] text-white py-4 text-[13px] font-medium uppercase tracking-[0.08em]"
               >
                 <span>Request Your Free Preview</span>
                 <span aria-hidden="true">→</span>

@@ -7,37 +7,94 @@
 }
 
 :root {
-  --dado-canvas: #faf9f6;
-  --dado-pure: #ffffff;
+  --dado-canvas: #ffffff;
+  --dado-warm: #faf9f6;
   --dado-espresso: #2b2520;
-  --dado-footer: #221d19;
   --dado-ink: #1b1714;
   --dado-stone: #635a51;
-  --dado-hairline: #e5e0d8;
+  --dado-hairline: rgba(27, 23, 20, 0.12);
   --dado-copper: #c8743a;
 }
 
-html {
-  background-color: var(--dado-canvas);
-}
-
+html,
 body {
   background-color: var(--dado-canvas);
   color: var(--dado-ink);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Architectural underline-reveal link */
-.arch-link {
+/* M7 — Studio DADO Dot-Menu sibling dimming & dot hover tracking */
+.dot-menu:hover .dot-menu__item:not(:hover) {
+  opacity: 0.45;
+}
+
+.dot-menu__item {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding-bottom: 2px;
+  transition: opacity 0.28s ease;
 }
 
-.arch-link::after {
+.dot-menu__item::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: currentColor;
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+.dot-menu__item:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* M8 — Studio DADO Dual-Arrow CTA Swap + Directional Left-in / Right-out Underline */
+.arrow-button {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 3px;
+}
+
+.arrow-button .arrow-in {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  transform: translate3d(-110%, 0, 0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.arrow-button .arrow-label {
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrow-button .arrow-out {
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.arrow-button:hover .arrow-in {
+  opacity: 1;
+  transform: translate3d(0%, 0, 0);
+}
+
+.arrow-button:hover .arrow-label {
+  transform: translate3d(1.25rem, 0, 0);
+}
+
+.arrow-button:hover .arrow-out {
+  opacity: 0;
+  transform: translate3d(110%, 0, 0);
+}
+
+.uline::after {
   content: "";
   position: absolute;
   left: 0;
@@ -46,21 +103,13 @@ body {
   height: 1px;
   background-color: currentColor;
   transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: right center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.arch-link:hover::after {
+.uline:hover::after {
   transform: scaleX(1);
-}
-
-.arch-link .arch-arrow {
-  display: inline-block;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.arch-link:hover .arch-arrow {
-  transform: translateX(4px);
+  transform-origin: left center;
 }
 
 /* Accessible tactile architectural copper range slider */
