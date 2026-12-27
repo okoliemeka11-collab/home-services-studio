@@ -1,8 +1,35 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Circle, Phone, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, Circle, Phone, Star, X } from "lucide-react";
+
+const OWNER_STORIES = [
+  {
+    stat: "-28%",
+    label: "July APS Bill",
+    quote:
+      "Variable-speed SEER2 kept our west bedrooms cool at 72°F all through July without the old unit roaring on every 15 minutes.",
+    owner: "Devon & Maya R.",
+    area: "Scottsdale, AZ",
+  },
+  {
+    stat: "78 min",
+    label: "112°F Dispatch",
+    quote:
+      "Another company quoted a $13k replacement. Summit replaced a blown capacitor for a flat fee in under an hour.",
+    owner: "Carlos M.",
+    area: "Arcadia, Phoenix",
+  },
+  {
+    stat: "42 dB",
+    label: "Casita Mini-Split",
+    quote:
+      "You can barely hear it running in our studio office. Exterior line-hide trim matched our stucco cleanly in one day.",
+    owner: "Priya S.",
+    area: "Tempe, AZ",
+  },
+];
 
 const MARQUEE_ITEMS = [
   "NATE CERTIFIED",
@@ -26,7 +53,40 @@ export function HvacComparisonAndFooter() {
   const [zip, setZip] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [formError, setFormError] = useState("");
   const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    const onSelectNeed = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      if (typeof detail === "string" && detail.length > 0) {
+        setNeed(detail);
+        setDone(false);
+        setFormError("");
+      }
+    };
+    window.addEventListener("hvac:select-booking-need", onSelectNeed);
+    return () =>
+      window.removeEventListener("hvac:select-booking-need", onSelectNeed);
+  }, []);
+
+  const jumpToSpec = (idx: number) => {
+    window.dispatchEvent(new CustomEvent("hvac:select-spec", { detail: idx }));
+  };
+
+  const handleBookingSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!/^\d{5}$/.test(zip.trim())) {
+      setFormError("Please enter a valid 5-digit Arizona ZIP code.");
+      return;
+    }
+    if (phone.replace(/\D/g, "").length < 10) {
+      setFormError("Please enter a valid 10-digit phone number.");
+      return;
+    }
+    setFormError("");
+    setDone(true);
+  };
 
   const handleBackToTop = () => {
     if (window.__lenis) {
@@ -129,6 +189,62 @@ export function HvacComparisonAndFooter() {
         </div>
       </section>
 
+      {/* S12: Phoenix Valley Owner Stories Row */}
+      <section className="bg-white text-[#1F1F1F] py-20 sm:py-24 px-5 sm:px-8">
+        <div className="mx-auto max-w-[1280px]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#F94F00] mb-2">
+                Owner Stories · 4.9★ Across 418+ Homes
+              </p>
+              <h2 className="font-span font-medium text-[clamp(1.95rem,3.2vw,2.85rem)] leading-[1.08] tracking-[-0.03em]">
+                Verified results across the Valley
+              </h2>
+            </div>
+            <a
+              href="#quote"
+              className="text-[14px] font-semibold text-[#1F1F1F] underline underline-offset-4 hover:text-[#F94F00] transition-colors self-start sm:self-end"
+            >
+              Book your diagnostic →
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {OWNER_STORIES.map((story) => (
+              <article
+                key={story.owner}
+                className="rounded-3xl bg-[#F3F2F2] p-7 sm:p-8 flex flex-col justify-between border border-black/5"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="font-span text-[34px] leading-none font-semibold text-[#1F1F1F] tabular-nums">
+                        {story.stat}
+                      </p>
+                      <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#10B981] font-semibold">
+                        {story.label}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-0.5 text-[#F94F00]">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="h-3.5 w-3.5 fill-[#F94F00]" />
+                      ))}
+                    </div>
+                  </div>
+                  <p className="mt-6 text-[15px] leading-[1.6] text-[#1F1F1F]/85">
+                    &ldquo;{story.quote}&rdquo;
+                  </p>
+                </div>
+                <div className="mt-7 pt-4 border-t border-black/10 flex items-center justify-between text-[13px]">
+                  <span className="font-semibold text-[#1F1F1F]">{story.owner}</span>
+                  <span className="font-mono text-[11px] text-[#6F7070]">{story.area}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* S13: Infinite Dual-Track Monochrome Certification Marquee */}
       <section className="bg-white py-12 overflow-hidden border-y border-black/10">
         <div className="span-marquee-track">
@@ -181,15 +297,24 @@ export function HvacComparisonAndFooter() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <a
               href="#quote"
+              onClick={() => {
+                setNeed("Same-Day AC Repair");
+                setDone(false);
+                setFormError("");
+              }}
               className="group rounded-3xl bg-[#1A1A1A] text-white p-8 sm:p-10 min-h-[260px] flex flex-col justify-between hover:bg-[#101010] transition-colors"
             >
               <div className="flex items-start justify-between gap-4">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#F94F00]">
                   Emergency Dispatch
                 </p>
-                <span className="span-dual-arrow flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#1F1F1F] shrink-0">
-                  <ArrowRight className="sa-primary h-5 w-5" />
-                  <ArrowRight className="sa-secondary h-5 w-5" />
+                <span className="span-dual-arrow h-12 w-12 rounded-full bg-white text-[#1F1F1F] shrink-0">
+                  <span className="sa-primary">
+                    <ArrowRight className="h-5 w-5" />
+                  </span>
+                  <span className="sa-secondary">
+                    <ArrowRight className="h-5 w-5" />
+                  </span>
                 </span>
               </div>
               <div>
@@ -204,15 +329,24 @@ export function HvacComparisonAndFooter() {
 
             <a
               href="#quote"
+              onClick={() => {
+                setNeed("SEER2 Heat Pump Quote");
+                setDone(false);
+                setFormError("");
+              }}
               className="group rounded-3xl bg-[#1A1A1A] text-white p-8 sm:p-10 min-h-[260px] flex flex-col justify-between hover:bg-[#101010] transition-colors"
             >
               <div className="flex items-start justify-between gap-4">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#10B981]">
                   System Upgrade
                 </p>
-                <span className="span-dual-arrow flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#1F1F1F] shrink-0">
-                  <ArrowRight className="sa-primary h-5 w-5" />
-                  <ArrowRight className="sa-secondary h-5 w-5" />
+                <span className="span-dual-arrow h-12 w-12 rounded-full bg-white text-[#1F1F1F] shrink-0">
+                  <span className="sa-primary">
+                    <ArrowRight className="h-5 w-5" />
+                  </span>
+                  <span className="sa-secondary">
+                    <ArrowRight className="h-5 w-5" />
+                  </span>
                 </span>
               </div>
               <div>
@@ -262,12 +396,7 @@ export function HvacComparisonAndFooter() {
               </button>
             </div>
           ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setDone(true);
-              }}
-            >
+            <form onSubmit={handleBookingSubmit}>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#F94F00] font-semibold">
                 Book Summit · Preview Mode
               </p>
@@ -275,7 +404,7 @@ export function HvacComparisonAndFooter() {
                 Schedule same-day service
               </h2>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-5 grid grid-cols-2 gap-2">
                 {[
                   "Same-Day AC Repair",
                   "SEER2 Heat Pump Quote",
@@ -286,7 +415,7 @@ export function HvacComparisonAndFooter() {
                     key={opt}
                     type="button"
                     onClick={() => setNeed(opt)}
-                    className={`rounded-full px-4 py-2 text-[12px] font-medium cursor-pointer border transition-colors ${
+                    className={`rounded-full px-3 sm:px-4 py-2.5 text-[11px] sm:text-[12px] font-medium cursor-pointer border transition-colors text-center ${
                       need === opt
                         ? "bg-black text-white border-black"
                         : "bg-white text-[#1F1F1F] border-black/15 hover:border-black/40"
@@ -301,9 +430,14 @@ export function HvacComparisonAndFooter() {
                 <input
                   type="text"
                   required
+                  inputMode="numeric"
+                  maxLength={5}
                   value={zip}
-                  onChange={(e) => setZip(e.target.value)}
-                  placeholder="Phoenix Valley ZIP code (e.g., 85018)"
+                  onChange={(e) => {
+                    setZip(e.target.value);
+                    if (formError) setFormError("");
+                  }}
+                  placeholder="Valley ZIP code (e.g., 85018)"
                   className="w-full rounded-xl border border-black/15 px-4 py-3.5 text-[14px] focus:border-black focus:outline-none"
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -319,12 +453,21 @@ export function HvacComparisonAndFooter() {
                     type="tel"
                     required
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => {
+                      setPhone(e.target.value);
+                      if (formError) setFormError("");
+                    }}
                     placeholder="(602) 555-0100"
                     className="w-full rounded-xl border border-black/15 px-4 py-3.5 text-[14px] focus:border-black focus:outline-none"
                   />
                 </div>
               </div>
+
+              {formError && (
+                <p role="alert" className="mt-3 text-[12px] font-medium text-[#DF4700]">
+                  {formError}
+                </p>
+              )}
 
               <button
                 type="submit"
@@ -346,10 +489,42 @@ export function HvacComparisonAndFooter() {
                 Systems
               </p>
               <ul className="space-y-2.5 text-white/80">
-                <li><a href="#systems" className="hover:text-white">2-Hr AC Repair</a></li>
-                <li><a href="#systems" className="hover:text-white">SEER2 Heat Pumps</a></li>
-                <li><a href="#systems" className="hover:text-white">Mini-Splits</a></li>
-                <li><a href="#systems" className="hover:text-white">Tune-Up Club</a></li>
+                <li>
+                  <a
+                    href="#systems"
+                    onClick={() => jumpToSpec(0)}
+                    className="hover:text-white"
+                  >
+                    2-Hr AC Repair
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#systems"
+                    onClick={() => jumpToSpec(1)}
+                    className="hover:text-white"
+                  >
+                    SEER2 Heat Pumps
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#systems"
+                    onClick={() => jumpToSpec(2)}
+                    className="hover:text-white"
+                  >
+                    Mini-Splits
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#systems"
+                    onClick={() => jumpToSpec(4)}
+                    className="hover:text-white"
+                  >
+                    Tune-Up Club
+                  </a>
+                </li>
               </ul>
             </div>
             <div>

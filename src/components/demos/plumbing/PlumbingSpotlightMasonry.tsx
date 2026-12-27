@@ -27,11 +27,11 @@ export function PlumbingSpotlightMasonry() {
 
           {/* Row 1 Right: 1:1 Coral Frame */}
           <article className="group">
-            <div className="aspect-square overflow-hidden rounded-3xl border-[6px] border-[#E05A3A] bg-[#F5F1EB]">
+            <div className="aspect-square overflow-hidden rounded-3xl border-[6px] border-[#E05A3A] bg-[#E05A3A]">
               <img
                 src="/previews/plumbing/tab-tankless.jpg"
                 alt="Wall-hung tankless water heater install in South Austin"
-                className="h-full w-full object-cover scale-[0.99] group-hover:scale-110 transition-transform duration-[600ms] ease-[cubic-bezier(0.19,1,0.22,1)]"
+                className="h-full w-full object-cover scale-100 group-hover:scale-110 transition-transform duration-[600ms] ease-[cubic-bezier(0.19,1,0.22,1)]"
               />
             </div>
             <p className="mt-3 text-[14px] font-medium text-[#0B0D0E]">
@@ -56,18 +56,18 @@ export function PlumbingSpotlightMasonry() {
               </span>
               <div>
                 <p className="font-medium text-white">Hannah M.</p>
-                <p className="text-white/65 text-[12px]">Verified · South Congress</p>
+                <p className="text-white/75 text-[12px]">Verified · South Congress</p>
               </div>
             </div>
           </article>
 
           {/* Row 2 Card 2: Moss/River Slate Frame */}
           <article className="group">
-            <div className="aspect-[3/4] overflow-hidden rounded-3xl border-[6px] border-[#144F54] bg-[#F5F1EB]">
+            <div className="aspect-[4/4.6] overflow-hidden rounded-3xl border-[6px] border-[#144F54] bg-[#144F54]">
               <img
                 src="/previews/plumbing/craft-manifold.jpg"
                 alt="Precision sweated copper manifold piping with pressure gauge"
-                className="h-full w-full object-cover scale-[0.99] group-hover:scale-110 transition-transform duration-[600ms] ease-[cubic-bezier(0.19,1,0.22,1)]"
+                className="h-full w-full object-cover scale-100 group-hover:scale-110 transition-transform duration-[600ms] ease-[cubic-bezier(0.19,1,0.22,1)]"
               />
             </div>
             <p className="mt-3 text-[14px] font-medium text-[#0B0D0E]">
@@ -77,11 +77,11 @@ export function PlumbingSpotlightMasonry() {
 
           {/* Row 2 Card 3: Warm Sand/Peach Frame */}
           <article className="group">
-            <div className="aspect-square overflow-hidden rounded-3xl border-[6px] border-[#F4C4A8] bg-[#F5F1EB]">
+            <div className="aspect-[4/4.6] overflow-hidden rounded-3xl border-[6px] border-[#F4C4A8] bg-[#F4C4A8]">
               <img
                 src="/previews/plumbing/tab-drain-bath.jpg"
                 alt="Modern freestanding tub plumbing upgrade in Mueller"
-                className="h-full w-full object-cover scale-[0.99] group-hover:scale-110 transition-transform duration-[600ms] ease-[cubic-bezier(0.19,1,0.22,1)]"
+                className="h-full w-full object-cover scale-100 group-hover:scale-110 transition-transform duration-[600ms] ease-[cubic-bezier(0.19,1,0.22,1)]"
               />
             </div>
             <p className="mt-3 text-[14px] font-medium text-[#0B0D0E]">
@@ -91,11 +91,11 @@ export function PlumbingSpotlightMasonry() {
 
           {/* Row 3 Card 1: Turquoise/River Mist Frame */}
           <article className="group">
-            <div className="aspect-[7/8] overflow-hidden rounded-3xl border-[6px] border-[#A4DFE7] bg-[#F5F1EB]">
+            <div className="aspect-[7/8] overflow-hidden rounded-3xl border-[6px] border-[#A4DFE7] bg-[#A4DFE7]">
               <img
                 src="/previews/plumbing/tab-slab-home.jpg"
                 alt="Spotless honed limestone home protected by non-invasive slab leak repair"
-                className="h-full w-full object-cover scale-[0.99] group-hover:scale-110 transition-transform duration-[600ms] ease-[cubic-bezier(0.19,1,0.22,1)]"
+                className="h-full w-full object-cover scale-100 group-hover:scale-110 transition-transform duration-[600ms] ease-[cubic-bezier(0.19,1,0.22,1)]"
               />
             </div>
             <p className="mt-3 text-[14px] font-medium text-[#0B0D0E]">
@@ -104,7 +104,7 @@ export function PlumbingSpotlightMasonry() {
           </article>
 
           {/* Row 3 Card 2: Dark Quote Card (David R.) */}
-          <article className="relative aspect-[4/4.6] overflow-hidden rounded-3xl bg-[#144F54] text-white p-7 flex flex-col justify-between">
+          <article className="relative aspect-[7/8] overflow-hidden rounded-3xl bg-[#144F54] text-white p-7 flex flex-col justify-between">
             <div className="flex items-center gap-1 text-[#FFB454]">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="h-4 w-4 fill-[#FFB454]" />
@@ -120,13 +120,13 @@ export function PlumbingSpotlightMasonry() {
               </span>
               <div>
                 <p className="font-medium text-white">David R.</p>
-                <p className="text-white/75 text-[12px]">Verified · Cedar Park, TX</p>
+                <p className="text-white/80 text-[12px]">Verified · Cedar Park, TX</p>
               </div>
             </div>
           </article>
 
           {/* Row 3 Card 3: Dark Quote Card (Tanya K.) */}
-          <article className="relative aspect-square overflow-hidden rounded-3xl bg-[#0B0D0E] text-white p-7 flex flex-col justify-between">
+          <article className="relative aspect-[7/8] overflow-hidden rounded-3xl bg-[#0B0D0E] text-white p-7 flex flex-col justify-between">
             <div className="flex items-center gap-1 text-[#FFB454]">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="h-4 w-4 fill-[#FFB454]" />
@@ -142,7 +142,7 @@ export function PlumbingSpotlightMasonry() {
               </span>
               <div>
                 <p className="font-medium text-white">Tanya K.</p>
-                <p className="text-white/65 text-[12px]">Verified · Round Rock, TX</p>
+                <p className="text-white/75 text-[12px]">Verified · Round Rock, TX</p>
               </div>
             </div>
           </article>

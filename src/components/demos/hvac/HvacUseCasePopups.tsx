@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Plus, X } from "lucide-react";
 
 interface UseCaseItem {
   id: string;
   eyebrow: string;
   title: string;
+  bookingNeed: string;
   img: string;
   metric: string;
   summary: string;
@@ -18,6 +19,7 @@ const USE_CASES: UseCaseItem[] = [
     id: "emergency",
     eyebrow: "2-Hour Arrival Windows",
     title: "Same-day emergency AC repair",
+    bookingNeed: "Same-Day AC Repair",
     img: "/previews/hvac/card-desert-home.jpg",
     metric: "90-minute average Valley dispatch.",
     summary:
@@ -32,6 +34,7 @@ const USE_CASES: UseCaseItem[] = [
     id: "heatpump",
     eyebrow: "High-Efficiency SEER2",
     title: "Variable-speed heat pumps",
+    bookingNeed: "SEER2 Heat Pump Quote",
     img: "/previews/hvac/card-heatpump-unit.jpg",
     metric: "28% lower peak summer bills.",
     summary:
@@ -46,7 +49,8 @@ const USE_CASES: UseCaseItem[] = [
     id: "minisplit",
     eyebrow: "Ductless Precision",
     title: "Casita, garage & studio mini-splits",
-    img: "/previews/demo-hvac-hero.jpg",
+    bookingNeed: "Mini-Split Install",
+    img: "/previews/hvac/lineup-zoning.jpg",
     metric: "Installed cleanly in 1 day.",
     summary:
       "Cool detached studios, converted garages, and hot west-facing rooms independently—whisper quiet with sleek trim work and zero ductwork teardown.",
@@ -60,10 +64,44 @@ const USE_CASES: UseCaseItem[] = [
 
 /**
  * S6 — 3-col vertical rounded-2xl photo cards with circular white top-right '+' triggers
- * S7 — Full-screen expansion modal with sticky top-right white circular '×' close button
+ * S7 — Full-screen expansion modal with Escape dismissal, scroll lock, and floating '×' over hero photo
  */
 export function HvacUseCasePopups() {
   const [modalItem, setModalItem] = useState<UseCaseItem | null>(null);
+
+  useEffect(() => {
+    if (!modalItem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalItem(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.__lenis?.stop();
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      window.__lenis?.start();
+    };
+  }, [modalItem]);
+
+  const handleBookFromModal = (item: UseCaseItem) => {
+    window.dispatchEvent(
+      new CustomEvent("hvac:select-booking-need", { detail: item.bookingNeed })
+    );
+    setModalItem(null);
+    requestAnimationFrame(() => {
+      const target = document.getElementById("quote");
+      if (target) {
+        if (window.__lenis) {
+          window.__lenis.scrollTo(target, { offset: -96, duration: 0.9 });
+        } else {
+          target.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    });
+  };
 
   return (
     <section className="bg-white text-[#1F1F1F] py-20 sm:py-28">
@@ -127,23 +165,26 @@ export function HvacUseCasePopups() {
           role="dialog"
           aria-modal="true"
           aria-label={modalItem.title}
-          className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
           onClick={() => setModalItem(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[780px] max-h-[90vh] overflow-y-auto rounded-3xl bg-white text-[#1F1F1F] shadow-2xl"
+            className="relative w-full max-w-[760px] max-h-[92vh] overflow-y-auto rounded-3xl bg-white text-[#1F1F1F] shadow-2xl"
           >
-            <button
-              type="button"
-              onClick={() => setModalItem(null)}
-              aria-label="Close modal"
-              className="sticky top-4 float-right mr-4 mt-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#1F1F1F] shadow-md border border-black/10 hover:bg-black hover:text-white transition-colors cursor-pointer"
-            >
-              <X className="h-5 w-5" />
-            </button>
+            {/* Zero-height sticky wrapper floats '×' directly over hero image with zero white strip */}
+            <div className="sticky top-0 z-20 h-0 flex justify-end pointer-events-none">
+              <button
+                type="button"
+                onClick={() => setModalItem(null)}
+                aria-label="Close modal"
+                className="pointer-events-auto mt-4 mr-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#1F1F1F] shadow-lg border border-black/10 hover:bg-black hover:text-white transition-colors cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
 
-            <div className="aspect-[16/9] w-full overflow-hidden bg-black">
+            <div className="aspect-[16/8] max-h-[260px] w-full overflow-hidden bg-black">
               <img
                 src={modalItem.img}
                 alt={modalItem.title}
@@ -151,20 +192,20 @@ export function HvacUseCasePopups() {
               />
             </div>
 
-            <div className="p-7 sm:p-10">
+            <div className="p-6 sm:p-8">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#F94F00] font-semibold">
                 {modalItem.eyebrow}
               </p>
-              <h3 className="mt-2 font-span text-[clamp(1.85rem,3vw,2.6rem)] leading-[1.08] font-medium tracking-[-0.025em]">
+              <h3 className="mt-1.5 font-span text-[clamp(1.7rem,2.8vw,2.35rem)] leading-[1.08] font-medium tracking-[-0.025em]">
                 {modalItem.metric}
               </h3>
-              <p className="mt-4 text-[16px] leading-[1.6] text-[#6F7070]">
+              <p className="mt-3 text-[15px] leading-[1.58] text-[#6F7070]">
                 {modalItem.summary}
               </p>
 
-              <ul className="mt-6 space-y-3 border-t border-black/10 pt-6">
+              <ul className="mt-5 space-y-2.5 border-t border-black/10 pt-5">
                 {modalItem.bullets.map((b) => (
-                  <li key={b} className="flex items-start gap-3 text-[15px] text-[#1F1F1F]">
+                  <li key={b} className="flex items-start gap-3 text-[14px] sm:text-[15px] text-[#1F1F1F]">
                     <span className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981] shrink-0">
                       <Check className="h-3.5 w-3.5 stroke-[2.5]" />
                     </span>
@@ -173,18 +214,18 @@ export function HvacUseCasePopups() {
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href="#quote"
-                  onClick={() => setModalItem(null)}
-                  className="inline-flex items-center justify-center rounded-full bg-[#F94F00] text-white px-7 py-3.5 text-[14px] font-semibold hover:bg-[#DF4700] transition-colors"
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => handleBookFromModal(modalItem)}
+                  className="inline-flex items-center justify-center rounded-full bg-[#F94F00] text-white px-7 py-3 text-[14px] font-semibold hover:bg-[#DF4700] transition-colors cursor-pointer"
                 >
                   Book This Service
-                </a>
+                </button>
                 <button
                   type="button"
                   onClick={() => setModalItem(null)}
-                  className="inline-flex items-center justify-center rounded-full border border-black/20 px-6 py-3.5 text-[14px] font-medium hover:bg-black/5 cursor-pointer"
+                  className="inline-flex items-center justify-center rounded-full border border-black/20 px-6 py-3 text-[14px] font-medium hover:bg-black/5 cursor-pointer"
                 >
                   Close
                 </button>

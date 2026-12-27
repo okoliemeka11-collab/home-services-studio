@@ -57,10 +57,10 @@ export function RoofingFaqAndFooter() {
         id="faq"
         className="scroll-mt-24 bg-[#F7F6F5] border-b border-[#E8C0B0] px-4 sm:px-9"
       >
-        <div className="mx-auto max-w-[1464px] border-x border-[#E8C0B0] px-4 sm:px-8 py-16 sm:py-24">
+        <div className="mx-auto max-w-[1360px] border-x border-[#E8C0B0] px-4 sm:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
             <div className="lg:sticky lg:top-28 lg:pl-6">
-              <h2 className="text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal">
+              <h2 className="font-span text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal">
                 Frequently asked questions
               </h2>
               <p className="mt-3 text-[15px] text-[#5D5A57] max-w-[36ch]">
@@ -106,8 +106,8 @@ export function RoofingFaqAndFooter() {
 
       {/* B15: Centered Closing CTA */}
       <section className="bg-[#F7F6F5] px-4 sm:px-9">
-        <div className="mx-auto max-w-[1464px] border-x border-[#E8C0B0] px-4 sm:px-8 py-16 sm:py-20 text-center">
-          <h2 className="text-[clamp(1.9rem,3vw,2.5rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal">
+        <div className="mx-auto max-w-[1360px] border-x border-[#E8C0B0] px-4 sm:px-8 py-16 sm:py-20 text-center">
+          <h2 className="font-span text-[clamp(1.9rem,3vw,2.5rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal">
             Protect your home confidently
           </h2>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-[16px] text-[#5D5A57]">
@@ -133,7 +133,7 @@ export function RoofingFaqAndFooter() {
 
       {/* B16: #EFEBE9 Architectural Footer with center rail & interactive FR kinetic monogram */}
       <footer className="bg-[#EFEBE9] border-t border-[#E8C0B0] px-4 sm:px-9 pb-24 md:pb-0">
-        <div className="mx-auto max-w-[1464px] border-x border-[#E8C0B0]">
+        <div className="mx-auto max-w-[1360px] border-x border-[#E8C0B0]">
           <div className="grid grid-cols-1 lg:grid-cols-2 lg:divide-x divide-[#E8C0B0]">
             {/* Left column + interactive kinetic FR monogram */}
             <div className="p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-12">
@@ -188,9 +188,21 @@ export function RoofingFaqAndFooter() {
                   Seasonal storm-prep checklist
                 </p>
                 {signedUp ? (
-                  <p className="mt-3 text-[13px] text-[#E05D38]">
-                    Preview Mode: Checklist queued for {email}.
-                  </p>
+                  <div className="mt-3 space-y-2.5">
+                    <p className="text-[13px] text-[#E05D38]">
+                      Preview Mode: Checklist queued for {email}.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSignedUp(false);
+                        setEmail("");
+                      }}
+                      className="rounded-lg border border-[#B8B0A8] px-4 py-1.5 text-[12px] font-medium text-[#0B0D0E] hover:bg-black/5 cursor-pointer"
+                    >
+                      Sign up another email
+                    </button>
+                  </div>
                 ) : (
                   <form
                     onSubmit={(e) => {
@@ -216,7 +228,8 @@ export function RoofingFaqAndFooter() {
                   </form>
                 )}
                 <p className="mt-5 text-[13px] text-[#5D5A57]">
-                  (303) 555-0148 · CO License #RC-88241
+                  (303) 555-0148 · CO License{" "}
+                  <span className="whitespace-nowrap">#RC-88241</span>
                 </p>
               </div>
             </div>

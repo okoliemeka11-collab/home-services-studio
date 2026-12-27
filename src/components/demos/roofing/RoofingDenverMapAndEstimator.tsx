@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, MapPin } from "lucide-react";
 
 const DENVER_PROJECTS = [
@@ -9,8 +9,8 @@ const DENVER_PROJECTS = [
     hood: "Wash Park",
     title: "Class-4 Shingle Replacement",
     summary: "Completed in 1 day · Hail claim documented",
-    cx: 295,
-    cy: 200,
+    cx: 600,
+    cy: 205,
     img: "/previews/demo-roofing-hero.jpg",
   },
   {
@@ -18,7 +18,7 @@ const DENVER_PROJECTS = [
     hood: "Littleton",
     title: "Chimney Flashing & Leak Repair",
     summary: "Honest repair saved $16k vs full tear-off",
-    cx: 240,
+    cx: 505,
     cy: 300,
     img: "/previews/roofing/step-inspection.jpg",
   },
@@ -27,8 +27,8 @@ const DENVER_PROJECTS = [
     hood: "Arvada",
     title: "Standing-Seam Metal & Gutters",
     summary: "Matte-charcoal steel · 6\" seamless gutters",
-    cx: 215,
-    cy: 118,
+    cx: 450,
+    cy: 112,
     img: "/previews/roofing/project-metal-roof.jpg",
   },
   {
@@ -36,7 +36,7 @@ const DENVER_PROJECTS = [
     hood: "Golden",
     title: "Seamless Bronze Gutter System",
     summary: "Custom-formed on site with fascia wrap",
-    cx: 120,
+    cx: 270,
     cy: 185,
     img: "/previews/roofing/project-gutters.jpg",
   },
@@ -45,8 +45,8 @@ const DENVER_PROJECTS = [
     hood: "Centennial",
     title: "Post-Storm Full Replacement",
     summary: "10-yr warranty · Triple magnetic nail sweep",
-    cx: 355,
-    cy: 292,
+    cx: 745,
+    cy: 288,
     img: "/previews/demo-roofing-hero.jpg",
   },
 ];
@@ -66,13 +66,41 @@ export function RoofingDenverMapAndEstimator() {
   const [zip, setZip] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [stepError, setStepError] = useState("");
   const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    const onPreselect = (e: Event) => {
+      const detail = (e as CustomEvent<{ need?: string; roofType?: string }>).detail;
+      if (detail?.need) setNeed(detail.need);
+      if (detail?.roofType) setRoofType(detail.roofType);
+      setDone(false);
+      setStep(0);
+      setStepError("");
+    };
+    window.addEventListener("roofing:preselect", onPreselect);
+    return () => window.removeEventListener("roofing:preselect", onPreselect);
+  }, []);
 
   const activeProject =
     DENVER_PROJECTS.find((p) => p.id === selectedPin) ?? DENVER_PROJECTS[0];
 
+  const handleNextStep = () => {
+    if (step === 2 && zip.trim().length < 3) {
+      setStepError("Please enter your neighborhood or 5-digit ZIP code.");
+      return;
+    }
+    setStepError("");
+    setStep((s) => Math.min(3, s + 1));
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (phone.replace(/\D/g, "").length < 10) {
+      setStepError("Please enter a valid 10-digit phone number.");
+      return;
+    }
+    setStepError("");
     setDone(true);
   };
 
@@ -83,32 +111,34 @@ export function RoofingDenverMapAndEstimator() {
         id="denver-map"
         className="scroll-mt-24 bg-[#F7F6F5] border-b border-[#E8C0B0] px-4 sm:px-9"
       >
-        <div className="mx-auto max-w-[1464px] border-x border-[#E8C0B0] px-4 sm:px-8 py-16 sm:py-20">
+        <div className="mx-auto max-w-[1360px] border-x border-[#E8C0B0] px-4 sm:px-8 py-16 sm:py-20">
           <h2 className="font-span text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal mb-8">
             See completed roofs across Denver Metro
           </h2>
 
-          {/* Custom Minimalist Grayscale SVG Map of Denver Metro with clickable pins */}
-          <div className="relative overflow-hidden rounded-2xl border border-[#DCD5CE] bg-[#ECEAE6]">
+          {/* Custom Minimalist Grayscale SVG Map of Denver Metro with widescreen bounds so all 5 pins stay visible */}
+          <div className="relative overflow-hidden rounded-2xl border border-[#DCD5CE] bg-[#EAE7E2]">
             <svg
-              viewBox="0 0 600 390"
-              className="w-full h-[300px] sm:h-[380px] object-cover"
+              viewBox="0 0 1000 390"
+              preserveAspectRatio="xMidYMid meet"
+              className="block w-full h-auto min-h-[210px] sm:min-h-[300px] lg:h-[380px]"
               role="img"
               aria-label="Interactive Denver Metro project map showing Wash Park, Littleton, Arvada, Golden, and Centennial"
             >
-              {/* Soft grayscale highway grid lines */}
-              <rect width="600" height="390" fill="#EAE7E2" />
-              <path d="M0 175 L600 175" stroke="#D5D0C8" strokeWidth="8" fill="none" />
-              <path d="M295 0 L280 390" stroke="#D5D0C8" strokeWidth="10" fill="none" />
-              <path d="M80 40 Q260 110 520 65" stroke="#DCD7CF" strokeWidth="4" fill="none" />
-              <path d="M60 325 Q290 250 560 340" stroke="#DCD7CF" strokeWidth="5" fill="none" />
-              <path d="M160 0 Q190 220 140 390" stroke="#E0DCD4" strokeWidth="3" fill="none" />
-              <path d="M430 0 Q415 210 470 390" stroke="#E0DCD4" strokeWidth="3" fill="none" />
+              {/* Soft grayscale highway grid lines spanning full width */}
+              <rect width="1000" height="390" fill="#EAE7E2" />
+              <path d="M0 175 L1000 175" stroke="#D5D0C8" strokeWidth="9" fill="none" />
+              <path d="M595 0 L570 390" stroke="#D5D0C8" strokeWidth="11" fill="none" />
+              <path d="M90 50 Q460 120 940 55" stroke="#DCD7CF" strokeWidth="5" fill="none" />
+              <path d="M60 320 Q500 245 960 340" stroke="#DCD7CF" strokeWidth="5" fill="none" />
+              <path d="M320 0 Q355 210 290 390" stroke="#E0DCD4" strokeWidth="3.5" fill="none" />
+              <path d="M770 0 Q745 210 820 390" stroke="#E0DCD4" strokeWidth="3.5" fill="none" />
+              <path d="M120 0 Q145 190 95 390" stroke="#E0DCD4" strokeWidth="3" fill="none" />
 
               {/* Subtle city parks / green zones */}
-              <rect x="275" y="182" width="46" height="34" rx="6" fill="#DFE3DC" />
-              <circle cx="118" cy="182" r="24" fill="#DFE3DC" />
-              <circle cx="362" cy="296" r="20" fill="#DFE3DC" />
+              <rect x="572" y="185" width="56" height="38" rx="8" fill="#DFE3DC" />
+              <circle cx="268" cy="182" r="28" fill="#DFE3DC" />
+              <circle cx="755" cy="292" r="24" fill="#DFE3DC" />
 
               {/* Clickable #E05D38 Project Pins */}
               {DENVER_PROJECTS.map((proj) => {
@@ -117,8 +147,17 @@ export function RoofingDenverMapAndEstimator() {
                   <g
                     key={proj.id}
                     transform={`translate(${proj.cx}, ${proj.cy})`}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Select ${proj.hood}: ${proj.title}`}
                     onClick={() => setSelectedPin(proj.id)}
-                    className="cursor-pointer"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedPin(proj.id);
+                      }
+                    }}
+                    className="cursor-pointer focus:outline-none"
                   >
                     {active && (
                       <circle r="24" fill="#E05D38" opacity="0.22" />
@@ -131,11 +170,14 @@ export function RoofingDenverMapAndEstimator() {
                       className="transition-all duration-200"
                     />
                     <text
-                      y={active ? -18 : -14}
+                      y={active ? -30 : -18}
                       textAnchor="middle"
                       fill="#0B0D0E"
-                      fontSize="11"
-                      fontWeight={active ? "700" : "500"}
+                      stroke="#EAE7E2"
+                      strokeWidth="4.5"
+                      paintOrder="stroke"
+                      fontSize={active ? "16" : "14"}
+                      fontWeight={active ? "700" : "600"}
                       fontFamily="var(--font-jakarta), sans-serif"
                     >
                       {proj.hood}
@@ -145,8 +187,8 @@ export function RoofingDenverMapAndEstimator() {
               })}
             </svg>
 
-            {/* Floating Bottom Project Highlight Bar */}
-            <div className="sm:absolute sm:bottom-5 sm:left-5 bg-white rounded-xl border border-[#DCD5CE] p-4 shadow-md flex items-center gap-4 max-w-[380px] m-3 sm:m-0">
+            {/* Floating Bottom Project Highlight Bar (stacks cleanly below map on mobile & tablet so zero pins are covered) */}
+            <div className="lg:absolute lg:bottom-5 lg:left-5 bg-white rounded-xl border border-[#DCD5CE] p-4 shadow-md flex items-center gap-4 lg:max-w-[360px] m-3 lg:m-0">
               <img
                 src={activeProject.img}
                 alt={activeProject.title}
@@ -157,10 +199,10 @@ export function RoofingDenverMapAndEstimator() {
                   <MapPin className="h-3 w-3" />
                   {activeProject.hood}, CO
                 </p>
-                <p className="text-[14px] font-semibold text-[#0B0D0E] truncate">
+                <p className="text-[14px] font-semibold text-[#0B0D0E] leading-snug">
                   {activeProject.title}
                 </p>
-                <p className="text-[12px] text-[#5D5A57] leading-snug">
+                <p className="text-[12px] text-[#5D5A57] leading-snug mt-0.5">
                   {activeProject.summary}
                 </p>
               </div>
@@ -176,24 +218,24 @@ export function RoofingDenverMapAndEstimator() {
                   key={proj.id}
                   type="button"
                   onClick={() => setSelectedPin(proj.id)}
-                  className={`text-left rounded-xl bg-white overflow-hidden border transition-all cursor-pointer ${
+                  className={`text-left rounded-xl bg-white overflow-hidden border transition-all cursor-pointer flex flex-col ${
                     active
                       ? "border-[#E05D38] ring-1 ring-[#E05D38]"
                       : "border-[#DCD5CE] hover:border-[#0B0D0E]/40"
                   }`}
                 >
-                  <div className="aspect-[16/10] bg-[#E9E6DD] overflow-hidden">
+                  <div className="aspect-[16/10] w-full bg-[#E9E6DD] overflow-hidden">
                     <img
                       src={proj.img}
                       alt={proj.title}
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <div className="p-3.5">
-                    <p className="text-[13px] font-semibold text-[#0B0D0E] truncate">
+                  <div className="p-3.5 flex-1 flex flex-col justify-between">
+                    <p className="text-[13px] font-semibold text-[#0B0D0E] leading-snug">
                       {proj.title}
                     </p>
-                    <p className="text-[12px] text-[#5D5A57] mt-0.5">
+                    <p className="text-[12px] text-[#5D5A57] mt-1">
                       {proj.hood}, CO
                     </p>
                   </div>
@@ -209,7 +251,7 @@ export function RoofingDenverMapAndEstimator() {
         id="quote"
         className="scroll-mt-24 bg-[#F7F6F5] border-b border-[#E8C0B0] px-4 sm:px-9"
       >
-        <div className="mx-auto max-w-[1464px] border-x border-[#E8C0B0] px-4 sm:px-8 py-16 sm:py-24">
+        <div className="mx-auto max-w-[1360px] border-x border-[#E8C0B0] px-4 sm:px-8 py-16 sm:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-8 rounded-2xl bg-white border border-[#DCD5CE] p-6 sm:p-10">
               {done ? (
@@ -314,8 +356,11 @@ export function RoofingDenverMapAndEstimator() {
                         type="text"
                         required
                         value={zip}
-                        onChange={(e) => setZip(e.target.value)}
-                        placeholder="Neighborhood or ZIP code (e.g., Wash Park / 80209)"
+                        onChange={(e) => {
+                          setZip(e.target.value);
+                          if (stepError) setStepError("");
+                        }}
+                        placeholder="Neighborhood or ZIP code (e.g., 80209)"
                         className="mt-6 w-full rounded-xl border border-[#DCD5CE] px-4 py-3.5 text-[15px] text-[#0B0D0E] focus:border-[#E05D38] focus:outline-none"
                       />
                     </div>
@@ -339,7 +384,10 @@ export function RoofingDenverMapAndEstimator() {
                           type="tel"
                           required
                           value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
+                          onChange={(e) => {
+                            setPhone(e.target.value);
+                            if (stepError) setStepError("");
+                          }}
                           placeholder="(303) 555-0100"
                           className="rounded-xl border border-[#DCD5CE] px-4 py-3.5 text-[15px] text-[#0B0D0E] focus:border-[#E05D38] focus:outline-none"
                         />
@@ -347,11 +395,20 @@ export function RoofingDenverMapAndEstimator() {
                     </div>
                   )}
 
+                  {stepError && (
+                    <p role="alert" className="mt-4 text-[13px] font-medium text-[#C84B28]">
+                      {stepError}
+                    </p>
+                  )}
+
                   <div className="mt-8 pt-6 border-t border-[#EFEBE9] flex items-center justify-between gap-4">
                     <button
                       type="button"
                       disabled={step === 0}
-                      onClick={() => setStep((s) => Math.max(0, s - 1))}
+                      onClick={() => {
+                        setStepError("");
+                        setStep((s) => Math.max(0, s - 1));
+                      }}
                       className="rounded-lg bg-[#EFEBE9] px-5 py-3 text-[14px] font-medium text-[#0B0D0E] disabled:opacity-40 cursor-pointer"
                     >
                       ← Back
@@ -360,7 +417,7 @@ export function RoofingDenverMapAndEstimator() {
                     {step < 3 ? (
                       <button
                         type="button"
-                        onClick={() => setStep((s) => Math.min(3, s + 1))}
+                        onClick={handleNextStep}
                         className="rounded-lg bg-[#E05D38] px-7 py-3 text-[15px] font-medium text-white hover:bg-[#C84B28] transition-colors cursor-pointer"
                       >
                         Next Step →
@@ -384,28 +441,45 @@ export function RoofingDenverMapAndEstimator() {
                 Inspection Tracker
               </p>
               <ol className="mt-5 space-y-4">
-                {STEP_LABELS.map((label, idx) => (
-                  <li key={label} className="flex items-center gap-3">
-                    <span
-                      className={`flex h-7 w-7 items-center justify-center rounded-full text-[12px] font-mono font-semibold ${
-                        idx < step || done
-                          ? "bg-[#E05D38] text-white"
-                          : idx === step
-                            ? "bg-[#0B0D0E] text-white"
-                            : "bg-white text-[#5D5A57] border border-[#CDC3B9]"
-                      }`}
-                    >
-                      {idx + 1}
-                    </span>
-                    <span
-                      className={`text-[15px] ${
-                        idx === step ? "font-semibold text-[#0B0D0E]" : "text-[#5D5A57]"
-                      }`}
-                    >
-                      {label}
-                    </span>
-                  </li>
-                ))}
+                {STEP_LABELS.map((label, idx) => {
+                  const clickable = !done && idx <= step;
+                  return (
+                    <li key={label}>
+                      <button
+                        type="button"
+                        disabled={!clickable}
+                        onClick={() => {
+                          if (clickable) {
+                            setStepError("");
+                            setStep(idx);
+                          }
+                        }}
+                        className={`flex items-center gap-3 text-left ${
+                          clickable ? "cursor-pointer hover:opacity-80" : "cursor-default"
+                        }`}
+                      >
+                        <span
+                          className={`flex h-7 w-7 items-center justify-center rounded-full text-[12px] font-mono font-semibold shrink-0 ${
+                            idx < step || done
+                              ? "bg-[#E05D38] text-white"
+                              : idx === step
+                                ? "bg-[#0B0D0E] text-white"
+                                : "bg-white text-[#5D5A57] border border-[#CDC3B9]"
+                          }`}
+                        >
+                          {idx + 1}
+                        </span>
+                        <span
+                          className={`text-[15px] ${
+                            idx === step ? "font-semibold text-[#0B0D0E]" : "text-[#5D5A57]"
+                          }`}
+                        >
+                          {label}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ol>
               <div className="mt-7 pt-5 border-t border-[#CDC3B9] text-[13px] text-[#5D5A57] leading-relaxed">
                 Zero spam, zero obligation. Receive clear roof photos and honest

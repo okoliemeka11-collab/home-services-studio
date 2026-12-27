@@ -126,8 +126,17 @@ export function PlumbingIsometricSplit() {
                 fill={activeZone === "main" ? "#8CE7F5" : "#D4F3FA"}
                 stroke="#0B0D0E"
                 strokeWidth="1.8"
+                role="button"
+                tabIndex={0}
+                aria-label="Inspect Cold Main zone (58 PSI)"
                 onClick={() => setActiveZone("main")}
-                className="cursor-pointer transition-colors duration-300"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveZone("main");
+                  }
+                }}
+                className="cursor-pointer transition-colors duration-300 focus:outline-none"
               />
 
               {/* Zone 2: Tankless Hot Loop (Blush Peach #FAD4CC) */}
@@ -136,8 +145,17 @@ export function PlumbingIsometricSplit() {
                 fill={activeZone === "tankless" ? "#F7B5A5" : "#FAD4CC"}
                 stroke="#0B0D0E"
                 strokeWidth="1.8"
+                role="button"
+                tabIndex={0}
+                aria-label="Inspect Tankless Hot Loop zone (125 degrees)"
                 onClick={() => setActiveZone("tankless")}
-                className="cursor-pointer transition-colors duration-300"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveZone("tankless");
+                  }
+                }}
+                className="cursor-pointer transition-colors duration-300 focus:outline-none"
               />
 
               {/* Zone 3: Sub-Slab Hot Line Hotspot (Coral #FF7B5E) */}
@@ -146,8 +164,17 @@ export function PlumbingIsometricSplit() {
                 fill={activeZone === "slab" ? "#E05A3A" : "#FF7B5E"}
                 stroke="#0B0D0E"
                 strokeWidth="1.8"
+                role="button"
+                tabIndex={0}
+                aria-label="Inspect Sub-Slab Check zone"
                 onClick={() => setActiveZone("slab")}
-                className="cursor-pointer transition-colors duration-300"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveZone("slab");
+                  }
+                }}
+                className="cursor-pointer transition-colors duration-300 focus:outline-none"
               />
 
               {/* Isometric Back Walls */}
@@ -206,8 +233,17 @@ export function PlumbingIsometricSplit() {
               {/* Floating Circular Black Numeric Badges (Q5 signature) */}
               <g
                 transform="translate(186, 304)"
+                role="button"
+                tabIndex={0}
+                aria-label="Cold Main badge 58 PSI"
                 onClick={() => setActiveZone("main")}
-                className="cursor-pointer"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveZone("main");
+                  }
+                }}
+                className="cursor-pointer focus:outline-none"
               >
                 <circle
                   r={activeZone === "main" ? 31 : 27}
@@ -228,8 +264,17 @@ export function PlumbingIsometricSplit() {
 
               <g
                 transform="translate(316, 238)"
+                role="button"
+                tabIndex={0}
+                aria-label="Tankless Loop badge 125 degrees"
                 onClick={() => setActiveZone("tankless")}
-                className="cursor-pointer"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveZone("tankless");
+                  }
+                }}
+                className="cursor-pointer focus:outline-none"
               >
                 <circle
                   r={activeZone === "tankless" ? 31 : 27}
@@ -250,8 +295,17 @@ export function PlumbingIsometricSplit() {
 
               <g
                 transform="translate(360, 344)"
+                role="button"
+                tabIndex={0}
+                aria-label="Sub-Slab Check alert badge"
                 onClick={() => setActiveZone("slab")}
-                className="cursor-pointer"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveZone("slab");
+                  }
+                }}
+                className="cursor-pointer focus:outline-none"
               >
                 <circle
                   r={activeZone === "slab" ? 32 : 27}

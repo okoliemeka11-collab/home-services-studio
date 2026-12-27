@@ -74,6 +74,17 @@ export function PlumbingSystemsSwitcher() {
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => {
+    const onSelectSystem = (e: Event) => {
+      const detail = (e as CustomEvent<number>).detail;
+      if (typeof detail === "number" && detail >= 0 && detail < SYSTEMS.length) {
+        setActiveIdx(detail);
+      }
+    };
+    window.addEventListener("plumbing:select-system", onSelectSystem);
+    return () => window.removeEventListener("plumbing:select-system", onSelectSystem);
+  }, []);
+
   const current = SYSTEMS[activeIdx];
 
   return (
@@ -104,8 +115,10 @@ export function PlumbingSystemsSwitcher() {
                 key={sys.id}
                 src={sys.src}
                 alt={sys.label}
+                loading="eager"
+                decoding="sync"
                 className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-                  idx === activeIdx ? "opacity-100" : "opacity-0"
+                  idx === activeIdx ? "opacity-100 z-[2]" : "opacity-0 z-[1]"
                 }`}
               />
             ))}

@@ -32,7 +32,7 @@ const FAMILY_SPECS = [
     title: "Precision Room-by-Room Balance",
     metric: "±1°F accuracy",
     desc: "Load-calculated airflow balancing and smart thermostat integration eliminate stubborn hot west-facing bedrooms.",
-    img: "/previews/demo-hvac-hero.jpg",
+    img: "/previews/hvac/lineup-zoning.jpg",
   },
   {
     code: "TUNE-UP CLUB",
@@ -59,6 +59,14 @@ export function HvacHeroAndFamily() {
       lineupVideoRef.current.muted = true;
       lineupVideoRef.current.play().catch(() => {});
     }
+    const onSelectSpec = (e: Event) => {
+      const detail = (e as CustomEvent<number>).detail;
+      if (typeof detail === "number" && detail >= 0 && detail < FAMILY_SPECS.length) {
+        setSpecIdx(detail);
+      }
+    };
+    window.addEventListener("hvac:select-spec", onSelectSpec);
+    return () => window.removeEventListener("hvac:select-spec", onSelectSpec);
   }, []);
 
   useEffect(() => {
@@ -99,7 +107,7 @@ export function HvacHeroAndFamily() {
       <section
         ref={heroRef}
         id="top"
-        className="relative min-h-[760px] lg:h-[92vh] max-h-[880px] bg-black text-white overflow-hidden pt-[152px] sm:pt-[160px] flex flex-col justify-between"
+        className="relative min-h-[660px] lg:h-[88vh] max-h-[840px] bg-black text-white overflow-hidden pt-[88px] sm:pt-[96px] flex flex-col justify-between"
       >
         <video
           ref={mediaRef}
@@ -254,7 +262,7 @@ export function HvacHeroAndFamily() {
                   key={spec.code}
                   type="button"
                   onClick={() => setSpecIdx(idx)}
-                  className={`py-3 px-3 rounded-xl font-mono text-[11px] uppercase tracking-[0.08em] text-left transition-all cursor-pointer border ${
+                  className={`py-3 px-3 rounded-xl font-mono text-[11px] uppercase tracking-[0.08em] text-center sm:text-left last:col-span-2 sm:last:col-span-1 transition-all cursor-pointer border ${
                     active
                       ? "bg-white text-black border-white font-bold"
                       : "bg-[#141414] text-white/70 border-white/10 hover:text-white hover:border-white/30"

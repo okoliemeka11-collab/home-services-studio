@@ -1,3 +1,4 @@
+import { PreviewBanner } from "@/components/PreviewBanner";
 import { SmoothScrollEngine } from "@/components/motion/SmoothScrollEngine";
 import { PlumbingHeader } from "@/components/demos/plumbing/PlumbingHeader";
 import { PlumbingHero } from "@/components/demos/plumbing/PlumbingHero";
@@ -11,6 +12,7 @@ export function PlumbingFlagshipPage() {
   return (
     <SmoothScrollEngine>
       <div className="min-h-screen bg-white text-[#0B0D0E] overflow-x-clip">
+        <PreviewBanner businessName="Red River Plumbing & Drain" isDemo />
         <PlumbingHeader />
         <main>
           <PlumbingHero />

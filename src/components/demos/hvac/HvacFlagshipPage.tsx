@@ -1,3 +1,4 @@
+import { PreviewBanner } from "@/components/PreviewBanner";
 import { SmoothScrollEngine } from "@/components/motion/SmoothScrollEngine";
 import { HvacHeader } from "@/components/demos/hvac/HvacHeader";
 import { HvacHeroAndFamily } from "@/components/demos/hvac/HvacHeroAndFamily";
@@ -9,6 +10,7 @@ export function HvacFlagshipPage() {
   return (
     <SmoothScrollEngine>
       <div className="min-h-screen bg-white text-[#1F1F1F] overflow-x-clip">
+        <PreviewBanner businessName="Summit Air & Heating" isDemo />
         <HvacHeader />
         <main>
           <HvacHeroAndFamily />

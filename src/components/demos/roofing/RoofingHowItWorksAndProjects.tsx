@@ -30,10 +30,10 @@ const STEPS = [
   },
   {
     num: "04",
-    title: "Triple magnetic nail sweep",
+    title: "Magnetic nail sweep",
     copy: "We run magnetic sweepers across driveways, patios, and lawns twice before final walkthrough and 10-year warranty handoff.",
-    img: "/previews/roofing/project-gutters.jpg",
-    alt: "Heavy-gauge seamless dark-bronze aluminum gutters",
+    img: "/previews/roofing/step-cleanup.jpg",
+    alt: "Spotless Denver Craftsman driveway, lawn, and new architectural shingle roof after cleanup",
     linkLabel: "View local work",
     href: "#denver-map",
   },
@@ -45,18 +45,24 @@ const SYSTEMS = [
     desc: "Impact-resistant architectural shingles engineered for Front Range hailstorms—often qualifying for homeowner insurance discounts.",
     img: "/previews/demo-roofing-hero.jpg",
     alt: "Class-4 architectural shingle roof in Denver",
+    need: "Full Roof Replacement",
+    roofType: "Architectural Shingles",
   },
   {
     title: "Standing-Seam Metal",
     desc: "Architectural matte-charcoal steel roofs built to shed heavy snow loads and resist wind uplift for 50+ years.",
     img: "/previews/roofing/project-metal-roof.jpg",
     alt: "Standing-seam metal roof in Colorado pines",
+    need: "Full Roof Replacement",
+    roofType: "Standing-Seam Metal",
   },
   {
     title: "Flashing & Seamless Gutters",
     desc: "Custom-formed 5\" & 6\" heavy-gauge aluminum gutters, chimney flashing, skylights, and targeted leak repairs.",
     img: "/previews/roofing/project-gutters.jpg",
     alt: "Seamless dark-bronze aluminum gutters",
+    need: "Seamless Gutters & Trim",
+    roofType: "Not Sure / Need Advice",
   },
 ];
 
@@ -65,6 +71,12 @@ const SYSTEMS = [
  * B9 — 3-Column Roofing Systems showcase
  */
 export function RoofingHowItWorksAndProjects() {
+  const preselectEstimate = (need: string, roofType: string) => {
+    window.dispatchEvent(
+      new CustomEvent("roofing:preselect", { detail: { need, roofType } })
+    );
+  };
+
   return (
     <>
       {/* Section 1: 4-Column How It Works Rail */}
@@ -72,9 +84,9 @@ export function RoofingHowItWorksAndProjects() {
         id="how-it-works"
         className="scroll-mt-24 bg-[#F7F6F5] border-b border-[#E8C0B0] px-4 sm:px-9"
       >
-        <div className="mx-auto max-w-[1464px] border-x border-[#E8C0B0]">
+        <div className="mx-auto max-w-[1360px] border-x border-[#E8C0B0]">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-end px-4 sm:px-8 py-14 border-b border-[#E8C0B0]">
-            <h2 className="lg:col-span-2 text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal max-w-[680px]">
+            <h2 className="lg:col-span-2 font-span text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal max-w-[680px]">
               Colorado&apos;s most transparent roofing &amp; exterior process
             </h2>
             <div className="flex lg:justify-end">
@@ -87,17 +99,17 @@ export function RoofingHowItWorksAndProjects() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#E8C0B0]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step) => (
               <div
                 key={step.num}
-                className="flex flex-col justify-between p-5 sm:p-7"
+                className="flex flex-col p-5 sm:p-7 border-b last:border-b-0 sm:odd:border-r sm:[&:nth-child(3)]:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0 border-[#E8C0B0]"
               >
-                <div>
+                <div className="flex-1 flex flex-col">
                   <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E05D38] font-semibold">
                     Step {step.num}
                   </span>
-                  <h3 className="mt-2.5 text-[22px] leading-[1.2] tracking-[-0.02em] text-[#0B0D0E]">
+                  <h3 className="mt-2.5 text-[21px] xl:text-[22px] leading-[1.2] tracking-[-0.02em] text-[#0B0D0E]">
                     {step.title}
                   </h3>
                   <p className="mt-3 text-[15px] leading-[1.55] text-[#5D5A57]">
@@ -105,7 +117,7 @@ export function RoofingHowItWorksAndProjects() {
                   </p>
                   <a
                     href={step.href}
-                    className="mt-4 inline-block text-[15px] font-medium text-[#E05D38] underline underline-offset-4 hover:text-[#C84B28]"
+                    className="mt-auto pt-4 inline-block self-start text-[15px] font-medium text-[#E05D38] underline underline-offset-4 hover:text-[#C84B28]"
                   >
                     {step.linkLabel}
                   </a>
@@ -129,9 +141,9 @@ export function RoofingHowItWorksAndProjects() {
         id="systems"
         className="scroll-mt-24 bg-[#F7F6F5] border-b border-[#E8C0B0] px-4 sm:px-9"
       >
-        <div className="mx-auto max-w-[1464px] border-x border-[#E8C0B0]">
+        <div className="mx-auto max-w-[1360px] border-x border-[#E8C0B0]">
           <div className="px-4 sm:px-8 py-14 border-b border-[#E8C0B0]">
-            <h2 className="text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal max-w-[660px]">
+            <h2 className="font-span text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal max-w-[660px]">
               Repair-first honesty or full architectural replacement
             </h2>
           </div>
@@ -154,6 +166,7 @@ export function RoofingHowItWorksAndProjects() {
                 </p>
                 <a
                   href="#quote"
+                  onClick={() => preselectEstimate(sys.need, sys.roofType)}
                   className="mt-4 inline-block text-[16px] font-medium text-[#E05D38] underline underline-offset-4 hover:text-[#C84B28] self-start"
                 >
                   Request estimate

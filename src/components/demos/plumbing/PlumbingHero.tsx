@@ -47,7 +47,7 @@ export function PlumbingHero() {
     <section
       ref={heroRef}
       id="top"
-      className="relative w-full min-h-[700px] lg:h-[90vh] max-h-[860px] pt-[152px] sm:pt-[160px] overflow-hidden bg-[#1D1B18] flex items-end"
+      className="relative w-full min-h-[620px] lg:h-[86vh] max-h-[820px] pt-16 sm:pt-24 overflow-hidden bg-[#1D1B18] flex items-end"
     >
       {/* Full-bleed architectural hero VIDEO with subtle parallax & warm editorial grading */}
       <video

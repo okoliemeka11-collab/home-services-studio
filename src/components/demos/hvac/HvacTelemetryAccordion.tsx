@@ -31,10 +31,14 @@ const ACCORDION_ITEMS = [
  * S9 — Synced dark-mode iPhone telemetry mockup switching 4 custom screens live
  */
 export function HvacTelemetryAccordion() {
-  const [active, setActive] = useState(0);
+  const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const [screenIdx, setScreenIdx] = useState<number>(0);
 
   return (
-    <section id="telemetry" className="scroll-mt-24 bg-white text-[#1F1F1F] py-20 sm:py-28">
+    <section
+      id="telemetry"
+      className="scroll-mt-28 bg-white text-[#1F1F1F] pt-20 pb-24 sm:py-28"
+    >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left: Heading + 4-step '+'->'×' Accordion */}
         <div className="lg:col-span-6">
@@ -44,12 +48,19 @@ export function HvacTelemetryAccordion() {
 
           <div className="border-b border-black/10">
             {ACCORDION_ITEMS.map((item) => {
-              const isOpen = active === item.id;
+              const isOpen = openIdx === item.id;
               return (
                 <div key={item.id} className="border-t border-black/10">
                   <button
                     type="button"
-                    onClick={() => setActive(item.id)}
+                    onClick={() => {
+                      if (isOpen) {
+                        setOpenIdx(null);
+                      } else {
+                        setOpenIdx(item.id);
+                        setScreenIdx(item.id);
+                      }
+                    }}
                     aria-expanded={isOpen}
                     className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                   >
@@ -67,13 +78,17 @@ export function HvacTelemetryAccordion() {
                     </span>
                   </button>
                   <div
-                    className={`overflow-hidden transition-all duration-300 ${
-                      isOpen ? "max-h-40 pb-5 opacity-100" : "max-h-0 opacity-0"
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
                     }`}
                   >
-                    <p className="text-[15px] leading-[1.6] text-[#6F7070] pr-10">
-                      {item.body}
-                    </p>
+                    <div className="overflow-hidden">
+                      <p className="pb-5 text-[15px] leading-[1.6] text-[#6F7070] pr-6 sm:pr-10">
+                        {item.body}
+                      </p>
+                    </div>
                   </div>
                 </div>
               );
@@ -98,7 +113,7 @@ export function HvacTelemetryAccordion() {
               </div>
 
               {/* Screen 0: Radial Comfort Ring */}
-              {active === 0 && (
+              {screenIdx === 0 && (
                 <div className="my-auto text-center">
                   <div className="mx-auto flex h-44 w-44 items-center justify-center rounded-full border-[10px] border-[#10B981]/25 relative">
                     <div className="absolute inset-[-10px] rounded-full border-[10px] border-transparent border-t-[#10B981] border-r-[#10B981] rotate-45" />
@@ -119,7 +134,7 @@ export function HvacTelemetryAccordion() {
               )}
 
               {/* Screen 1: SRP/APS July Savings Bar Chart */}
-              {active === 1 && (
+              {screenIdx === 1 && (
                 <div className="my-auto">
                   <p className="font-mono text-[11px] text-white/55 uppercase">
                     July APS Comparison
@@ -152,7 +167,7 @@ export function HvacTelemetryAccordion() {
               )}
 
               {/* Screen 2: Live Zone Toggle + 24h Curve */}
-              {active === 2 && (
+              {screenIdx === 2 && (
                 <div className="my-auto">
                   <div className="flex items-center justify-between rounded-2xl bg-white/5 p-4 border border-white/10">
                     <div>
@@ -190,7 +205,7 @@ export function HvacTelemetryAccordion() {
               )}
 
               {/* Screen 3: No-Commission Insight Card */}
-              {active === 3 && (
+              {screenIdx === 3 && (
                 <div className="my-auto rounded-2xl bg-white/5 border border-white/10 p-5">
                   <p className="font-mono text-[11px] uppercase text-[#10B981]">
                     Diagnostic Verified

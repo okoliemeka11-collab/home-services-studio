@@ -41,14 +41,14 @@ export function PlumbingRichSplitAndBento() {
   }, []);
 
   return (
-    <div id="guarantee" className="scroll-mt-24 bg-white">
+    <div className="bg-white">
       {/* Q11 — Zero-Gap 50/50 Edge-to-Edge Rich Split Box */}
       <section className="mx-auto max-w-[1280px] px-4 sm:px-6 pt-4">
         <div
           ref={splitRef}
           className="grid grid-cols-1 md:grid-cols-2 gap-0 overflow-hidden rounded-3xl"
         >
-          <div className="relative aspect-square overflow-hidden bg-[#EAE5DD]">
+          <div className="relative aspect-[4/3] md:aspect-square overflow-hidden bg-[#EAE5DD]">
             <img
               ref={photoRef}
               src="/previews/plumbing/craft-manifold.jpg"
@@ -57,21 +57,35 @@ export function PlumbingRichSplitAndBento() {
             />
           </div>
 
-          <div className="aspect-square bg-[#E05A3A] text-[#FFF3D2] flex flex-col justify-between p-8 sm:p-12 overflow-hidden">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FFF3D2]/85">
+          <div className="min-h-[280px] md:min-h-0 md:aspect-square bg-[#C94828] text-white flex flex-col justify-between p-8 sm:p-12 overflow-hidden">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/95 font-semibold">
               The Red River Standard
             </p>
 
-            <div className="h-[1.25em] overflow-hidden font-quilt text-[clamp(2.4rem,4.4vw,4.25rem)] leading-[1.25] tracking-[-0.025em]">
+            <div className="my-8 md:my-0 h-[1.28em] overflow-hidden font-quilt text-[clamp(1.75rem,3.6vw,3.65rem)] leading-[1.28] tracking-[-0.025em]">
               <div className="kinetic-word-track">
-                <div className="h-[1.25em]">60-min dispatch.</div>
-                <div className="h-[1.25em]">Upfront flat rate.</div>
-                <div className="h-[1.25em]">Zero mess left.</div>
-                <div className="h-[1.25em]">Master licensed.</div>
+                <div className="h-[1.28em] flex items-center whitespace-nowrap">
+                  60-min dispatch.
+                </div>
+                <div className="h-[1.28em] flex items-center whitespace-nowrap">
+                  Upfront flat rate.
+                </div>
+                <div className="h-[1.28em] flex items-center whitespace-nowrap">
+                  Zero mess left.
+                </div>
+                <div className="h-[1.28em] flex items-center whitespace-nowrap">
+                  Master licensed.
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="h-[1.28em] flex items-center whitespace-nowrap"
+                >
+                  60-min dispatch.
+                </div>
               </div>
             </div>
 
-            <p className="text-[14px] sm:text-[15px] text-[#FFF3D2]/90 max-w-[34ch]">
+            <p className="text-[14px] sm:text-[15px] text-white/95 max-w-[34ch]">
               Background-checked Austin employees—never mystery subcontractors
               or surprise hourly overtime billing.
             </p>
@@ -108,22 +122,46 @@ export function PlumbingRichSplitAndBento() {
         </div>
       </section>
 
-      {/* Q13–Q16 — Zero-Gap 3x2 Checkerboard Benefits Bento over #FAF6F0 Cream */}
-      <section className="mx-auto max-w-[1280px] px-4 sm:px-6 pb-8">
+      {/* Q13–Q16 — Strict Alternating 3x2 Checkerboard Benefits Bento (#guarantee) */}
+      <section
+        id="guarantee"
+        className="scroll-mt-28 mx-auto max-w-[1280px] px-4 sm:px-6 pb-8"
+      >
         <div className="bg-[#FAF6F0] rounded-3xl py-12 sm:py-16 px-4 sm:px-8">
-          <div className="mx-auto max-w-[1088px] grid grid-cols-1 md:grid-cols-3 gap-0 overflow-hidden rounded-2xl">
-            {/* Tile 1: Cream Title Tile */}
-            <div className="aspect-square bg-[#FAF6F0] p-7 sm:p-9 flex flex-col justify-between">
+          <div className="mx-auto max-w-[1088px] mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.175em] text-[#144F54]">
                 Why Red River
               </p>
-              <h3 className="font-quilt text-[clamp(1.85rem,2.6vw,2.45rem)] leading-[1.1] tracking-[-0.02em] text-[#0B0D0E]">
+              <h3 className="mt-2 font-quilt text-[clamp(1.85rem,2.8vw,2.6rem)] leading-[1.1] tracking-[-0.02em] text-[#0B0D0E]">
                 One crew, total peace of mind.
               </h3>
             </div>
+            <p className="text-[14px] sm:text-[15px] text-[#5A5F62] max-w-[34ch]">
+              Written flat-rate pricing, licensed Austin master plumbers, and
+              spotless floors backed by our 2-year guarantee.
+            </p>
+          </div>
+
+          {/* Strict Checkerboard: Solid <-> Photo both horizontally, vertically, and stacked on mobile */}
+          <div className="mx-auto max-w-[1088px] grid grid-cols-1 md:grid-cols-3 gap-0 overflow-hidden rounded-2xl">
+            {/* Tile 1: Solid Cyan #8CE7F5 */}
+            <div className="min-h-[210px] md:min-h-0 md:aspect-square bg-[#8CE7F5] text-[#0B0D0E] p-7 sm:p-9 flex flex-col justify-between">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.175em] text-[#0B0D0E]/75">
+                  Emergency Ready
+                </p>
+                <p className="mt-2 font-quilt text-[clamp(2.2rem,3vw,2.9rem)] leading-[1.02] tracking-[-0.02em]">
+                  Under 60 Min
+                </p>
+              </div>
+              <p className="mt-6 md:mt-0 font-quilt text-[18px] sm:text-[21px] leading-[1.25]">
+                Fast Austin arrival windows with live text updates on the way.
+              </p>
+            </div>
 
             {/* Tile 2: 1:1 Photo */}
-            <div className="aspect-square overflow-hidden bg-[#EAE5DD]">
+            <div className="aspect-[4/3] md:aspect-square overflow-hidden bg-[#EAE5DD]">
               <img
                 src="/previews/plumbing/craft-manifold.jpg"
                 alt="Copper manifold craftsmanship"
@@ -131,38 +169,32 @@ export function PlumbingRichSplitAndBento() {
               />
             </div>
 
-            {/* Tile 3: Solid Terracotta #E05A3A Metric Tile (Q14) */}
-            <div className="aspect-square bg-[#E05A3A] text-[#0B0D0E] p-7 sm:p-9 flex flex-col justify-between">
+            {/* Tile 3: Solid Terracotta #E05A3A */}
+            <div className="min-h-[210px] md:min-h-0 md:aspect-square bg-[#E05A3A] text-[#0B0D0E] p-7 sm:p-9 flex flex-col justify-between">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.175em] text-[#0B0D0E]/75">
+                <p className="text-[11px] font-bold uppercase tracking-[0.175em] text-[#0B0D0E]/80">
                   Industry-Leading
                 </p>
                 <p className="mt-2 font-quilt text-[clamp(2.2rem,3vw,2.9rem)] leading-[1.02] tracking-[-0.02em]">
                   2-Year Warranty
                 </p>
               </div>
-              <p className="font-quilt text-[18px] sm:text-[21px] leading-[1.25]">
+              <p className="mt-6 md:mt-0 font-quilt text-[18px] sm:text-[21px] leading-[1.25]">
                 Written parts &amp; labor guarantee on every repair and install.
               </p>
             </div>
 
-            {/* Tile 4: Solid Cyan #8CE7F5 Metric Tile */}
-            <div className="aspect-square bg-[#8CE7F5] text-[#0B0D0E] p-7 sm:p-9 flex flex-col justify-between">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.175em] text-[#0B0D0E]/70">
-                  Emergency Ready
-                </p>
-                <p className="mt-2 font-quilt text-[clamp(2.2rem,3vw,2.9rem)] leading-[1.02] tracking-[-0.02em]">
-                  Under 60 Min
-                </p>
-              </div>
-              <p className="font-quilt text-[18px] sm:text-[21px] leading-[1.25]">
-                Fast Austin arrival windows with live text updates on the way.
-              </p>
+            {/* Tile 4: 1:1 Photo */}
+            <div className="aspect-[4/3] md:aspect-square overflow-hidden bg-[#EAE5DD]">
+              <img
+                src="/previews/plumbing/tab-tankless.jpg"
+                alt="Wall-hung tankless water heater system"
+                className="h-full w-full object-cover"
+              />
             </div>
 
-            {/* Tile 5: Solid Black #0B0D0E Contrast Stat Tile (Q15) */}
-            <div className="aspect-square bg-[#0B0D0E] text-white p-7 sm:p-9 flex flex-col justify-between">
+            {/* Tile 5: Solid Black #0B0D0E Contrast Stat Tile (Q15 center bottom) */}
+            <div className="min-h-[210px] md:min-h-0 md:aspect-square bg-[#0B0D0E] text-white p-7 sm:p-9 flex flex-col justify-between">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.175em] text-[#FF7B5E]">
                   Google Rating
@@ -171,13 +203,13 @@ export function PlumbingRichSplitAndBento() {
                   4.9★
                 </p>
               </div>
-              <p className="font-quilt text-[18px] sm:text-[21px] leading-[1.25] text-white/95">
+              <p className="mt-6 md:mt-0 font-quilt text-[18px] sm:text-[21px] leading-[1.25] text-white/95">
                 312+ verified five-star reviews from Austin homeowners.
               </p>
             </div>
 
             {/* Tile 6: 1:1 Photo */}
-            <div className="aspect-square overflow-hidden bg-[#EAE5DD]">
+            <div className="aspect-[4/3] md:aspect-square overflow-hidden bg-[#EAE5DD]">
               <img
                 src="/previews/plumbing/tab-drain-bath.jpg"
                 alt="Modern luxury soaking tub plumbing"

@@ -52,10 +52,19 @@ export function SmoothScrollEngine({ children }: { children: React.ReactNode }) 
       if (!target) return;
       const hash = target.getAttribute("href");
       if (!hash || hash === "#") return;
-      const el = document.querySelector(hash);
+      if (hash === "#top") {
+        e.preventDefault();
+        lenis.scrollTo(0, { duration: 0.9 });
+        return;
+      }
+      const el = document.querySelector(hash) as HTMLElement | null;
       if (el) {
         e.preventDefault();
-        lenis.scrollTo(el as HTMLElement, { offset: -20, duration: 1.25 });
+        const header = document.querySelector("header");
+        const headerH = header ? header.getBoundingClientRect().height : 0;
+        const scrollMt = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+        const dynamicOffset = -Math.max(headerH + 16, scrollMt, 88);
+        lenis.scrollTo(el, { offset: dynamicOffset, duration: 0.9 });
       }
     };
     document.addEventListener("click", handleAnchorClick);

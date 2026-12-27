@@ -67,12 +67,12 @@ export function RoofingHero() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(95deg, rgba(16,14,12,0.72) 0%, rgba(16,14,12,0.42) 56%, rgba(16,14,12,0.2) 100%)",
+            "linear-gradient(95deg, rgba(16,14,12,0.82) 0%, rgba(16,14,12,0.58) 56%, rgba(16,14,12,0.28) 100%)",
         }}
       />
 
       {/* B5 — Continuous Vertical Rail Frame + Top Inset Horizontal Rule */}
-      <div className="relative z-10 mx-auto max-w-[1464px] border-x border-[#E8C0B0] min-h-[640px] lg:min-h-[760px] flex flex-col justify-between">
+      <div className="relative z-10 mx-auto max-w-[1360px] border-x border-[#E8C0B0] min-h-[600px] lg:min-h-[720px] flex flex-col justify-between">
         {/* Top horizontal inset hairline rule */}
         <div className="pt-7 sm:pt-9">
           <div className="w-full border-t border-[#E8C0B0]" />
@@ -97,7 +97,7 @@ export function RoofingHero() {
             </a>
             <a
               href="tel:+13035550148"
-              className="inline-flex items-center justify-center rounded-lg bg-white/15 backdrop-blur-xs border border-white/60 text-white px-6 py-4 text-[15px] font-medium hover:bg-white/25 transition-colors duration-150"
+              className="inline-flex items-center justify-center rounded-lg bg-black/35 backdrop-blur-xs border border-white/75 text-white px-6 py-4 text-[15px] font-medium hover:bg-black/50 transition-colors duration-150"
             >
               Call (303) 555-0148
             </a>

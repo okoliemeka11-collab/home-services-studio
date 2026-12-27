@@ -1,3 +1,4 @@
+import { PreviewBanner } from "@/components/PreviewBanner";
 import { SmoothScrollEngine } from "@/components/motion/SmoothScrollEngine";
 import { RoofingHeader } from "@/components/demos/roofing/RoofingHeader";
 import { RoofingHero } from "@/components/demos/roofing/RoofingHero";
@@ -10,6 +11,7 @@ export function RoofingFlagshipPage() {
   return (
     <SmoothScrollEngine>
       <div className="min-h-screen bg-[#F7F6F5] text-[#0B0D0E] overflow-x-clip">
+        <PreviewBanner businessName="Front Range Roofing & Exterior" isDemo />
         <RoofingHeader />
         <main>
           <RoofingHero />

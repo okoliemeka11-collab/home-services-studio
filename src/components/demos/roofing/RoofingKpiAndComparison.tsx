@@ -44,8 +44,8 @@ export function RoofingKpiAndComparison() {
     <>
       {/* B10: 2x2 Dual-Layer KPI Proof Cards */}
       <section className="bg-[#F7F6F5] border-b border-[#E8C0B0] px-4 sm:px-9">
-        <div className="mx-auto max-w-[1464px] border-x border-[#E8C0B0] px-4 sm:px-8 py-14 sm:py-20">
-          <h2 className="text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal mb-10 sm:mb-12">
+        <div className="mx-auto max-w-[1360px] border-x border-[#E8C0B0] px-4 sm:px-8 py-14 sm:py-20">
+          <h2 className="font-span text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal mb-10 sm:mb-12">
             Trusted by hundreds of Denver homeowners
           </h2>
 
@@ -105,8 +105,8 @@ export function RoofingKpiAndComparison() {
 
       {/* B11: Comparison Matrix */}
       <section className="bg-[#F7F6F5] border-b border-[#E8C0B0] px-4 sm:px-9">
-        <div className="mx-auto max-w-[1464px] border-x border-[#E8C0B0] px-4 sm:px-8 py-16 sm:py-24">
-          <h2 className="text-center text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal mb-12">
+        <div className="mx-auto max-w-[1360px] border-x border-[#E8C0B0] px-4 sm:px-8 py-16 sm:py-24">
+          <h2 className="font-span text-center text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal mb-12">
             Why homeowners choose Front Range
           </h2>
 
@@ -127,7 +127,14 @@ export function RoofingKpiAndComparison() {
                 className="grid grid-cols-[1fr_84px_84px] sm:grid-cols-[1fr_130px_130px] items-center border-t border-[#DCD5CE] py-5 sm:py-6 gap-2"
               >
                 <p className="text-[15px] sm:text-[18px] leading-[1.4] text-[#0B0D0E]">
-                  {row}
+                  {row.includes("(GAF #RC-88241)") ? (
+                    <>
+                      {row.replace(" (GAF #RC-88241)", "")}{" "}
+                      <span className="whitespace-nowrap">(GAF #RC-88241)</span>
+                    </>
+                  ) : (
+                    row
+                  )}
                 </p>
                 <div className="flex justify-center">
                   <Check className="h-6 w-6 text-[#E05D38] stroke-[2.5]" />
@@ -146,10 +153,10 @@ export function RoofingKpiAndComparison() {
         id="protections"
         className="scroll-mt-24 bg-[#F7F6F5] border-b border-[#E8C0B0] px-4 sm:px-9"
       >
-        <div className="mx-auto max-w-[1464px] border-x border-[#E8C0B0] px-4 sm:px-6 py-6 sm:py-8">
+        <div className="mx-auto max-w-[1360px] border-x border-[#E8C0B0] px-4 sm:px-6 py-6 sm:py-8">
           <div className="rounded-2xl bg-[#E9E6DD] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 p-7 sm:p-12 items-center">
             <div className="max-w-[520px]">
-              <h2 className="text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal">
+              <h2 className="font-span text-[clamp(1.85rem,2.8vw,2.45rem)] leading-[1.12] tracking-[-0.02em] text-[#0B0D0E] font-normal">
                 Have peace of mind with Front Range Protections
               </h2>
               <p className="mt-4 text-[16px] leading-[1.6] text-[#5D5A57]">
@@ -158,7 +165,7 @@ export function RoofingKpiAndComparison() {
               </p>
               <a
                 href="#quote"
-                className="mt-7 inline-flex items-center justify-center rounded-lg bg-[#CDC3B9] text-[#0B0D0E] px-6 py-3.5 text-[15px] font-medium hover:bg-[#B8ACA0] transition-colors duration-150"
+                className="mt-7 inline-flex items-center justify-center rounded-lg bg-[#0B0D0E] text-white px-6 py-3.5 text-[15px] font-medium hover:bg-[#2B2E30] transition-colors duration-150"
               >
                 Request Free Photo Report
               </a>

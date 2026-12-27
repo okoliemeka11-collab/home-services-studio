@@ -16,20 +16,36 @@ export function PlumbingDispatchIntake() {
   const [address, setAddress] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [bookError, setBookError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   const [cbName, setCbName] = useState("");
   const [cbPhone, setCbPhone] = useState("");
+  const [cbError, setCbError] = useState("");
   const [cbDone, setCbDone] = useState(false);
 
   const handleBook = (e: React.FormEvent) => {
     e.preventDefault();
+    if (phone.replace(/\D/g, "").length < 10) {
+      setBookError("Please enter a valid 10-digit phone number.");
+      return;
+    }
+    setBookError("");
     setSubmitted(true);
   };
 
   const handleCallback = (e: React.FormEvent) => {
     e.preventDefault();
+    if (cbPhone.replace(/\D/g, "").length < 10) {
+      setCbError("Enter a 10-digit callback number.");
+      return;
+    }
+    setCbError("");
     setCbDone(true);
+  };
+
+  const jumpToSystem = (idx: number) => {
+    window.dispatchEvent(new CustomEvent("plumbing:select-system", { detail: idx }));
   };
 
   const handleBackToTop = () => {
@@ -48,7 +64,9 @@ export function PlumbingDispatchIntake() {
           Texas Standards
         </p>
         <h3 className="mt-4 font-quilt font-normal text-[#0B0D0E] text-[clamp(1.65rem,2.6vw,2.25rem)] leading-[1.18] tracking-[-0.015em] max-w-[580px] mx-auto">
-          Licensed TX Master Plumber #M-41892, code-grade copper &amp; PEX-A
+          Licensed TX Master Plumber{" "}
+          <span className="whitespace-nowrap">#M-41892</span>, code-grade
+          copper &amp; PEX-A
         </h3>
         <p className="mt-3 text-[15px] leading-[1.6] text-[#5A5F62] max-w-[520px] mx-auto">
           Serving Austin, Round Rock, Cedar Park, Pflugerville, Lakeway, Buda,
@@ -113,25 +131,26 @@ export function PlumbingDispatchIntake() {
                 </h2>
 
                 {/* 1-Tap Urgency Selector */}
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-5 grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 sm:gap-2">
                   {(
                     [
-                      "Emergency Now",
-                      "Tankless Upgrade",
-                      "Drain / Slab Check",
-                    ] as Urgency[]
+                      { value: "Emergency Now", short: "Emergency" },
+                      { value: "Tankless Upgrade", short: "Tankless" },
+                      { value: "Drain / Slab Check", short: "Drain / Slab" },
+                    ] as { value: Urgency; short: string }[]
                   ).map((opt) => (
                     <button
-                      key={opt}
+                      key={opt.value}
                       type="button"
-                      onClick={() => setUrgency(opt)}
-                      className={`rounded-full px-3.5 py-2 text-[12px] font-medium transition-colors cursor-pointer border ${
-                        urgency === opt
+                      onClick={() => setUrgency(opt.value)}
+                      className={`rounded-full px-2 sm:px-3.5 py-2 text-[11px] sm:text-[12px] font-medium transition-colors cursor-pointer border whitespace-nowrap ${
+                        urgency === opt.value
                           ? "bg-[#0B0D0E] text-white border-[#0B0D0E]"
                           : "bg-white text-[#0B0D0E] border-black/15 hover:border-black/40"
                       }`}
                     >
-                      {opt}
+                      <span className="sm:hidden">{opt.short}</span>
+                      <span className="hidden sm:inline">{opt.value}</span>
                     </button>
                   ))}
                 </div>
@@ -142,7 +161,7 @@ export function PlumbingDispatchIntake() {
                     required
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    placeholder="Austin street address or ZIP (e.g., 78704)"
+                    placeholder="Austin address or ZIP (78704)"
                     className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-[14px] text-[#0B0D0E] placeholder:text-[#7A7E82] focus:border-[#0B0D0E] focus:outline-none"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -158,12 +177,21 @@ export function PlumbingDispatchIntake() {
                       type="tel"
                       required
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        if (bookError) setBookError("");
+                      }}
                       placeholder="(512) 555-0100"
                       className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-[14px] text-[#0B0D0E] placeholder:text-[#7A7E82] focus:border-[#0B0D0E] focus:outline-none"
                     />
                   </div>
                 </div>
+
+                {bookError && (
+                  <p role="alert" className="mt-3 text-[12px] font-medium text-[#C94828]">
+                    {bookError}
+                  </p>
+                )}
 
                 <button
                   type="submit"
@@ -187,10 +215,23 @@ export function PlumbingDispatchIntake() {
                 Need a quick callback from our Austin dispatcher?
               </p>
               {cbDone ? (
-                <p className="mt-4 text-[13px] text-[#8CE7F5]">
-                  Preview Mode: Callback logged for {cbName || "homeowner"} at{" "}
-                  {cbPhone || "your number"}.
-                </p>
+                <div className="mt-4 space-y-3">
+                  <p className="text-[13px] text-[#8CE7F5]">
+                    Preview Mode: Callback logged for {cbName || "homeowner"} at{" "}
+                    {cbPhone || "your number"}.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCbDone(false);
+                      setCbName("");
+                      setCbPhone("");
+                    }}
+                    className="rounded-full border border-white/25 px-5 py-2 text-[12px] font-medium text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  >
+                    Request another callback
+                  </button>
+                </div>
               ) : (
                 <form onSubmit={handleCallback} className="mt-5 space-y-3">
                   <input
@@ -205,13 +246,21 @@ export function PlumbingDispatchIntake() {
                     type="tel"
                     required
                     value={cbPhone}
-                    onChange={(e) => setCbPhone(e.target.value)}
+                    onChange={(e) => {
+                      setCbPhone(e.target.value);
+                      if (cbError) setCbError("");
+                    }}
                     placeholder="(512) 555-0100"
                     className="w-full rounded-xl bg-[#26282A] border border-white/10 px-4 py-3 text-[14px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
                   />
+                  {cbError && (
+                    <p role="alert" className="text-[12px] text-[#FF9E87]">
+                      {cbError}
+                    </p>
+                  )}
                   <button
                     type="submit"
-                    className="rounded-full bg-white text-[#0B0D0E] px-7 py-2.5 text-[14px] font-medium hover:bg-[#D8D8D8] transition-colors cursor-pointer"
+                    className="w-full sm:w-auto rounded-full bg-white text-[#0B0D0E] px-7 py-2.5 text-[14px] font-medium hover:bg-[#D8D8D8] transition-colors cursor-pointer"
                   >
                     Submit
                   </button>
@@ -229,10 +278,38 @@ export function PlumbingDispatchIntake() {
                   Services
                 </p>
                 <ul className="space-y-2.5 text-white/85">
-                  <li><a href="#systems" className="hover:text-white">Emergency Dispatch</a></li>
-                  <li><a href="#systems" className="hover:text-white">Tankless Heaters</a></li>
-                  <li><a href="#systems" className="hover:text-white">Hydro-Jet Drains</a></li>
-                  <li><a href="#how-it-works" className="hover:text-white">Slab Leak Detection</a></li>
+                  <li>
+                    <a
+                      href="#systems"
+                      onClick={() => jumpToSystem(0)}
+                      className="hover:text-white"
+                    >
+                      Emergency Dispatch
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#systems"
+                      onClick={() => jumpToSystem(1)}
+                      className="hover:text-white"
+                    >
+                      Tankless Heaters
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#systems"
+                      onClick={() => jumpToSystem(2)}
+                      className="hover:text-white"
+                    >
+                      Hydro-Jet Drains
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#how-it-works" className="hover:text-white">
+                      Slab Leak Detection
+                    </a>
+                  </li>
                 </ul>
               </div>
               <div>
