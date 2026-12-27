@@ -11,13 +11,16 @@ import { Phone } from "lucide-react";
  */
 export function PlumbingHero() {
   const heroRef = useRef<HTMLElement>(null);
-  const bgRef = useRef<HTMLImageElement>(null);
+  const bgRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const hero = heroRef.current;
     const bg = bgRef.current;
     if (!hero || !bg) return;
+
+    bg.muted = true;
+    bg.play().catch(() => {});
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -46,12 +49,18 @@ export function PlumbingHero() {
       id="top"
       className="relative w-full min-h-[700px] lg:h-[90vh] max-h-[860px] pt-[152px] sm:pt-[160px] overflow-hidden bg-[#1D1B18] flex items-end"
     >
-      {/* Full-bleed architectural hero image with subtle parallax */}
-      <img
+      {/* Full-bleed architectural hero VIDEO with subtle parallax & warm editorial grading */}
+      <video
         ref={bgRef}
-        src="/previews/plumbing/hero-austin.jpg"
-        alt="Modern Austin Hill Country kitchen with unlacquered brushed copper faucet and honed limestone"
-        className="js-quilt-hero-bg absolute inset-0 h-full w-full object-cover object-center will-change-transform"
+        src="/videos/plumbing-hero.mp4"
+        poster="/previews/plumbing/hero-austin.jpg"
+        aria-label="Crystal-clear water flowing smoothly from a modern fixture"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        className="js-quilt-hero-bg js-video-slot absolute inset-0 h-full w-full object-cover object-center will-change-transform sepia-[0.12] contrast-[1.06] brightness-[0.88]"
       />
 
       {/* Focused bottom-left darkening gradient for effortless white serif legibility */}

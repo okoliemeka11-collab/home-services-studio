@@ -51,13 +51,24 @@ const FAMILY_SPECS = [
 export function HvacHeroAndFamily() {
   const [specIdx, setSpecIdx] = useState(0);
   const heroRef = useRef<HTMLElement>(null);
-  const mediaRef = useRef<HTMLImageElement>(null);
+  const mediaRef = useRef<HTMLVideoElement>(null);
+  const lineupVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (lineupVideoRef.current) {
+      lineupVideoRef.current.muted = true;
+      lineupVideoRef.current.play().catch(() => {});
+    }
+  }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const hero = heroRef.current;
     const media = mediaRef.current;
     if (!hero || !media) return;
+
+    media.muted = true;
+    media.play().catch(() => {});
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -90,18 +101,24 @@ export function HvacHeroAndFamily() {
         id="top"
         className="relative min-h-[760px] lg:h-[92vh] max-h-[880px] bg-black text-white overflow-hidden pt-[152px] sm:pt-[160px] flex flex-col justify-between"
       >
-        <img
+        <video
           ref={mediaRef}
-          src="/previews/hvac/hero-phoenix-hardware.jpg"
-          alt="Sleek matte-charcoal smart climate controller and anodized cooling fins in pure dark studio light"
-          className="js-span-hero-bg absolute inset-0 h-full w-full object-cover object-right will-change-transform opacity-85"
+          src="/videos/hvac-hero.mp4"
+          poster="/previews/hvac/hero-phoenix-hardware.jpg"
+          aria-label="Sleek dark architectural interior and steel shadows"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="js-span-hero-bg js-video-slot absolute inset-0 h-full w-full object-cover object-right will-change-transform opacity-90 brightness-[0.85] contrast-[1.12]"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.52) 48%, rgba(0,0,0,0.18) 100%)",
+              "linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.56) 52%, rgba(0,0,0,0.46) 100%)",
           }}
         />
 
@@ -165,7 +182,7 @@ export function HvacHeroAndFamily() {
       {/* S5: Pure #000000 System Family Lineup with 5 Interactive Spec Tabs */}
       <section
         id="systems"
-        className="scroll-mt-24 bg-black text-white py-20 sm:py-24 overflow-hidden"
+        className="scroll-mt-32 bg-black text-white py-20 sm:py-24 overflow-hidden"
       >
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
@@ -188,18 +205,35 @@ export function HvacHeroAndFamily() {
           </div>
 
           <div className="relative aspect-[16/9] max-h-[500px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#121212]">
-            {FAMILY_SPECS.map((spec, idx) => (
-              <img
-                key={spec.code}
-                src={spec.img}
-                alt={spec.title}
-                loading="eager"
-                decoding="sync"
-                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ease-out ${
-                  idx === specIdx ? "opacity-100 z-[2]" : "opacity-0 z-[1]"
-                }`}
-              />
-            ))}
+            {/* SPAN-style ambient studio lineup VIDEO (active on default tab 0) */}
+            <video
+              ref={lineupVideoRef}
+              src="/videos/hvac-lineup.mp4"
+              poster="/previews/demo-hvac-hero.jpg"
+              aria-label="Minimalist dark modern room climate ambiance"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              className={`js-video-slot absolute inset-0 h-full w-full object-cover brightness-[0.82] contrast-[1.12] saturate-[0.88] transition-opacity duration-300 ease-out ${
+                specIdx === 0 ? "opacity-100 z-[2]" : "opacity-0 z-[1]"
+              }`}
+            />
+            {FAMILY_SPECS.map((spec, idx) =>
+              idx === 0 ? null : (
+                <img
+                  key={spec.code}
+                  src={spec.img}
+                  alt={spec.title}
+                  loading="eager"
+                  decoding="sync"
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ease-out ${
+                    idx === specIdx ? "opacity-100 z-[2]" : "opacity-0 z-[1]"
+                  }`}
+                />
+              )
+            )}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-28 bg-gradient-to-t from-black/80 to-transparent"

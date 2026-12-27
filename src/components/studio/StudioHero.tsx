@@ -11,14 +11,16 @@ import {
 
 const HERO_SLIDES = [
   {
-    src: "/studio/hero-architectural-1.jpg",
-    alt: "Modern American luxury residence exterior at golden hour with cedar soffits and bronze steel glazing",
-    caption: "Architectural Exterior & Craftsmanship",
+    src: "/videos/studio-hero.mp4",
+    poster: "/studio/hero-architectural-1.jpg",
+    alt: "Modern architectural living space with warm timber and sunlit glass",
+    caption: "Architectural Living & Daylight",
   },
   {
-    src: "/studio/hero-architectural-2.jpg",
-    alt: "Bespoke modern kitchen and stone living space with brushed brass fixtures and warm window shadows",
-    caption: "Bespoke Interior & Mechanical Precision",
+    src: "/videos/studio-inset.mp4",
+    poster: "/studio/hero-architectural-2.jpg",
+    alt: "Spacious modern kitchen interior with natural skylight shadows",
+    caption: "Bespoke Interior & Materiality",
   },
 ];
 
@@ -109,7 +111,7 @@ export function StudioHero() {
       id="top"
       className="js-hero relative z-0 min-h-[100svh] w-full overflow-hidden bg-[#1D1814] text-white"
     >
-      {/* M4 + M5 — Full-bleed receding background media */}
+      {/* M4 + M5 — Full-bleed receding background VIDEO REEL */}
       <div
         ref={mediaRef}
         className="js-hero-media absolute inset-0 will-change-transform origin-center"
@@ -117,20 +119,32 @@ export function StudioHero() {
         {HERO_SLIDES.map((slide, idx) => {
           const isCurrent = idx === active;
           return (
-            <motion.img
+            <motion.video
               key={slide.src}
               src={slide.src}
-              alt={slide.alt}
+              poster={slide.poster}
+              aria-label={slide.alt}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              ref={(el) => {
+                if (el) {
+                  el.muted = true;
+                  el.play().catch(() => {});
+                }
+              }}
               initial={false}
               animate={{
                 opacity: isCurrent ? 1 : 0,
                 scale: isCurrent ? 1.0 : 1.04,
               }}
               transition={{
-                opacity: { duration: 1.1, ease: [0.22, 1, 0.36, 1] },
+                opacity: { duration: 1.0, ease: [0.22, 1, 0.36, 1] },
                 scale: { duration: 7.0, ease: "easeOut" },
               }}
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              className="js-video-slot absolute inset-0 h-full w-full object-cover object-center contrast-[1.04] brightness-[0.88]"
             />
           );
         })}

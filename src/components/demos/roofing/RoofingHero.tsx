@@ -11,13 +11,16 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  */
 export function RoofingHero() {
   const heroRef = useRef<HTMLElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
+  const imgRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const hero = heroRef.current;
     const img = imgRef.current;
     if (!hero || !img) return;
+
+    img.muted = true;
+    img.play().catch(() => {});
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -46,12 +49,18 @@ export function RoofingHero() {
       id="top"
       className="relative overflow-hidden bg-[#1D1B1A] border-b border-[#E8C0B0] px-4 sm:px-9"
     >
-      {/* Full-Bleed Background Photography with GSAP Scrub Parallax */}
-      <img
+      {/* Full-Bleed Golden-Hour Aerial Drone Roof VIDEO with GSAP Scrub Parallax */}
+      <video
         ref={imgRef}
-        src="/previews/roofing/hero-denver-home.jpg"
-        alt="Modern Denver Craftsman residence with newly installed dark charcoal Class-4 architectural shingle roof"
-        className="js-block-hero-bg absolute inset-0 h-full w-full object-cover object-center will-change-transform"
+        src="/videos/roofing-hero.mp4"
+        poster="/previews/roofing/hero-denver-home.jpg"
+        aria-label="Smooth aerial drone view gliding over pitched residential suburban rooftops at golden hour"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        className="js-block-hero-bg js-video-slot absolute inset-0 h-full w-full object-cover object-center will-change-transform contrast-[1.08] brightness-[0.92]"
       />
       <div
         aria-hidden="true"

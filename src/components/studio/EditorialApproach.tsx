@@ -2,7 +2,7 @@
 
 import {
   DualArrowLink,
-  ParallaxFrame,
+  ParallaxVideoFrame,
   SplitLineReveal,
 } from "@/components/motion/MotionPrimitives";
 
@@ -55,10 +55,12 @@ export function EditorialApproach() {
           </div>
 
           <div className="lg:col-span-4 lg:pt-12">
-            <ParallaxFrame
-              src="/studio/hero-architectural-2.jpg"
-              alt="Sunlit architectural kitchen with brushed brass fixtures and diagonal shadows"
+            <ParallaxVideoFrame
+              src="/videos/studio-inset.mp4"
+              poster="/studio/hero-architectural-2.jpg"
+              ariaLabel="Sunlit modern kitchen interior with natural skylight shadows"
               aspectClass="aspect-[3/2]"
+              videoClassName="contrast-[1.04] saturate-[0.95]"
             />
             <div className="mt-2.5 flex items-baseline justify-between text-[11px] font-mono uppercase tracking-[0.08em] text-[#635A51]">
               <span>Detail &amp; Atmosphere</span>

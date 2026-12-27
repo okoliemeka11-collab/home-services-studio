@@ -149,6 +149,79 @@ export function ParallaxFrame({
 }
 
 /**
+ * M10 / M12 — Continuous ScrollTrigger Video Parallax Frame (VIDEO_SLOT)
+ * Real autoplaying muted looping HD MP4 with AI poster fallback & explicit .play() call.
+ */
+interface ParallaxVideoFrameProps {
+  src: string;
+  poster: string;
+  aspectClass: string;
+  videoClassName?: string;
+  ariaLabel: string;
+}
+
+export function ParallaxVideoFrame({
+  src,
+  poster,
+  aspectClass,
+  videoClassName = "",
+  ariaLabel,
+}: ParallaxVideoFrameProps) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const wrap = wrapRef.current;
+    const vid = videoRef.current;
+    if (!wrap || !vid) return;
+
+    // React muted attribute quirk safeguard: enforce muted + trigger autoplay
+    vid.muted = true;
+    vid.play().catch(() => {});
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        vid,
+        { yPercent: -10 },
+        {
+          yPercent: 10,
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrap,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      );
+    }, wrap);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div
+      ref={wrapRef}
+      className={`relative w-full overflow-hidden bg-[#1D1814] ${aspectClass}`}
+    >
+      <video
+        ref={videoRef}
+        src={src}
+        poster={poster}
+        aria-label={ariaLabel}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        className={`js-parallax js-video-slot absolute left-0 -top-[10%] h-[120%] w-full object-cover will-change-transform ${videoClassName}`}
+      />
+    </div>
+  );
+}
+
+/**
  * M3 / M9 — SplitText Masked Line Reveal (.line-mask -> .line)
  * Triggered once via GSAP ScrollTrigger with fastScrollEnd so lines NEVER stay stuck hidden.
  */
