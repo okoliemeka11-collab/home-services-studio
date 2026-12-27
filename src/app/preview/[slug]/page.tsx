@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllProspectSlugs, getProspectBySlug } from "@/data/prospects";
 import { TradeSiteRenderer } from "@/components/themes/TradeSiteRenderer";
+import { PlumbingFlagshipPage } from "@/components/demos/plumbing/PlumbingFlagshipPage";
 import { SmoothScrollEngine } from "@/components/motion/SmoothScrollEngine";
 
 interface PreviewPageProps {
@@ -32,6 +33,11 @@ export default async function PreviewPage({ params }: PreviewPageProps) {
 
   if (!config) {
     notFound();
+  }
+
+  // Bespoke independent flagship builds (zero shared template slop)
+  if (slug === "demo-plumbing") {
+    return <PlumbingFlagshipPage />;
   }
 
   return (

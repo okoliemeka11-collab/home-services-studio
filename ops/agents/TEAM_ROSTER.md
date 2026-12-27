@@ -6,7 +6,7 @@ This studio operates on a strict, high-craft 6-agent assembly line inside Antigr
 
 ## The Permanent Zero-Slop & Motion Parity Contract
 
-1. **Mandatory Human Reference Gate (Agent 2 — Phase 1):** Before Agent 4 writes a single line of code, Agent 2 scouts **2–3 live Awwwards SOTD / Framer Award / \$50M+ market-leader websites**, captures real screenshots, and waits for **Emeka to pick the winner**.
+1. **Autonomous Reference Selection Gate (Agent 2 — Phase 1):** Before Agent 4 writes a single line of code, Agent 2 scouts **2–3 live Awwwards SOTD / Framer Award / \$50M+ market-leader websites**, captures real screenshots, and **autonomously picks the single strongest fit** for the trade (no waiting bottleneck unless Emeka explicitly asks to choose).
 2. **Mandatory 0% → 100% Motion, Scroll & Graphics Forensics (Agent 2 — Phase 2):** Once Emeka picks the winner, Agent 2 returns to that reference, **wheel-scrolls slowly from 0% to 100%**, inspects live DOM/CSS/JS scroll physics (`Lenis`, `GSAP`, `ScrollTrigger`, `clip-path`, `transform`, curtain loaders, smart headers, hover swaps), and produces a numbered **`M1..Mn` Motion & Graphics Blueprint** saved under `ops/motion/<slug>-blueprint.md`.
 3. **Zero Shared Cookie-Cutter Templates:** Every flagship build (Studio `/`, Plumbing, Roofing, HVAC) is its own **independent, bespoke design** faithfully matching its own approved reference—never one skeleton with swapped hex codes.
 4. **Standardized Silky Scroll Engine + \$10k Craft (Agent 4):** Every build (Studio `/` + all client makeovers) MUST use:

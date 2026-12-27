@@ -2,8 +2,31 @@
 
 @theme inline {
   --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-quilt: var(--font-quilt-serif), ui-serif, Georgia, serif;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes kinetic-cycle {
+  0%, 100% {
+    transform: translateY(0%);
+  }
+  18% {
+    transform: translateY(0%);
+  }
+  25%, 43% {
+    transform: translateY(-25%);
+  }
+  50%, 68% {
+    transform: translateY(-50%);
+  }
+  75%, 93% {
+    transform: translateY(-75%);
+  }
+}
+
+.kinetic-word-track {
+  animation: kinetic-cycle 9s cubic-bezier(0.19, 1, 0.22, 1) infinite;
 }
 
 :root {

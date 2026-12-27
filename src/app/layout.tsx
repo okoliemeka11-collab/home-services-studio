@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Fraunces,
+  Plus_Jakarta_Sans,
+  Geist_Mono,
+} from "next/font/google";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -10,9 +15,14 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-quilt-serif",
+  display: "swap",
+});
+
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-jakarta",
   display: "swap",
 });
@@ -37,7 +47,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} ${geistMono.variable}`}
+      className={`${cormorant.variable} ${fraunces.variable} ${jakarta.variable} ${geistMono.variable}`}
     >
       {/* overflow-x-clip (never overflow-x-hidden) preserves Lenis momentum & ScrollTrigger */}
       <body className="font-sans antialiased overflow-x-clip bg-[#FFFFFF] text-[#1B1714]">
