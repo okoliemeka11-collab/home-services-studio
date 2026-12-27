@@ -42,14 +42,15 @@ export function StudioFooter() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         inner,
-        { y: -50 },
+        { y: 24, opacity: 0.92 },
         {
           y: 0,
+          opacity: 1,
           ease: "none",
           scrollTrigger: {
             trigger: wrap,
-            start: "top bottom",
-            end: "bottom bottom",
+            start: "top 95%",
+            end: "top 65%",
             scrub: true,
           },
         }
@@ -76,7 +77,7 @@ export function StudioFooter() {
   return (
     <div
       ref={footerWrapRef}
-      className="relative z-0 overflow-hidden bg-[#2B2520]"
+      className="relative z-20 overflow-hidden bg-[#2B2520]"
     >
       <footer
         ref={footerInnerRef}
@@ -104,7 +105,7 @@ export function StudioFooter() {
 
             <div className="hidden lg:block lg:col-span-2" aria-hidden="true" />
 
-            <div className="sm:text-right">
+            <div className="sm:text-right relative z-10">
               <p className="text-[12px] text-[#C8BEB3] mb-1">Work together?</p>
               <DualArrowLink
                 onClick={() =>
@@ -113,7 +114,7 @@ export function StudioFooter() {
                   })
                 }
                 label="Contact"
-                className="text-[14px] text-[#FAF9F6]"
+                className="relative z-10 text-[14px] text-[#FAF9F6]"
               />
             </div>
           </div>

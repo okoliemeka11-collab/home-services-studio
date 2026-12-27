@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy, X } from "lucide-react";
+import { Check, Copy, ExternalLink, X } from "lucide-react";
 
 const STUDIO_EMAIL = "okoli.emeka11@gmail.com";
 
@@ -14,6 +14,8 @@ export function openPreviewRequestModal(detail?: {
   );
 }
 
+type DeliveryStatus = "idle" | "sent" | "fallback";
+
 export function PreviewRequestModal() {
   const [open, setOpen] = useState(false);
   const [businessName, setBusinessName] = useState("");
@@ -22,8 +24,11 @@ export function PreviewRequestModal() {
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("Free Website Preview Request");
   const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
+  const [deliveryStatus, setDeliveryStatus] = useState<DeliveryStatus>("idle");
   const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedBrief, setCopiedBrief] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -33,8 +38,11 @@ export function PreviewRequestModal() {
       setTradeCity(detail?.trade ?? "");
       setSubject(detail?.subject ?? "Free Website Preview Request");
       setError("");
+      setSending(false);
+      setDeliveryStatus("idle");
       setSubmitted(false);
-      setCopied(false);
+      setCopiedEmail(false);
+      setCopiedBrief(false);
       setOpen(true);
     };
     window.addEventListener("studio:open-request", onOpen);
@@ -59,37 +67,28 @@ export function PreviewRequestModal() {
     };
   }, [open]);
 
-  const handleCopyEmail = async () => {
+  const copyText = async (text: string) => {
     try {
-      await navigator.clipboard.writeText(STUDIO_EMAIL);
+      await navigator.clipboard.writeText(text);
     } catch {
-      // Fallback for restricted clipboard contexts
-      const input = document.createElement("input");
-      input.value = STUDIO_EMAIL;
-      document.body.appendChild(input);
-      input.select();
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
       document.execCommand("copy");
-      document.body.removeChild(input);
+      document.body.removeChild(ta);
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (businessName.trim().length < 2) {
-      setError("Please enter your business name.");
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-    setError("");
-    setSubmitted(true);
+  const handleCopyEmail = async () => {
+    await copyText(STUDIO_EMAIL);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2200);
   };
 
-  if (!open) return null;
+  const fullSubject = `${subject} — ${businessName.trim() || "New Business"}`;
 
   const mailBody = [
     `Hi Emeka,`,
@@ -103,9 +102,78 @@ export function PreviewRequestModal() {
     `Thanks!`,
   ].join("\n");
 
+  const gmailComposeHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    STUDIO_EMAIL
+  )}&su=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(mailBody)}`;
+
+  const gmailDirectHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    STUDIO_EMAIL
+  )}&su=${encodeURIComponent(subject)}`;
+
   const mailtoHref = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(
-    `${subject} — ${businessName.trim() || "New Business"}`
+    fullSubject
   )}&body=${encodeURIComponent(mailBody)}`;
+
+  const handleCopyBrief = async () => {
+    await copyText(
+      `To: ${STUDIO_EMAIL}\nSubject: ${fullSubject}\n\n${mailBody}`
+    );
+    setCopiedBrief(true);
+    setTimeout(() => setCopiedBrief(false), 2400);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (businessName.trim().length < 2) {
+      setError("Please enter your business name.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    setError("");
+    setSending(true);
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${STUDIO_EMAIL}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          business_name: businessName.trim(),
+          trade_and_city: tradeCity.trim() || "Home Services",
+          current_website: websiteUrl.trim() || "Not provided",
+          email: email.trim(),
+          _subject: fullSubject,
+          _captcha: "false",
+          _template: "table",
+        }),
+        signal: controller.signal,
+      });
+
+      if (res.ok) {
+        setDeliveryStatus("sent");
+      } else {
+        setDeliveryStatus("fallback");
+      }
+      setSubmitted(true);
+    } catch {
+      setDeliveryStatus("fallback");
+      setSubmitted(true);
+    } finally {
+      clearTimeout(timer);
+      setSending(false);
+    }
+  };
+
+  if (!open) return null;
 
   return (
     <div
@@ -132,20 +200,40 @@ export function PreviewRequestModal() {
         {submitted ? (
           <div className="pt-2">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B86B35]">
-              Preview Brief Ready
+              {deliveryStatus === "sent"
+                ? "Request Sent"
+                : "Preview Brief Ready"}
             </p>
             <h2
               id="preview-request-title"
-              className="mt-2 font-serif font-light text-[34px] sm:text-[40px] leading-[1.02] tracking-[-0.02em] text-[#1B1714]"
+              className="mt-2 font-serif font-light text-[34px] sm:text-[40px] leading-[1.02] tracking-[-0.02em] text-[#1B1714] pr-10"
             >
-              One quick tap to send.
+              {deliveryStatus === "sent"
+                ? "We've got your brief."
+                : "Send in one click."}
             </h2>
             <p className="mt-4 text-[14px] leading-[1.6] text-[#635A51]">
-              Your request for{" "}
-              <strong className="text-[#1B1714]">{businessName}</strong>
-              {tradeCity ? ` (${tradeCity})` : ""} is formatted below. We reply
-              within 24 hours and deliver your clickable preview within 48 hours
-              — 100% over email, zero phone calls.
+              {deliveryStatus === "sent" ? (
+                <>
+                  Your free preview request for{" "}
+                  <strong className="text-[#1B1714]">{businessName}</strong>
+                  {tradeCity ? ` (${tradeCity})` : ""} has been sent to{" "}
+                  <span className="text-[#1B1714]">{STUDIO_EMAIL}</span>. Emeka
+                  will reply to{" "}
+                  <strong className="text-[#1B1714]">{email}</strong> within 24
+                  hours with your clickable preview delivered within 48 hours —
+                  100% over email, zero phone calls.
+                </>
+              ) : (
+                <>
+                  Your request for{" "}
+                  <strong className="text-[#1B1714]">{businessName}</strong>
+                  {tradeCity ? ` (${tradeCity})` : ""} is formatted and ready.
+                  Open it directly in Gmail in your browser or copy the full
+                  brief below. We reply within 24 hours — 100% over email, zero
+                  phone calls.
+                </>
+              )}
             </p>
 
             <div className="mt-6 border-t border-b border-black/10 py-4 space-y-1.5 text-[13px] font-mono text-[#635A51]">
@@ -169,17 +257,28 @@ export function PreviewRequestModal() {
 
             <div className="mt-7 flex flex-col sm:flex-row gap-3">
               <a
-                href={mailtoHref}
-                className="inline-flex flex-1 items-center justify-center bg-[#1B1714] text-white px-6 py-3.5 text-[13px] font-medium uppercase tracking-[0.08em] hover:bg-[#2B2520] transition-colors"
+                href={gmailComposeHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex flex-1 items-center justify-center gap-2 px-6 py-3.5 text-[13px] font-medium uppercase tracking-[0.08em] transition-colors ${
+                  deliveryStatus === "sent"
+                    ? "border border-[#1B1714] text-[#1B1714] hover:bg-[#1B1714] hover:text-white"
+                    : "bg-[#1B1714] text-white hover:bg-[#2B2520]"
+                }`}
               >
-                Open Pre-Filled Email →
+                <span>
+                  {deliveryStatus === "sent"
+                    ? "Also open in Gmail →"
+                    : "Open in Gmail →"}
+                </span>
+                <ExternalLink className="h-3.5 w-3.5" />
               </a>
               <button
                 type="button"
-                onClick={handleCopyEmail}
+                onClick={handleCopyBrief}
                 className="inline-flex items-center justify-center gap-2 border border-black/20 px-5 py-3.5 text-[12px] font-mono uppercase tracking-[0.06em] text-[#1B1714] hover:border-black cursor-pointer transition-colors"
               >
-                {copied ? (
+                {copiedBrief ? (
                   <>
                     <Check className="h-3.5 w-3.5 text-[#B86B35]" />
                     Copied
@@ -187,25 +286,34 @@ export function PreviewRequestModal() {
                 ) : (
                   <>
                     <Copy className="h-3.5 w-3.5" />
-                    Copy Email
+                    Copy Full Brief
                   </>
                 )}
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setSubmitted(false);
-                setBusinessName("");
-                setWebsiteUrl("");
-                setEmail("");
-                setError("");
-              }}
-              className="mt-5 text-[12px] font-mono uppercase tracking-[0.08em] text-[#635A51] underline underline-offset-4 hover:text-[#1B1714] cursor-pointer"
-            >
-              Send another request
-            </button>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[12px] font-mono uppercase tracking-[0.08em] text-[#635A51]">
+              <button
+                type="button"
+                onClick={() => {
+                  setSubmitted(false);
+                  setDeliveryStatus("idle");
+                  setBusinessName("");
+                  setWebsiteUrl("");
+                  setEmail("");
+                  setError("");
+                }}
+                className="underline underline-offset-4 hover:text-[#1B1714] cursor-pointer"
+              >
+                Send another request
+              </button>
+              <a
+                href={mailtoHref}
+                className="underline underline-offset-4 hover:text-[#1B1714]"
+              >
+                Open default mail app
+              </a>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate>
@@ -311,19 +419,28 @@ export function PreviewRequestModal() {
 
             <button
               type="submit"
-              className="mt-6 w-full bg-[#1B1714] text-white py-3.5 text-[13px] font-medium uppercase tracking-[0.1em] hover:bg-[#2B2520] transition-colors cursor-pointer"
+              disabled={sending}
+              className="mt-6 w-full bg-[#1B1714] text-white py-3.5 text-[13px] font-medium uppercase tracking-[0.1em] hover:bg-[#2B2520] disabled:opacity-60 transition-colors cursor-pointer"
             >
-              Build My Preview Brief →
+              {sending ? "Sending Request..." : "Send Free Preview Request →"}
             </button>
 
             <div className="mt-5 pt-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#635A51]">
-              <span>Or email directly: {STUDIO_EMAIL}</span>
+              <a
+                href={gmailDirectHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#1B1714] underline underline-offset-4 hover:text-[#B86B35]"
+              >
+                <span>Open in Gmail</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
                 className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#1B1714] underline underline-offset-4 hover:text-[#B86B35] cursor-pointer"
               >
-                {copied ? (
+                {copiedEmail ? (
                   <>
                     <Check className="h-3 w-3 text-[#B86B35]" />
                     Copied
