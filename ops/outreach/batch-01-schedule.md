@@ -1,100 +1,136 @@
-# Milestone 2 — Batch 01 Outreach Schedule & Multi-Channel Scripts
+# Milestone 2 — Batch 01 Full Pro Outreach Schedule & Multi-Channel Playbook
 
-**Strategy:** Permission-First, **ZERO links in Touch #1**, plain text, `< 55 words`.
-**Gmail Safety Cap:** Send **6 emails/day** from `okoli.emeka11@gmail.com` (Tue–Thu preferred). All 18 emails are **already staged in your Gmail Drafts** — review briefly and click Send. **Zero emails were auto-sent.**
+**Research-Backed Strategy (2025–2026 Home Services Outreach):**
+* **Permission-First, Zero Links in Touch #1:** Plain text, **<50 words**, lowercase customer-style subject line, real mobile bug tied to **missed calls**, *"no charge to look"* ask.
+* **Gmail Safety Cap (`$0` Upfront Mode):** Send **6 emails/day** from `okoli.emeka11@gmail.com` until Client #1 pays `$450`.
+* **Reinvestment Trigger (After Client #1):** Reinvest **`$18`** (`~$12` lookalike sending domain + `$6/mo` Google Workspace with SPF/DKIM/DMARC, warmed 14 days) to protect your personal Gmail and scale safely to **30/day**.
+* **Best Send Window (Use Gmail Schedule Send):** **Tuesday – Thursday at 7:30 AM LOCAL TIME** (before crews roll out — **avoid 10:00 AM–2:00 PM**, when owners are on active job sites):
+  * **Charlotte / Raleigh, NC:** `7:30 AM EST`
+  * **Nashville / Hendersonville, TN:** `7:30 AM CST` (`8:30 AM EST`)
 
----
-
-## Daily Gmail Drafts Schedule (18 Staged Drafts — 3 Days × 6/day)
-
-### Day 1 — Highest-Impact Broken Links & Empty Heroes (6 Drafts)
-1. **Anthony's Air Service LLC** (`afutrell12@gmail.com`, Cary NC, HVAC) — broken 9-digit `tel:` link (`919997480`) missing a digit
-2. **American Heating & Cooling** (`service@americanheatingandcooling.com`, Nashville TN, HVAC) — `1265px` mobile overflow + "under construction" hero banner
-3. **4 Square Roofing** (`support@4squareroofing.org`, Hendersonville TN, Roofing) — blank grey hero + React error + horizontal scrollbar
-4. **Joe B. Sullivan & Sons Plumbing** (`Info@joebsullivanandsons.com`, Nashville TN, Plumbing) — horizontal overflow clipping nav/text + plain non-clickable phone
-5. **H&S Roofing and Gutters** (`sales@hsroofing.com`, Charlotte NC, Roofing) — empty navy hero box pushing headline & CTA offscreen
-6. **Oakes AC Services** (`info@oakesacservices.com`, Raleigh NC, HVAC) — cropped tech photo with no headline, phone, or CTA above fold
-
-### Day 2 — High-Severity Popups, Fonts & Broken Elements (6 Drafts)
-7. **Jack Ward & Sons Plumbing Co.** (`MACLAIN@WARDP-M.COM`, Nashville TN, Plumbing) — blocked custom fonts + broken Google Map on contact page
-8. **Wonderful World of Plumbing** (`wonderfulplumber@gmail.com`, Charlotte NC, Plumbing) — stuck mobile loading spinner + non-clickable hero phone
-9. **Adam's Plumbing** (`adamsplumbing07@yahoo.com`, Charlotte NC, Plumbing) — 10% popup hijacking mobile load + empty `+ Clients satisfied` counters
-10. **Caryl Mechanicals Heating & Cooling** (`support@carylmechanicals.com`, Charlotte NC, HVAC) — giant chat widget covering bottom 30% of mobile screen
-11. **Hutson Brothers Plumbing** (`hutsonbrothersplumbing@gmail.com`, Nashville TN, Plumbing) — raw `.webflow.io` staging title + no phone on homepage
-12. **Pine Knot Roofing** (`info@pineknotroofing.com`, Hendersonville TN, Roofing) — slow >10s load + broken 404 hero background image
-
-### Day 3 — Medium-Severity Mobile Friction & Typos (6 Drafts)
-13. **Reese Heating and Air** (`service@reeseair.com`, Nashville TN, HVAC) — oversized `264px` mobile header + low-contrast white hero text
-14. **Cumberland Cooling** (`cci@cumberlandcooling.com`, Nashville TN, HVAC) — Privacy popup covering hero CTAs + oversized logo pushing copy down
-15. **McClintock Heating & Cooling** (`comfort@mcclintockhvac.com`, Charlotte NC, HVAC) — `460px` stacked header pushing headline below fold + Podium popup overlap
-16. **Greer's Heating & Air** (`office@greers-service.com`, Cary/Raleigh NC, HVAC) — no quote CTA above fold + non-clickable footer phone
-17. **GarriCo Plumbing** (`garricoplumbing@gmail.com`, Raleigh NC, Plumbing) — buried quote form + typos (`"Plumbing Services Nea r You"`)
-18. **J & J's Plumbing Services LLC** (`Jandjsplumbing@gmail.com`, Raleigh NC, Plumbing) — leftover `/handyman-services/` links in footer + overhanging logo
+> **How to use Schedule Send in Gmail (10 seconds per email):** Open the draft → click the little **`▾` arrow next to Send** → **Schedule send** → pick Tue/Wed/Thu at **7:30 AM** local time.
 
 ---
 
-## Facebook / Instagram DM Scripts (4 High-Signal Non-Email Prospects)
+## 3 Daily Gmail Draft Batches (All 18 Upgraded Drafts Ready in Gmail)
 
-Send 2–4 DMs alongside your daily email batch (zero spam-filter risk!):
+### Day 1 (Tuesday) — Highest-Impact Broken Links & Empty Heroes (6 Drafts)
+| # | Business | Email | Type | Schedule Send | Upgraded Lowercase Subject |
+|---|---|---|---|---|---|
+| 1 | **Anthony's Air Service LLC** (Cary, NC) | `afutrell12@gmail.com` | Direct Owner | Tue `7:30 AM EST` | `broken call link on Anthonys Air mobile site` |
+| 2 | **American Heating & Cooling** (Nashville, TN) | `service@americanheatingandcooling.com` | Generic → **DM Double-Tap** | Tue `7:30 AM CST` | `under-construction banner on your mobile site` |
+| 3 | **4 Square Roofing** (Hendersonville, TN) | `support@4squareroofing.org` | Generic → **DM Double-Tap** | Tue `7:30 AM CST` | `blank hero screen on 4 Square mobile site` |
+| 4 | **Joe B. Sullivan & Sons Plumbing** (Nashville, TN) | `Info@joebsullivanandsons.com` | Generic → **DM Double-Tap** | Tue `7:30 AM CST` | `phone number not clickable on mobile` |
+| 5 | **H&S Roofing and Gutters** (Charlotte, NC) | `sales@hsroofing.com` | Generic → **DM Double-Tap** | Tue `7:30 AM EST` | `empty top box on H and S mobile site` |
+| 6 | **Oakes AC Services** (Raleigh, NC) | `info@oakesacservices.com` | Generic → **DM Double-Tap** | Tue `7:30 AM EST` | `no call button up top on Oakes AC mobile` |
 
-### 1. Boda Plumbing (Charlotte, NC — Plumbing)
-* **Channel:** `https://instagram.com/boda.plumbing` (or Facebook)
-* **DM:**
-> Hey Dave and team! Huge respect for 37 years serving Charlotte. Quick heads-up — when I pulled up your website on my phone, it scrolls sideways with a wide horizontal bar at the bottom. I can mock up a clean mobile preview for you — mind if I drop the link here?
+### Day 2 (Wednesday) — Popups, Broken Fonts & Staging Titles (6 Drafts)
+| # | Business | Email | Type | Schedule Send | Upgraded Lowercase Subject |
+|---|---|---|---|---|---|
+| 7 | **Jack Ward & Sons Plumbing Co.** (Nashville, TN) | `MACLAIN@WARDP-M.COM` | Direct (Maclain) | Wed `7:30 AM CST` | `broken map on Jack Ward contact page` |
+| 8 | **Wonderful World of Plumbing** (Charlotte, NC) | `wonderfulplumber@gmail.com` | Direct Owner | Wed `7:30 AM EST` | `stuck loading spinner on mobile site` |
+| 9 | **Adam's Plumbing** (Charlotte, NC) | `adamsplumbing07@yahoo.com` | Direct Owner | Wed `7:30 AM EST` | `popup blocking Adams Plumbing mobile site` |
+| 10 | **Caryl Mechanicals** (Charlotte, NC) | `support@carylmechanicals.com` | Generic → **DM Double-Tap** | Wed `7:30 AM EST` | `chat box covering Caryl Mechanicals mobile site` |
+| 11 | **Hutson Brothers Plumbing** (Nashville, TN) | `hutsonbrothersplumbing@gmail.com` | Direct Owner | Wed `7:30 AM CST` | `staging title and missing phone on homepage` |
+| 12 | **Pine Knot Roofing** (Hendersonville, TN) | `info@pineknotroofing.com` | Generic → **DM Double-Tap** | Wed `7:30 AM CST` | `missing top image on Pine Knot mobile site` |
 
-### 2. Advanced Comfort Concepts (Zebulon / Raleigh, NC — HVAC)
-* **Channel:** `https://www.facebook.com/acc.inc`
-* **DM:**
-> Hey Advanced Comfort team! Great reputation in the Triangle since 2002. Quick heads-up — on phones your hero headline cuts off on the right edge (only shows "Make sure y") and the footer says 0 reviews. Mind if I send over a cleaner mobile preview link?
-
-### 3. Michael's Plumbing Service (Nashville, TN — Plumbing)
-* **Channel:** `https://www.facebook.com/ThePlumbersWhoCare/`
-* **DM:**
-> Hey Michael's Plumbing team! Love seeing a local Nashville shop thriving since 2001. Quick note — on mobile the menu icon renders as a blank green circle and the logo overlaps the hero photo with no call button up top. Mind if I send a cleaner preview link?
-
-### 4. Haskins Heating & Cooling (Nashville, TN — HVAC)
-* **Channel:** `https://facebook.com/Haskinsheating`
-* **DM:**
-> Hey Haskins team! Congrats on nearly 40 years serving Greater Nashville. Quick note — on phones your reviews section gets stuck on "Loading reviews..." and the top image leaves an uneven white border. Mind if I share a cleaner mobile preview link here?
-
----
-
-## Website Contact-Form Scripts (6 Non-Email Prospects)
-
-Paste directly into each company's `/contact` form (use `okoli.emeka11@gmail.com` as reply email, keep zero links):
-
-### 5. Don Wood Plumbing (Franklin / Nashville, TN — `https://donwoodplumbing.com/`)
-> Hi Don Wood team, I checked your site on a phone and noticed the Residential/Commercial "MORE INFO" buttons point to broken doubled-domain links and there's no phone number visible up top. I can put together a cleaner mobile preview — mind if I email the link over?
-
-### 6. Lane Plumbing (Raleigh, NC — `https://laneplumbingraleigh.com/`)
-> Hi Lane Plumbing team, saw you've served Raleigh for 40+ years. When I opened your site on mobile, two stacked popups (SMS signup + 10% off) completely covered the screen. I can put together a cleaner mobile preview — mind if I email the link over?
-
-### 7. Call Dad AC & Heating (Raleigh, NC — `https://www.calldad.com/`)
-> Hi Call Dad team, I opened your site on mobile and saw the cookie popup blocks both the phone number and Book Online buttons on load, and the page took ~30s to settle. Mind if I email over a faster, cleaner mobile preview link?
-
-### 8. WyattWorks Plumbing (Charlotte, NC — `https://wyattworks.com/`)
-> Hi WyattWorks team, I checked your site on a phone and noticed the sticky Call pill overlaps your logo and the floating corner icons cover your Plumbing and Cooling labels. Mind if I email over a cleaner mobile preview link?
-
-### 9. Wehby Plumbing (Nashville, TN — `https://www.wehbyplumbing.com/`)
-> Hi Wehby team, huge respect for serving Nashville since 1959. Quick heads-up — on mobile your top-left logo is invisible against the dark bar and there's no phone or quote button visible up top. Mind if I email a cleaner mobile preview link?
-
-### 10. Donelson Air LLC (Nashville, TN — `https://donelson-air.com/`)
-> Hi Donelson Air team, love seeing 25+ years and 5.0 Google ratings in Nashville. When I opened your site on mobile, the hero subtext spilled outside its card and there's no quote button up top. Mind if I email a cleaner mobile preview link?
+### Day 3 (Thursday) — Mobile Friction, Headers & Typos (6 Drafts)
+| # | Business | Email | Type | Schedule Send | Upgraded Lowercase Subject |
+|---|---|---|---|---|---|
+| 13 | **Reese Heating and Air** (Nashville, TN) | `service@reeseair.com` | Generic → **DM Double-Tap** | Thu `7:30 AM CST` | `quick note on Reese Heating mobile site` |
+| 14 | **Cumberland Cooling** (Nashville, TN) | `cci@cumberlandcooling.com` | Generic → **DM Double-Tap** | Thu `7:30 AM CST` | `privacy popup hiding Cumberland Cooling CTAs` |
+| 15 | **McClintock Heating & Cooling** (Charlotte, NC) | `comfort@mcclintockhvac.com` | Generic → **DM Double-Tap** | Thu `7:30 AM EST` | `headline pushed offscreen on McClintock mobile` |
+| 16 | **Greer's Heating & Air** (Cary/Raleigh, NC) | `office@greers-service.com` | Generic → **DM Double-Tap** | Thu `7:30 AM EST` | `quick note on Greers Heating mobile site` |
+| 17 | **GarriCo Plumbing** (Raleigh, NC) | `garricoplumbing@gmail.com` | Direct Owner | Thu `7:30 AM EST` | `small typo and buried form on GarriCo mobile` |
+| 18 | **J & J's Plumbing Services LLC** (Raleigh, NC) | `Jandjsplumbing@gmail.com` | Direct Owner | Thu `7:30 AM EST` | `leftover handyman links on J and Js site` |
 
 ---
 
-## Day 3–4 Follow-Up Bump (Same Thread Only)
+## Full 4-Touch Follow-Up Sequence (Over 14 Days — Same Thread!)
 
-> Hey [Name], just floating this up in case you were out on jobs — still happy to send that cleaner mobile preview link over if you'd like to take a quick look.
->
-> Best,
-> Emeka
+Data shows **30%–40% of positive replies come from follow-ups**. Always reply inside the **same Gmail thread**, keep **zero links**, and stop immediately if they reply *"not interested"*.
+
+* **Touch 1 (Day 1 — Scheduled 7:30 AM Local):** The `<50`-word Email #1 already staged in your Gmail Drafts.
+* **Touch 2 (Day 4 — Same Thread, 7:30 AM Local):**
+  > Hey [Name / Team], just floating this up in case you were out on jobs. Still happy to send that cleaner mobile preview link over — no charge to look.
+  >
+  > Best,
+  > Emeka
+* **Touch 3 (Day 8 — Same Thread, 7:30 AM Local):**
+  > Hey [Name / Team], quick reason I flagged [their exact bug]: most homeowners searching Google Maps on a phone tap the next company within 3 seconds if the call button or top screen breaks. Want me to send over the cleaner mockup I put together?
+  >
+  > Best,
+  > Emeka
+* **Touch 4 (Day 14 — Polite Breakup, Same Thread):**
+  > Hey [Name / Team], assuming a website refresh isn't a priority right now — totally understand with the busy season. I won't bug you again, best of luck this year!
+  >
+  > Best,
+  > Emeka
 
 ---
 
-## When Someone Replies "Sure!"
+## Day 2–3 Facebook / Instagram DM Double-Taps (For Generic `info@`/`service@` Inboxes)
 
-Paste their reply right here into Antigravity and say:
-> *"Build the preview for [slug] — they replied Sure!"*
+Generic inboxes often get filtered by office managers. Send a quick, casual DM **2 days after Email #1** to reach the owner directly (**zero links, <35 words**):
 
-Our 6-Agent Zero-Defect Pipeline will automatically build their bespoke `/preview/<slug>` (with `npm run qa:preflight` + cold build + Desktop/Tablet/Mobile hover & click QA), push to Vercel, and stage **Email #2** in your Gmail Drafts!
+1. **American Heating & Cooling** (`https://www.facebook.com/nashvillehvac`):
+   > Hey team! Sent a quick email earlier — heads-up your mobile site shows an under-construction notice and scrolls sideways. Mind if I drop a cleaner mobile preview link here?
+2. **4 Square Roofing** (`https://www.facebook.com/4squareroofing`):
+   > Hey James & team! Sent an email too — on phones your top screen loads as a blank grey box. No charge to look, mind if I share a cleaner preview here?
+3. **Joe B. Sullivan & Sons** (`https://www.facebook.com/SullivanJoeBSonsPlumbing`):
+   > Hey Frank & team! Quick heads-up — on phones your text cuts off and the phone number isn't clickable. Mind if I send a cleaner mobile preview link here?
+4. **H&S Roofing** (`https://www.facebook.com/HSroofingCLT`):
+   > Hey H&S team! Sent a note by email — on phones your top hero loads as an empty dark box pushing Quote offscreen. Mind if I drop a preview here?
+5. **Oakes AC Services** (`https://www.facebook.com/oakesacservices`):
+   > Hey Bobby! Sent a quick email — on phones your hero crops your tech's face with no call button up top. Mind if I drop a cleaner preview link here?
+6. **Caryl Mechanicals** (`https://www.facebook.com/carylmechanicalsii`):
+   > Hey team! Quick note — on phones the dark chat box covers the bottom third of your screen and hides Request Service. Mind if I share a preview link here?
+7. **Pine Knot Roofing** (`https://www.facebook.com/pineknotroofing`):
+   > Hey Dustin! Sent an email earlier — on phones your top image fails to load and the page takes 10+ sec. Mind if I drop a cleaner preview link here?
+8. **Reese Heating and Air** (`https://www.facebook.com/ReeseHVAC`):
+   > Hey Reese team! Sent a quick note — on phones the tall header fills a third of the screen over bright hero text. Mind if I send a preview here?
+9. **Cumberland Cooling** (`https://www.facebook.com/cumberlandcooling/`):
+   > Hey Blake & John! Sent an email earlier — on phones the Privacy popup pushes your call button down. Mind if I share a cleaner preview link here?
+10. **McClintock HVAC** (`https://www.facebook.com/McClintockHVAC/`):
+    > Hey McClintock team! Huge congrats on 3,850+ reviews. Quick note — on phones your header pushes your headline offscreen. Mind if I drop a cleaner preview link here?
+11. **Greer's Heating & Air** (`https://www.facebook.com/GreersServiceCompany`):
+    > Hey Greer's team! Quick note — on phones there's no quote button up top and the footer phone isn't clickable. Mind if I send a cleaner preview link here?
+
+---
+
+## Standalone Non-Email Prospects (10 Ready-to-Paste Scripts)
+
+### 4 FB/IG DM Prospects (Zero Email Listed)
+1. **Boda Plumbing** (`https://instagram.com/boda.plumbing`):
+   > Hey Dave & team! Huge respect for 37 years in Charlotte. Quick heads-up — on phones your site scrolls sideways, which makes callers bounce. No charge to look — mind if I drop a cleaner preview link here?
+2. **Advanced Comfort Concepts** (`https://www.facebook.com/acc.inc`):
+   > Hey team! On phones your hero text cuts off ("Make sure y") and the footer says 0 reviews — hurting trust with Raleigh callers. Mind if I share a cleaner mobile preview link here?
+3. **Michael's Plumbing Service** (`https://www.facebook.com/ThePlumbersWhoCare/`):
+   > Hey team! Love seeing a Nashville shop strong since 2001. On phones the menu icon is a blank circle and there's no call button up top. Mind if I send a cleaner preview link here?
+4. **Haskins Heating & Cooling** (`https://facebook.com/Haskinsheating`):
+   > Hey team! Congrats on ~40 years in Nashville. On phones your reviews section gets stuck on "Loading reviews...". No charge to look — mind if I send a cleaner mobile preview link here?
+
+### 6 Website Contact-Form Prospects
+5. **Don Wood Plumbing** (`https://donwoodplumbing.com/`):
+   > Hi Don Wood team, on phones your Residential/Commercial MORE INFO buttons hit broken doubled-domain links and there's no phone number up top — costing calls. No charge to look — mind if I email a cleaner preview?
+6. **Lane Plumbing** (`https://laneplumbingraleigh.com/`):
+   > Hi Lane team, on phones two stacked popups (SMS + 10% off) completely cover the screen, making emergency Raleigh callers bounce. No charge to look — mind if I email a cleaner preview?
+7. **Call Dad AC & Heating** (`https://www.calldad.com/`):
+   > Hi Call Dad team, on phones the cookie popup blocks both your phone and Book Online buttons and load takes ~30s. No charge to look — mind if I email a faster mobile preview?
+8. **WyattWorks Plumbing** (`https://wyattworks.com/`):
+   > Hi WyattWorks team, on phones the sticky Call pill overlaps your logo and floating icons cover your Plumbing and Cooling labels. No charge to look — mind if I email a cleaner preview?
+9. **Wehby Plumbing** (`https://www.wehbyplumbing.com/`):
+   > Hi Wehby team, love seeing Nashville family service since 1959. On phones your top-left logo is invisible and there's no call button up top. No charge to look — mind if I email a cleaner preview?
+10. **Donelson Air LLC** (`https://donelson-air.com/`):
+    > Hi Donelson Air team, on phones hero subtext spills outside its card and there's no quote button up top. No charge to look — mind if I email a cleaner mobile preview?
+
+---
+
+## When Someone Replies "Sure!" — Email #2 Closing Formula (100% Camera-Free!)
+
+Paste their reply into Antigravity and say: **"Build the preview for `[slug]` — they replied Sure!"**
+
+Our 6-Agent Zero-Defect Pipeline will:
+1. Build their bespoke `/preview/<slug>` (passes `npm run qa:preflight` + cold build + Desktop/Tablet/Mobile hover & click QA) and push live to Vercel.
+2. Capture a **side-by-side Before (`390×844` broken old site) vs. After (`390×844` new flagship preview)** phone screenshot — instant visual shock, zero camera or voice needed!
+3. Stage **Email #2** in your Gmail Drafts with the **Before/After image + live preview link + `$450 setup + $49/mo` transparent offer**.
