@@ -72,47 +72,49 @@ Data shows **30%–40% of positive replies come from follow-ups**. Always reply 
 
 ## Day 2–3 Facebook / Instagram DM Double-Taps (For Generic `info@`/`service@` Inboxes)
 
-Generic inboxes often get filtered by office managers. Send a quick, casual DM **2 days after Email #1** to reach the owner directly (**zero links, <35 words**), **only for prospects who haven't replied**:
-* **Batch 1 (#1–5):** **Wed, Dec 30** at `12:30 PM – 2:00 PM UK` or `10:00 PM – 11:30 PM UK`
-* **Batch 2 + Batch 3 (#6–11):** **Mon, Jan 4** *(skips Dec 31–Jan 1 New Year's)* at `12:30 PM – 2:00 PM UK` or `10:00 PM – 11:30 PM UK`
+> See [dm-schedule.md](./dm-schedule.md) for the checkable UK-timed copy-paste sheet.
 
-1. **American Heating & Cooling** (`https://www.facebook.com/nashvillehvac`):
-   > Hey team! Sent a quick email earlier — heads-up your mobile site shows an under-construction notice and scrolls sideways. Mind if I drop a cleaner mobile preview link here?
-2. **4 Square Roofing** (`https://www.facebook.com/4squareroofing`):
-   > Hey James & team! Sent an email too — on phones your top screen loads as a blank grey box. No charge to look, mind if I share a cleaner preview here?
-3. **Joe B. Sullivan & Sons** (`https://www.facebook.com/SullivanJoeBSonsPlumbing`):
-   > Hey Frank & team! Quick heads-up — on phones your text cuts off and the phone number isn't clickable. Mind if I send a cleaner mobile preview link here?
-4. **H&S Roofing** (`https://www.facebook.com/HSroofingCLT`):
-   > Hey H&S team! Sent a note by email — on phones your top hero loads as an empty dark box pushing Quote offscreen. Mind if I drop a preview here?
-5. **Oakes AC Services** (`https://www.facebook.com/oakesacservices`):
-   > Hey Bobby! Sent a quick email — on phones your hero crops your tech's face with no call button up top. Mind if I drop a cleaner preview link here?
+Generic inboxes often get filtered by office managers. Send a quick, casual DM **2 days after Email #1** to reach the owner directly (**zero links, <35 words**), **only for prospects who haven't replied**:
+* **Batch 1 (#1–5):** **Wed, Dec 30** at `12:30 – 1:40 PM UK` or `10:00 – 11:10 PM UK`
+* **Batch 2 + Batch 3 (#6–11):** **Mon, Jan 4** *(skips Dec 31–Jan 1 New Year's)* at `12:30 – 1:40 PM UK` or `10:00 – 11:10 PM UK`
+
+1. **H&S Roofing** (`https://www.facebook.com/HSroofingCLT`):
+   > Hey H&S team! Sent a quick email Monday — on phones your top hero loads as an empty dark box pushing Quote offscreen. No charge to look — mind if I drop a preview here?
+2. **Oakes AC Services** (`https://www.facebook.com/oakesacservices`):
+   > Hey Bobby! Sent a quick email Monday — on phones your hero crops your tech's face with no call button up top. No charge to look — mind if I drop a cleaner preview link here?
+3. **American Heating & Cooling** (`https://www.facebook.com/nashvillehvac`):
+   > Hey team! Sent a quick email Monday — heads-up your mobile site shows an under-construction notice and scrolls sideways. No charge to look — mind if I drop a cleaner mobile preview link here?
+4. **4 Square Roofing** (`https://www.facebook.com/4squareroofing`):
+   > Hey James & team! Sent a quick email Monday — on phones your top screen loads as a blank grey box. No charge to look — mind if I share a cleaner preview here?
+5. **Joe B. Sullivan & Sons** (`https://www.facebook.com/SullivanJoeBSonsPlumbing`):
+   > Hey Frank & team! Sent a quick email Monday — on phones your text cuts off and the phone number isn't clickable. No charge to look — mind if I send a cleaner mobile preview link here?
 6. **Caryl Mechanicals** (`https://www.facebook.com/carylmechanicalsii`):
-   > Hey team! Quick note — on phones the dark chat box covers the bottom third of your screen and hides Request Service. Mind if I share a preview link here?
-7. **Pine Knot Roofing** (`https://www.facebook.com/pineknotroofing`):
-   > Hey Dustin! Sent an email earlier — on phones your top image fails to load and the page takes 10+ sec. Mind if I drop a cleaner preview link here?
-8. **Reese Heating and Air** (`https://www.facebook.com/ReeseHVAC`):
-   > Hey Reese team! Sent a quick note — on phones the tall header fills a third of the screen over bright hero text. Mind if I send a preview here?
-9. **Cumberland Cooling** (`https://www.facebook.com/cumberlandcooling/`):
-   > Hey Blake & John! Sent an email earlier — on phones the Privacy popup pushes your call button down. Mind if I share a cleaner preview link here?
-10. **McClintock HVAC** (`https://www.facebook.com/McClintockHVAC/`):
-    > Hey McClintock team! Huge congrats on 3,850+ reviews. Quick note — on phones your header pushes your headline offscreen. Mind if I drop a cleaner preview link here?
-11. **Greer's Heating & Air** (`https://www.facebook.com/GreersServiceCompany`):
-    > Hey Greer's team! Quick note — on phones there's no quote button up top and the footer phone isn't clickable. Mind if I send a cleaner preview link here?
+   > Hey team! Sent a quick email last week — on phones the dark chat box covers the bottom third of your screen and hides Request Service. No charge to look — mind if I share a preview link here?
+7. **McClintock HVAC** (`https://www.facebook.com/McClintockHVAC/`):
+   > Hey McClintock team! Huge congrats on 3,850+ reviews. Sent a quick note last week — on phones your header pushes your headline offscreen. No charge to look — mind if I drop a cleaner preview link here?
+8. **Greer's Heating & Air** (`https://www.facebook.com/GreersServiceCompany`):
+   > Hey Greer's team! Sent a quick note last week — on phones there's no quote button up top and the footer phone isn't clickable. No charge to look — mind if I send a cleaner preview link here?
+9. **Pine Knot Roofing** (`https://www.facebook.com/pineknotroofing`):
+   > Hey Dustin! Sent an email last week — on phones your top image fails to load and the page takes 10+ sec. No charge to look — mind if I drop a cleaner preview link here?
+10. **Reese Heating and Air** (`https://www.facebook.com/ReeseHVAC`):
+    > Hey Reese team! Sent a quick note last week — on phones the tall header fills a third of the screen over bright hero text. No charge to look — mind if I send a preview here?
+11. **Cumberland Cooling** (`https://www.facebook.com/cumberlandcooling/`):
+    > Hey Blake & John! Sent an email last week — on phones the Privacy popup pushes your call button down. No charge to look — mind if I share a cleaner preview link here?
 
 ---
 
 ## Standalone Non-Email Prospects (10 Ready-to-Paste Scripts)
 
 ### 4 FB/IG DM Prospects (Zero Email Listed)
-**Send Mon, Dec 28** at `12:30 PM – 2:00 PM UK` or `10:00 PM UK`.
+**Send Mon, Dec 28** at `12:30 PM – 1:35 PM UK` or `10:00 PM – 11:05 PM UK`.
 1. **Boda Plumbing** (`https://instagram.com/boda.plumbing`):
    > Hey Dave & team! Huge respect for 37 years in Charlotte. Quick heads-up — on phones your site scrolls sideways, which makes callers bounce. No charge to look — mind if I drop a cleaner preview link here?
 2. **Advanced Comfort Concepts** (`https://www.facebook.com/acc.inc`):
-   > Hey team! On phones your hero text cuts off ("Make sure y") and the footer says 0 reviews — hurting trust with Raleigh callers. Mind if I share a cleaner mobile preview link here?
+   > Hey team! On phones your hero text cuts off ("Make sure y") and the footer says 0 reviews — hurting trust with Raleigh callers. No charge to look — mind if I share a cleaner mobile preview link here?
 3. **Michael's Plumbing Service** (`https://www.facebook.com/ThePlumbersWhoCare/`):
-   > Hey team! Love seeing a Nashville shop strong since 2001. On phones the menu icon is a blank circle and there's no call button up top. Mind if I send a cleaner preview link here?
+   > Hey team! Love seeing a Nashville shop strong since 2001. On phones the menu icon is a blank circle and there's no call button up top. No charge to look — mind if I send a cleaner preview link here?
 4. **Haskins Heating & Cooling** (`https://facebook.com/Haskinsheating`):
-   > Hey team! Congrats on ~40 years in Nashville. On phones your reviews section gets stuck on "Loading reviews...". No charge to look — mind if I send a cleaner mobile preview link here?
+   > Hey team! Congrats on ~40 years in Nashville. On phones your reviews section gets stuck on "Loading reviews...". No charge to look — mind if I send a cleaner preview link here?
 
 ### 6 Website Contact-Form Prospects
 5. **Don Wood Plumbing** (`https://donwoodplumbing.com/`):
