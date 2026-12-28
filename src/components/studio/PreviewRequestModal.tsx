@@ -88,7 +88,7 @@ export function PreviewRequestModal() {
     setTimeout(() => setCopiedEmail(false), 2200);
   };
 
-  const fullSubject = `${subject} — ${businessName.trim() || "New Business"}`;
+  const fullSubject = `${subject} (${businessName.trim() || "New Business"})`;
 
   const mailBody = [
     `Hi Emeka,`,
@@ -209,29 +209,28 @@ export function PreviewRequestModal() {
               className="mt-2 font-serif font-light text-[34px] sm:text-[40px] leading-[1.02] tracking-[-0.02em] text-[#1B1714] pr-10"
             >
               {deliveryStatus === "sent"
-                ? "We've got your brief."
-                : "Send in one click."}
+                ? "Got it, thanks."
+                : "Ready to send."}
             </h2>
             <p className="mt-4 text-[14px] leading-[1.6] text-[#635A51]">
               {deliveryStatus === "sent" ? (
                 <>
-                  Your free preview request for{" "}
+                  Your preview request for{" "}
                   <strong className="text-[#1B1714]">{businessName}</strong>
-                  {tradeCity ? ` (${tradeCity})` : ""} has been sent to{" "}
-                  <span className="text-[#1B1714]">{STUDIO_EMAIL}</span>. Emeka
-                  will reply to{" "}
+                  {tradeCity ? ` (${tradeCity})` : ""} went straight to{" "}
+                  <span className="text-[#1B1714]">{STUDIO_EMAIL}</span>. I&apos;ll
+                  reply to{" "}
                   <strong className="text-[#1B1714]">{email}</strong> within 24
-                  hours with your clickable preview delivered within 48 hours —
-                  100% over email, zero phone calls.
+                  hours and send a working mockup within 48 hours. All over
+                  email, no phone calls.
                 </>
               ) : (
                 <>
                   Your request for{" "}
                   <strong className="text-[#1B1714]">{businessName}</strong>
-                  {tradeCity ? ` (${tradeCity})` : ""} is formatted and ready.
-                  Open it directly in Gmail in your browser or copy the full
-                  brief below. We reply within 24 hours — 100% over email, zero
-                  phone calls.
+                  {tradeCity ? ` (${tradeCity})` : ""} is ready. Open it in
+                  Gmail or copy the text below and I&apos;ll reply within 24
+                  hours. All over email, no phone calls.
                 </>
               )}
             </p>
@@ -318,7 +317,7 @@ export function PreviewRequestModal() {
         ) : (
           <form onSubmit={handleSubmit} noValidate>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B86B35]">
-              100% Async · Zero Calls
+              Handled Over Email · No Calls
             </p>
             <h2
               id="preview-request-title"
@@ -327,8 +326,9 @@ export function PreviewRequestModal() {
               Request Your Free Preview
             </h2>
             <p className="mt-3 text-[14px] leading-[1.58] text-[#635A51]">
-              Share your business name and trade. We build a live, clickable
-              redesign preview first — $0 upfront, zero obligation.
+              Send your business name and trade. I&apos;ll look over your
+              current site on mobile and put together a live mockup you can test
+              on your phone first. No obligation.
             </p>
 
             <div className="mt-6 space-y-4">

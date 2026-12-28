@@ -9,21 +9,21 @@ import {
 const PROCESS_STEPS = [
   {
     num: "01",
-    title: "Free Live Preview First",
+    title: "See a working mockup first",
     detail:
-      "Send your business name or current URL. We audit mobile drop-off points and build a clickable preview tailored to your trade—at zero cost upfront.",
+      "Send your business name or current site. I check how it opens on a phone, note where callers might drop off, and build a mockup you can click through before paying anything.",
   },
   {
     num: "02",
-    title: "Zero Calls — 100% Over Email",
+    title: "Everything over email",
     detail:
-      "No 45-minute discovery calls or sales scripts. Reply from the truck or sofa with any wording edits, services, or project photos you want swapped.",
+      "No discovery calls or sales scripts. Reply from the truck or sofa with any wording changes, service updates, or truck photos you want swapped in.",
   },
   {
     num: "03",
-    title: "Live on Your Domain in 48 Hours",
+    title: "Live on your domain in 48 hours",
     detail:
-      "Approve the final build, paste two simple DNS records with our plain-English guide, and hand hosting, SSL, and future edits over to us.",
+      "Once you approve it, paste two DNS records with my step-by-step instructions. Hosting, SSL, and small future updates are all covered from there.",
   },
 ];
 
@@ -84,10 +84,10 @@ export function EditorialApproach() {
 
           <div className="lg:col-span-2 space-y-10">
             <p className="text-[15px] sm:text-[17px] leading-[1.6] text-[#1B1714] max-w-xl">
-              Most homeowners judge your crew within three seconds on a phone.
-              We combine boutique editorial authority with instant click-to-call,
-              verified Google reviews, and crisp quote capture—so high-ticket
-              jobs call you first.
+              Most homeowners give your site about three seconds on their phone
+              before hitting Back. I build clean layouts with an easy tap-to-call
+              button, your Google reviews near the top, and a short quote form
+              so callers actually reach you.
             </p>
 
             <div className="border-b border-black/10">

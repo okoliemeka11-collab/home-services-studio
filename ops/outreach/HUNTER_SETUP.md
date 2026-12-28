@@ -25,28 +25,25 @@ In Hunter **Sequences → New Sequence**, add 4 steps using the exact merge colu
     ```
     {{email_1_body}}
     ```
-* **Step 2 (Wait 4 Business Days — Reply in Same Thread):**
+* **Step 2 (Wait 4 Days, Same Thread):**
   * **Body:**
     ```
-    Hey {{first_name}}, just floating this up in case you were out on jobs. Still happy to send that cleaner mobile preview link over — no charge to look.
+    Hey {{first_name}}, wanted to check back once in case you were out on jobs. Happy to send that screenshot or quick mockup over if you'd like to see it.
 
-    Best,
     Emeka
     ```
-* **Step 3 (Wait 4 Business Days — Reply in Same Thread):**
+* **Step 3 (Wait 4 Days, Same Thread):**
   * **Body:**
     ```
-    Hey {{first_name}}, quick reason I flagged {{custom_bug}}: most homeowners searching Google Maps on a phone tap the next company within 3 seconds if the call button or top screen breaks. Want me to send over the cleaner mockup?
+    Hey {{first_name}}, only reason I mentioned {{custom_bug}} is that when people pull up Google Maps on a phone, they usually tap the next company pretty fast if the top screen acts up. Let me know if you want to take a look at what I put together.
 
-    Best,
     Emeka
     ```
-* **Step 4 (Wait 6 Business Days — Polite Breakup, Same Thread):**
+* **Step 4 (Wait 6 Days, Same Thread):**
   * **Body:**
     ```
-    Hey {{first_name}}, assuming a website refresh isn't a priority right now — totally understand with the busy season. I won't bug you again, best of luck this year!
+    Hey {{first_name}}, no worries at all if you're already sorted on the website side. I'll leave you to it, hope the rest of the month treats you well.
 
-    Best,
     Emeka
     ```
 

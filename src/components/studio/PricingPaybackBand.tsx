@@ -32,7 +32,7 @@ export function PricingPaybackBand() {
           <div className="lg:col-span-3">
             <SplitLineReveal
               as="h2"
-              lines={["One flat price.", "Zero agency retainers."]}
+              lines={["One flat price.", "No agency bloat."]}
               className="font-serif font-light uppercase text-[clamp(2.2rem,4.6vw,4.35rem)] leading-[0.98] tracking-[-0.015em] text-[#FAF9F6]"
             />
           </div>
@@ -50,8 +50,8 @@ export function PricingPaybackBand() {
                   Complete Website Makeover
                 </h3>
                 <p className="mt-2 text-[14px] leading-[1.6] text-[#DFD7CE] max-w-sm">
-                  Bespoke mobile-first design, click-to-call, Google review
-                  showcase, working quote form, and custom domain launch.
+                  Custom phone-friendly design, tap-to-call bar, Google reviews
+                  near the top, working quote form, and custom domain launch.
                 </p>
               </div>
               <div className="shrink-0 sm:text-right">
@@ -88,8 +88,11 @@ export function PricingPaybackBand() {
             </div>
 
             <p className="border-t border-white/15 pt-5 text-[12px] text-[#E6DDD3] leading-relaxed">
-              100% domain ownership stays in your GoDaddy, Namecheap, or
-              Cloudflare account. Cancel the care plan anytime.
+              Why $450 instead of $3,500? I work solo with no office rent or
+              sales team, and I make my steady income from the $49/month care
+              plan once you&apos;re happy with the site. Your domain stays in
+              your own GoDaddy, Namecheap, or Cloudflare account, and you can
+              cancel anytime.
             </p>
           </div>
 

@@ -48,7 +48,7 @@ const SECONDARY_DEMOS: BentoItem[] = [
 
 const WIDE_FEATURE: BentoItem = {
   title: "Stone & Cedar Outdoor Living",
-  meta: "Landscaping · Bespoke Build on Request",
+  meta: "Landscaping · Custom Build on Request",
   ctaLabel: "Request Custom Preview →",
   image: "/studio/bento-landscaping.jpg",
   alt: "Architectural cedar pergola and limestone backyard sanctuary at dusk",
@@ -180,8 +180,8 @@ export function BentoShowcase() {
         </div>
 
         <p className="mt-10 text-[12px] text-[#635A51] max-w-2xl leading-relaxed">
-          Every real client website is designed independently around your trade,
-          verified Google reviews, and service area—never recycled templates.
+          Each client site is built from scratch around your actual trade,
+          reviews, and service area. No recycled templates.
         </p>
       </div>
     </section>

@@ -15,8 +15,8 @@ Owned by **Agent 11 (Growth R&D & Optimization Lead)** — runs every Sunday at 
 ### Email A/B Test (`ops/outreach/hunter-batch-02.csv` · 25 Leads)
 | Variant | Allocation | Angle & Hypothesis | Key Difference |
 | :--- | :---: | :--- | :--- |
-| **`control`** | ~68% (17 leads) | **Direct Bug → Missed Calls:** Names exact `390×844` bug, ties directly to urgent callers bouncing, asks *"No charge to look — mind if I send a cleaner mobile preview over?"* | Proven Batch 01 baseline format |
-| **`challenger`** | ~32% (8 leads) | **3-Second Google Maps Test:** Leads with urgency framing (*"When homeowners tap Google Maps on a phone, they call the next shop in 3 seconds if the top screen breaks"*), states mockup is already started. | Hypothesis: Loss-aversion speed framing lifts *"Sure!"* reply rate on mobile trades |
+| **`control`** | ~68% (17 leads) | **Human Peer Mockup Offer:** Plain, zero-em-dash mobile observation + low-pressure *"Happy to send over a quick rough mockup showing how I'd clean it up, totally fine if you're already set."* | Upgraded anti-AI human baseline |
+| **`challenger`** | ~32% (8 leads) | **Audit-Led Screenshot Question:** Zero mention of building a website in Touch 1. Just points out the exact phone snag and asks *"Not sure if someone already handles your site, so figured I'd mention it. Want me to send a quick screenshot of what I'm seeing?"* | Hypothesis: Removes `"free preview"` skepticism and lifts reply rate |
 
 ### Social Reels A/B Test (`ops/marketing/weekly/week-01/`)
 | Slot | Asset | Variant | Hook Tested | CTA Trigger |

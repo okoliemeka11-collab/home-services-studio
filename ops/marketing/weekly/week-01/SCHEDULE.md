@@ -1,68 +1,60 @@
 # Week 01 — IG + FB Cross-Posting Schedule (Meta Business Suite)
 
-All assets below are **strictly anonymized** (zero real prospect names, logos, phone numbers, or cities) and cross-post cleanly to **`@okoli.emeka11`** (Instagram) AND **`Emeka Okoli Studio`** (Facebook Page) via **Meta Business Suite**.
+All assets are strictly anonymized and cross-posted to **`@okoli.emeka11`** (Instagram) and **`Emeka Okoli Studio`** (Facebook Page). Captions rewritten to pass `ops/VOICE_AND_ANTI_AI_BIBLE.md` (zero em dashes, zero brochure clichés, written for DM shares, 4–5 clean hashtags).
 
 ---
 
-## Tuesday — Reel #1 (`control` Hook · `17.9s` H.264 `1080×1920`)
+## Tuesday, Dec 29 · `1:00 PM UK` — Reel #1 (`control` Hook · `17.9s`)
 * **File:** `reel-1-roast-makeover.mp4`
-* **Schedule Time:** **`1:00 PM UK`** *(`8:00 AM` US Eastern / `7:00 AM` US Central)*
-* **ManyChat Trigger:** Comment **`PREVIEW`**
+* **ManyChat Trigger:** `PREVIEW`
 * **Caption:**
 ```
-Why this HVAC site loses emergency calls on Google Maps 👇
+Pulled up about 60 plumber, roofer, and HVAC sites on my phone this week.
 
-Panicked homeowners tap the next shop in under 3 seconds when a headline overlaps, buttons are tiny, or popups block the screen.
+Same issue showed up on way too many of them. Someone's AC dies, they tap your listing on Google Maps, and the headline overlaps the logo or there's no easy button to call.
 
-Here's the clean mobile-first fix:
-• 1-tap call bar right in the thumb zone
-• Clear headline & reviews above the fold
-• Fast quote form with zero clutter
+They usually just hit back and call the next guy.
 
-Want a free mobile mockup of YOUR site first ($0 upfront, $450 flat only if you love it)?
+Send this to a buddy in the trades who hasn't checked their site on a phone in a while. If you want me to look at yours and show you how I'd clean it up, comment or DM "PREVIEW" and I'll send it over.
 
-Comment or DM "PREVIEW" below and I'll send it over!
-
-#hvacbusiness #plumbingbusiness #roofingcontractor #contractormarketing #webdesignforcontractors #localbusinessowner #homeservices
+#hvac #plumbing #roofing #homeservices #smallbusiness
 ```
 
 ---
 
-## Thursday — Carousel (`3 Slides` · `4:5` `1080×1350`)
+## Thursday, Dec 31 · `1:00 PM UK` — Carousel (`3 Slides` · `4:5`)
 * **Files:** `carousel-before-after/slide-1-hook.png`, `slide-2-before-after.png`, `slide-3-cta.png`
-* **Schedule Time:** **`1:00 PM UK`**
-* **ManyChat Trigger:** Comment **`PREVIEW`**
+* **ManyChat Trigger:** `PREVIEW`
 * **Caption:**
 ```
-3 mobile mistakes costing plumbers, roofers & HVAC pros urgent calls every week.
+Most guys running a busy crew haven't opened their own website on their phone in a year or two.
 
-Swipe to see a real anonymized layout side-by-side with a mobile-first redesign built for thumb-zone calling.
+Totally understandable. You're actually doing the work.
 
-No agency retainers. No forced Zoom calls. Free preview first — $450 flat + $49/mo only if you want it live in 48 hrs.
+Here are the 3 small mobile glitches I keep seeing on local trade sites, plus a side-by-side of what a cleaner phone layout looks like. Swipe through when you have a minute.
 
-Comment or DM "PREVIEW" and I'll send a free mockup link.
+If you want me to mock up yours before you spend anything, comment or DM "PREVIEW". No pressure either way.
 
-#plumbing #roofing #hvac #tradesman #smallbusinesswebsite #contractorlife #mobilefirstdesign
+#plumber #roofer #hvactech #trades #smallbusinessowner
 ```
 
 ---
 
-## Saturday — Reel #2 (`challenger` Hook · `15.8s` H.264 `1080×1920`)
+## Saturday, Jan 2, 2027 · `3:00 PM UK` — Reel #2 (`challenger` Hook · `15.8s`)
 * **File:** `reel-2-3-second-rule.mp4`
-* **Schedule Time:** **`3:00 PM UK`** *(`10:00 AM` US Eastern — weekend owner scroll window)*
-* **Experiment Tag (Agent 11):** **`challenger` — 3-Second Google Maps Checklist Test**
-* **ManyChat Trigger:** Comment **`PREVIEW`**
+* **Experiment Tag (Agent 11):** `challenger` (Checklist / DM-Share Format)
+* **ManyChat Trigger:** `PREVIEW`
 * **Caption:**
 ```
-The 3-Second Google Maps Test (most local contractor sites fail at least 2 of 3) 👇
+Try this on your phone real quick (takes 3 seconds).
 
-1. 1-tap call button without scrolling?
-2. Reviews & license visible right away?
-3. Zero popups blocking your booking button?
+1. Can you tap to call without scrolling?
+2. Are your reviews and license visible right away?
+3. Does a coupon popup block the screen the second it loads?
 
-Fail even one and urgent leak/AC callers hit Back and call the next shop on the list.
+If even one trips people up, emergency callers usually bounce to the next name on Google Maps.
 
-Comment or DM "PREVIEW" and I'll mock up a cleaner mobile version of your site for free ($0 risk).
+Drop or DM "PREVIEW" if you want me to send back a quick mockup of how I'd lay yours out.
 
-#hvaclife #roofinglife #plumberlife #smallbusinessowner #homeimprovementcontractor #webdesign #tradesbusiness
+#contractortips #hvaclife #plumbinglife #roofingcontractor #localbusiness
 ```

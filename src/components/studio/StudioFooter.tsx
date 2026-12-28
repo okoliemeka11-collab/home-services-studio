@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,29 +9,12 @@ import { DualArrowLink } from "@/components/motion/MotionPrimitives";
 import { openPreviewRequestModal } from "@/components/studio/PreviewRequestModal";
 
 /**
- * M17 — Footer Curtain Parallax Reveal (sits beneath z-10 content sheet, scrubbing y: -50 -> 0)
+ * M17 — Footer Curtain Parallax Reveal (sits beneath z-10 content sheet, scrubbing y: 24 -> 0)
  * M18 — Back to top Lenis weighted smooth return synced with header visibility
  */
 export function StudioFooter() {
-  const [timeStr, setTimeStr] = useState("");
   const footerWrapRef = useRef<HTMLDivElement>(null);
   const footerInnerRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const update = () => {
-      const now = new Date();
-      setTimeStr(
-        now.toLocaleTimeString("en-US", {
-          hour: "numeric",
-          minute: "2-digit",
-          timeZone: "America/Chicago",
-        })
-      );
-    };
-    update();
-    const id = setInterval(update, 30000);
-    return () => clearInterval(id);
-  }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -131,8 +114,8 @@ export function StudioFooter() {
               >
                 okoli.emeka11@gmail.com
               </a>
-              <span className="font-mono text-[11px] tabular-nums text-[#C8BEB3]">
-                US Central · {timeStr || "—"}
+              <span className="font-mono text-[11px] text-[#C8BEB3]">
+                Replies within 24 hrs over email
               </span>
             </div>
 
@@ -178,8 +161,8 @@ export function StudioFooter() {
                 Terms
               </p>
               <p className="text-[12px] text-[#DFD7CE] leading-relaxed">
-                $450 flat setup · $49/month hosting &amp; edits. 100% domain
-                ownership stays in your own registrar account. Cancel anytime.
+                $450 flat setup, $49/month hosting and small edits. Your domain
+                stays in your own registrar account. Cancel anytime.
               </p>
             </div>
           </div>
@@ -187,7 +170,7 @@ export function StudioFooter() {
           {/* Bottom Bar + M18 Back to Top */}
           <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#C8BEB3]">
             <span>© {new Date().getFullYear()} Emeka Okoli</span>
-            <span>100% Async · US Home Services</span>
+            <span>Over Email · US Home Services</span>
             <button
               type="button"
               onClick={() => handleBackToTop()}

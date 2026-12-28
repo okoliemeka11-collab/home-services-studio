@@ -178,8 +178,8 @@ export function StudioHero() {
 
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
             <div className="text-[13px] leading-[1.45] text-white/95">
-              <p className="font-medium">Web design for US</p>
-              <p className="text-white/80">home service leaders</p>
+              <p className="font-medium">Websites for US</p>
+              <p className="text-white/80">home service shops</p>
             </div>
 
             <div className="hidden lg:block" aria-hidden="true" />
@@ -189,9 +189,9 @@ export function StudioHero() {
                 <span className="inline-block align-baseline font-mono text-[11px] uppercase tracking-[0.14em] text-[#E8C5A8] mr-5 sm:mr-8">
                   About
                 </span>
-                We turn outdated plumber, roofer, and HVAC websites into
-                high-trust digital flagships that win the phone call—delivered
-                100% over email in days.
+                I rebuild dated plumber, roofer, and HVAC sites so homeowners
+                on a phone can actually read them and call you right away.
+                Everything happens over email, usually in a couple of days.
               </p>
             </div>
 

@@ -52,20 +52,17 @@
 Data shows **30%–40% of positive replies come from follow-ups**. Always reply inside the **same Gmail thread**, keep **zero links**, and stop immediately if they reply *"not interested"*.
 
 * **Touch 1 (Mon–Wed Dec 28–30 — Scheduled `12:30 PM UK` NC / `1:30 PM UK` TN):** The `<50`-word Email #1 already staged in your Gmail Drafts *(Batch 1 scheduled for Mon, Dec 28)*.
-* **Touch 2 (Tue, Jan 5 — Same Thread, `12:30 PM UK` NC / `1:30 PM UK` TN; skips Dec 31–Jan 1 New Year's):**
-  > Hey [Name / Team], just floating this up in case you were out on jobs. Still happy to send that cleaner mobile preview link over — no charge to look.
+* **Touch 2 (Tue, Jan 5 · Same Thread, `12:30 PM UK` NC / `1:30 PM UK` TN):**
+  > Hey [Name / Team], wanted to check back once in case you were out on jobs. Happy to send that screenshot or quick mockup over if you'd like to see it.
   >
-  > Best,
   > Emeka
-* **Touch 3 (Fri, Jan 8 — Same Thread, `12:30 PM UK` NC / `1:30 PM UK` TN):**
-  > Hey [Name / Team], quick reason I flagged [their exact bug]: most homeowners searching Google Maps on a phone tap the next company within 3 seconds if the call button or top screen breaks. Want me to send over the cleaner mockup I put together?
+* **Touch 3 (Fri, Jan 8 · Same Thread, `12:30 PM UK` NC / `1:30 PM UK` TN):**
+  > Hey [Name / Team], only reason I mentioned [their exact bug] is that when people pull up Google Maps on a phone, they usually tap the next company pretty fast if the top screen acts up. Let me know if you want to take a look at what I put together.
   >
-  > Best,
   > Emeka
-* **Touch 4 (Thu, Jan 14 — Polite Breakup, Same Thread, `12:30 PM UK` NC / `1:30 PM UK` TN):**
-  > Hey [Name / Team], assuming a website refresh isn't a priority right now — totally understand with the busy season. I won't bug you again, best of luck this year!
+* **Touch 4 (Thu, Jan 14 · Polite Close, Same Thread, `12:30 PM UK` NC / `1:30 PM UK` TN):**
+  > Hey [Name / Team], no worries at all if you're already sorted on the website side. I'll leave you to it, hope the rest of the month treats you well.
   >
-  > Best,
   > Emeka
 
 ---

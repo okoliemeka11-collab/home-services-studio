@@ -42,23 +42,23 @@ Check Gmail first — **skip anyone who already replied** to their Monday, Dec 2
 
 - [ ] **1. H&S Roofing and Gutters** (Charlotte, NC) · FB: [facebook.com/HSroofingCLT](https://www.facebook.com/HSroofingCLT)
   * **Send:** **`12:30 PM UK`** (`7:30 AM` NC) *(or **`10:00 PM UK`** / `5:00 PM` NC)*
-  > Hey H&S team! Sent a quick email Monday — on phones your top hero loads as an empty dark box pushing Quote offscreen. No charge to look — mind if I drop a preview here?
+  > Hey H&S team, sent a quick email Monday. On my phone the top screen loads as an empty dark box and pushes Quote offscreen. Happy to send a screenshot if helpful.
 
 - [ ] **2. Oakes AC Services** (Raleigh, NC) · FB: [facebook.com/oakesacservices](https://www.facebook.com/oakesacservices)
   * **Send:** **`12:35 PM UK`** (`7:35 AM` NC) *(or **`10:05 PM UK`** / `5:05 PM` NC)*
-  > Hey Bobby! Sent a quick email Monday — on phones your hero crops your tech's face with no call button up top. No charge to look — mind if I drop a cleaner preview link here?
+  > Hey Bobby, sent a quick email Monday. On my phone the top image crops the tech's face with no call button up top. Happy to send a screenshot if you want to see it.
 
 - [ ] **3. American Heating & Cooling** (Nashville, TN) · FB: [facebook.com/nashvillehvac](https://www.facebook.com/nashvillehvac)
   * **Send:** **`1:30 PM UK`** (`7:30 AM` TN) *(or **`11:00 PM UK`** / `5:00 PM` TN)*
-  > Hey team! Sent a quick email Monday — heads-up your mobile site shows an under-construction notice and scrolls sideways. No charge to look — mind if I drop a cleaner mobile preview link here?
+  > Hey team, sent a quick email Monday. Heads up, your phone site still shows an under-construction notice and scrolls sideways. Want me to drop a quick screenshot here?
 
 - [ ] **4. 4 Square Roofing** (Hendersonville, TN) · FB: [facebook.com/4squareroofing](https://www.facebook.com/4squareroofing)
   * **Send:** **`1:35 PM UK`** (`7:35 AM` TN) *(or **`11:05 PM UK`** / `5:05 PM` TN)*
-  > Hey James & team! Sent a quick email Monday — on phones your top screen loads as a blank grey box. No charge to look — mind if I share a cleaner preview here?
+  > Hey James and team, sent a quick email Monday. On my phone the cookie bar cuts off your inspection button at the bottom. Happy to drop a screenshot if helpful.
 
 - [ ] **5. Joe B. Sullivan & Sons Plumbing** (Nashville, TN) · FB: [facebook.com/SullivanJoeBSonsPlumbing](https://www.facebook.com/SullivanJoeBSonsPlumbing)
   * **Send:** **`1:40 PM UK`** (`7:40 AM` TN) *(or **`11:10 PM UK`** / `5:10 PM` TN)*
-  > Hey Frank & team! Sent a quick email Monday — on phones your text cuts off and the phone number isn't clickable. No charge to look — mind if I send a cleaner mobile preview link here?
+  > Hey Frank and team, sent a quick email Monday. On my phone the top has no call button and the text runs close to the chat icon. Happy to send a quick mockup if useful.
 
 ---
 
@@ -68,27 +68,27 @@ Check Gmail first — **skip anyone who already replied** to their Dec 29 / Dec 
 
 - [ ] **1. Caryl Mechanicals** (Charlotte, NC · Batch 2) · FB: [facebook.com/carylmechanicalsii](https://www.facebook.com/carylmechanicalsii)
   * **Send:** **`12:30 PM UK`** (`7:30 AM` NC) *(or **`10:00 PM UK`** / `5:00 PM` NC)*
-  > Hey team! Sent a quick email last week — on phones the dark chat box covers the bottom third of your screen and hides Request Service. No charge to look — mind if I share a preview link here?
+  > Hey team, sent a quick email last week. On my phone the dark chat box covers the bottom third and hides Request Service. Happy to share a screenshot if helpful.
 
 - [ ] **2. McClintock Heating & Cooling** (Charlotte, NC · Batch 3) · FB: [facebook.com/McClintockHVAC](https://www.facebook.com/McClintockHVAC/)
   * **Send:** **`12:35 PM UK`** (`7:35 AM` NC) *(or **`10:05 PM UK`** / `5:05 PM` NC)*
-  > Hey McClintock team! Huge congrats on 3,850+ reviews. Sent a quick note last week — on phones your header pushes your headline offscreen. No charge to look — mind if I drop a cleaner preview link here?
+  > Hey McClintock team, sent a note last week. On my phone the header pushes your main headline offscreen. Happy to send a quick screenshot of how I'd clean it up.
 
 - [ ] **3. Greer's Heating & Air** (Raleigh, NC · Batch 3) · FB: [facebook.com/GreersServiceCompany](https://www.facebook.com/GreersServiceCompany)
   * **Send:** **`12:40 PM UK`** (`7:40 AM` NC) *(or **`10:10 PM UK`** / `5:10 PM` NC)*
-  > Hey Greer's team! Sent a quick note last week — on phones there's no quote button up top and the footer phone isn't clickable. No charge to look — mind if I send a cleaner preview link here?
+  > Hey Greer's team, sent a note last week. On my phone there's no quote button up top and the footer phone isn't tappable. Let me know if you'd want a quick mockup.
 
 - [ ] **4. Pine Knot Roofing** (Hendersonville, TN · Batch 2) · FB: [facebook.com/pineknotroofing](https://www.facebook.com/pineknotroofing)
   * **Send:** **`1:30 PM UK`** (`7:30 AM` TN) *(or **`11:00 PM UK`** / `5:00 PM` TN)*
-  > Hey Dustin! Sent an email last week — on phones your top image fails to load and the page takes 10+ sec. No charge to look — mind if I drop a cleaner preview link here?
+  > Hey Dustin, sent an email last week. On my phone your top image isn't loading and the page feels slow. Happy to drop a screenshot here if you want a look.
 
 - [ ] **5. Reese Heating and Air** (Nashville, TN · Batch 3) · FB: [facebook.com/ReeseHVAC](https://www.facebook.com/ReeseHVAC)
   * **Send:** **`1:35 PM UK`** (`7:35 AM` TN) *(or **`11:05 PM UK`** / `5:05 PM` TN)*
-  > Hey Reese team! Sent a quick note last week — on phones the tall header fills a third of the screen over bright hero text. No charge to look — mind if I send a preview here?
+  > Hey Reese team, sent a note last week. On my phone the tall header takes up a third of the screen over bright hero text. Happy to send a quick mockup if useful.
 
 - [ ] **6. Cumberland Cooling** (Nashville, TN · Batch 3) · FB: [facebook.com/cumberlandcooling](https://www.facebook.com/cumberlandcooling/)
   * **Send:** **`1:40 PM UK`** (`7:40 AM` TN) *(or **`11:10 PM UK`** / `5:10 PM` TN)*
-  > Hey Blake & John! Sent an email last week — on phones the Privacy popup pushes your call button down. No charge to look — mind if I share a cleaner preview link here?
+  > Hey Blake and John, sent an email last week. On my phone the privacy popup pushes your call button down. Happy to share a screenshot if helpful.
 
 ---
 
@@ -99,32 +99,32 @@ Submit using **`okoli.emeka11@gmail.com`** as your reply email.
 ### Tuesday, Dec 29 — 3 NC Forms (`12:30 PM UK` or `10:00 PM UK`)
 
 - [ ] **1. Lane Plumbing** (Raleigh, NC) · [laneplumbingraleigh.com](https://laneplumbingraleigh.com/)
-  > Hi Lane team, on phones two stacked popups (SMS + 10% off) completely cover the screen, making emergency Raleigh callers bounce. No charge to look — mind if I email a cleaner preview?
+  > Hi Lane team, opened your site on my phone earlier and two popups stacked right over the screen. Not sure if someone already handles your site, happy to email a quick screenshot.
 
 - [ ] **2. Call Dad AC & Heating** (Raleigh, NC) · [calldad.com](https://www.calldad.com/)
-  > Hi Call Dad team, on phones the cookie popup blocks both your phone and Book Online buttons and load takes ~30s. No charge to look — mind if I email a faster mobile preview?
+  > Hi Call Dad team, on my phone the cookie popup covers both your phone and Book Online buttons and it took a while to load. Happy to email a screenshot if helpful.
 
 - [ ] **3. WyattWorks Plumbing** (Charlotte, NC) · [wyattworks.com](https://wyattworks.com/)
-  > Hi WyattWorks team, on phones the sticky Call pill overlaps your logo and floating icons cover your Plumbing and Cooling labels. No charge to look — mind if I email a cleaner preview?
+  > Hi WyattWorks team, on my phone the Call pill overlaps your logo and floating icons sit over your service labels. Happy to email a quick screenshot if you'd like to see it.
 
 ### Wednesday, Dec 30 — 3 TN Forms (`1:30 PM UK` or `11:00 PM UK`)
 
 - [ ] **4. Don Wood Plumbing** (Franklin, TN) · [donwoodplumbing.com](https://donwoodplumbing.com/)
-  > Hi Don Wood team, on phones your Residential/Commercial MORE INFO buttons hit broken doubled-domain links and there's no phone number up top — costing calls. No charge to look — mind if I email a cleaner preview?
+  > Hi Don Wood team, quick heads up that the MORE INFO buttons on mobile point to broken links and there's no phone number up top. Happy to email a quick screenshot.
 
 - [ ] **5. Wehby Plumbing** (Nashville, TN) · [wehbyplumbing.com](https://www.wehbyplumbing.com/)
-  > Hi Wehby team, love seeing Nashville family service since 1959. On phones your top-left logo is invisible and there's no call button up top. No charge to look — mind if I email a cleaner preview?
+  > Hi Wehby team, pulled up your site on my phone earlier. The top-left logo blends into the dark bar and there's no call button up top. Happy to email a quick mockup if useful.
 
 - [ ] **6. Donelson Air LLC** (Nashville, TN) · [donelson-air.com](https://donelson-air.com/)
-  > Hi Donelson Air team, on phones hero subtext spills outside its card and there's no quote button up top. No charge to look — mind if I email a cleaner mobile preview?
+  > Hi Donelson Air team, on my phone the intro text spills outside its card and there's no quote button up top. Happy to email a screenshot if you want a look.
 
 ---
 
 ## DM Follow-Up Rule (1 Bump Max)
 
 * **4 Standalone DMs (Mon, Dec 28):** If no reply by **Mon, Jan 4**, send **1 polite bump max**:
-  > Hey [Name / Team], just floating this up in case it got buried over New Year's — still happy to drop that cleaner mobile preview here, no charge to look!
-* **11 Double-Tap DMs:** Do **not** send a second DM — **Email Touch 2 (Tue, Jan 5)** handles the follow-up cleanly.
+  > Hey [Name / Team], wanted to check back once in case this got buried over New Year's. Still happy to drop a quick screenshot here if helpful.
+* **11 Double-Tap DMs:** Do **not** send a second DM. **Email Touch 2 (Tue, Jan 5)** handles the follow-up cleanly.
 
 ---
 

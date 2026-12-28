@@ -12,31 +12,31 @@ interface EditorialNote {
 const NOTES: EditorialNote[] = [
   {
     quote:
-      "You see a live, clickable preview built specifically for your business before you ever pay a dollar.",
-    author: "Zero-Risk Preview",
-    role: "Built first, approved on your phone",
-    tag: "01 / Guarantee",
+      "You click through a working mockup built for your actual business before paying a dollar. If it's not a fit, no hard feelings.",
+    author: "Preview First",
+    role: "Check it on your own phone first",
+    tag: "01 / First Look",
   },
   {
     quote:
-      "No 45-minute discovery calls or agency retainers. Every tweak, photo swap, and launch step is handled cleanly over email.",
-    author: "100% Async Workflow",
-    role: "Designed around field & job schedules",
+      "No long discovery calls or sales scripts. Just reply to my email with wording edits or truck photos whenever you're off the clock.",
+    author: "Handled Over Email",
+    role: "Fits around field schedules",
     tag: "02 / Process",
   },
   {
     quote:
-      "Your domain stays in your own GoDaddy or Namecheap account at all times. We just connect two DNS records and launch in 48 hours.",
-    author: "100% Domain Ownership",
-    role: "Zero lock-in · Cancel care plan anytime",
+      "Your domain stays in your own GoDaddy or Namecheap account the whole time. We point two DNS records and you're live in 48 hours.",
+    author: "Your Domain Stays Yours",
+    role: "Cancel the care plan anytime",
     tag: "03 / Ownership",
   },
   {
     quote:
-      "One extra water-heater install, roof repair, or AC tune-up pays for the entire $450 makeover on day one.",
-    author: "Fast Payback",
-    role: "$450 flat setup · $49/mo hosting & edits",
-    tag: "04 / ROI",
+      "I work solo with no office rent or sales reps, so setup is $450 flat instead of $3,500. One extra job usually covers it.",
+    author: "Honest Pricing",
+    role: "$450 flat setup, $49/mo hosting and edits",
+    tag: "04 / Pricing",
   },
 ];
 

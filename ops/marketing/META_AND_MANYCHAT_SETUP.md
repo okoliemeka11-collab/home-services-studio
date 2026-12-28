@@ -38,12 +38,16 @@ Zero cold-DM bots. **100% official Meta Graph API** — cross-posts every Reel &
    * **Flow 1 — `IG DM - PREVIEW` (works across ALL posts, Reels & bio forever):**
      * **Trigger:** `User sends a message` (Instagram DM) → keyword contains **`PREVIEW`**.
      * **Message:**
-       > Hey! Saw your PREVIEW message — happy to mock up a free mobile preview of your site ($0 upfront, zero risk).
+       > Hey! Appreciate you reaching out.
        >
-       > Reply with your website URL and best email so I can send the link over!
+       > Drop your website link (or just your business name and city) and the best email for you, and I'll put together a quick mobile mockup so you can see how I'd clean it up. No pressure either way.
    * **Flow 2 — `IG Comment - Before & After PREVIEW` (Free `"Specific post or reel"` trigger):**
      * **Trigger:** `User comments on your Post or Reel` → **`Specific post or reel`** → pick your Pinned **`Before & After`** post (or swap to your latest Tuesday Reel in 10 seconds). Keyword contains **`PREVIEW`**.
-     * **Same instant DM reply** (+ optional public reply *"Sent you a quick DM! Check your messages 👇"* if Free allows).
+     * **Public replies:** `Just sent you a DM` / `Sent you a message!` / `Check your DMs, just messaged you`
+     * **Private DM:**
+       > Hey! Saw your comment on the post.
+       >
+       > Send over your website link (or business name and city) plus your email and I'll send you a quick mockup of how I'd clean it up for mobile callers. No pressure at all.
    * *(Optional Flow 3: duplicate Flow 1 for **FB DM - PREVIEW** once Facebook Messenger is connected!)*
 
 *(When ManyChat Free skips email alerts as Pro-only, you simply get instant DM alerts on your phone — paste any incoming URL/email here or reply directly, and **upgrade to Pro only after Client #1 pays `$450`**!)*

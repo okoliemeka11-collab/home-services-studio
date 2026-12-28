@@ -29,7 +29,7 @@ export function WordmarkInterlude() {
           <div className="hidden lg:flex flex-col items-center gap-2.5 text-[#635A51] shrink-0 px-2">
             <EmekaMonogram className="w-7 h-7 text-[#1B1714]" />
             <span className="font-mono text-[10px] uppercase tracking-[0.18em] whitespace-nowrap">
-              Async Studio · US Trades
+              Solo Builder · US Trades
             </span>
           </div>
           <SplitLineReveal
@@ -63,15 +63,15 @@ export function WordmarkInterlude() {
                 Studio
               </p>
               <p className="mt-5 text-[18px] sm:text-[22px] leading-[1.45] font-normal text-[#1B1714] max-w-2xl">
-                Working with us is a direct, fast creative partnership. You never
-                get handed off to a junior account manager—every design, photo,
-                and mobile optimization is built specifically to help your crew
-                win higher-value local jobs.
+                You deal directly with me from start to finish. No salespeople,
+                no account managers, and no dragging you onto long Zoom calls
+                between jobs. I just build a clean site that makes it easy for
+                local homeowners to call you.
               </p>
               <p className="mt-4 text-[15px] leading-[1.65] text-[#635A51] max-w-xl">
-                Whether you run two trucks or twenty, we keep the process simple:
-                see your live preview first, approve tweaks over email, and launch
-                on your own domain in 48 hours.
+                Whether you run two trucks or twenty, it stays simple. Check a
+                working mockup on your phone first, send back any edits by
+                email, and launch on your own domain in 48 hours.
               </p>
 
               <div className="mt-10">
@@ -91,13 +91,13 @@ export function WordmarkInterlude() {
             <div className="border-t border-black/15 pt-6 grid grid-cols-1 sm:grid-cols-2 gap-6 text-[13px]">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#B86B35]">
-                  Direct Principal
+                  Solo Builder
                 </p>
                 <p className="mt-1 text-[#1B1714] font-medium">
-                  Zero junior handoffs or sales calls
+                  No sales team or junior handoffs
                 </p>
                 <p className="mt-0.5 text-[#635A51] text-[12px]">
-                  Every build reviewed directly by Emeka Okoli
+                  Every site built directly by Emeka Okoli
                 </p>
               </div>
               <div>
@@ -108,7 +108,7 @@ export function WordmarkInterlude() {
                   Live on your domain in days
                 </p>
                 <p className="mt-0.5 text-[#635A51] text-[12px]">
-                  Two simple DNS records — 100% yours forever
+                  Two simple DNS records. Your domain stays yours.
                 </p>
               </div>
             </div>

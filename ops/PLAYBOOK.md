@@ -2,16 +2,15 @@
 
 ## 1. Research-Backed Permission-First Outreach System
 
-### Email #1 — Initial Touch (ZERO links, <50 words, plain text)
-> **Subject:** `[lowercase customer-style issue]` *(e.g., `broken call link on Anthonys Air mobile site`)*
+### Email #1 — Initial Touch (ZERO links, <60 words, plain text, 0 em dashes)
+> **Subject:** `[lowercase casual issue]` *(e.g., `quick thing on Anthonys Air mobile site`)*
 >
 > Hi [Name / Team],
 >
-> [1 real live mobile flaw observed at 390×844] — [how it costs urgent calls / makes homeowners bounce].
+> Opened [Business Name] on my phone today and caught a quick snag. Right now, [1 specific mobile flaw]. That tends to make [city] callers bounce.
 >
-> No charge to look — mind if I send a cleaner mobile preview over?
+> Happy to send a quick mockup of how I'd clean it up. No pressure if you're already set.
 >
-> Best,
 > Emeka
 
 * **Deliverability & Timing Rules:**
@@ -20,17 +19,17 @@
   * **Never drop a link in Touch #1.**
 
 ### Day 2–3 Facebook / Instagram DM Double-Tap (For Generic `info@`/`service@` Inboxes)
-Office managers often filter generic inboxes. Pair them with a short `<35`-word DM to reach the owner directly:
-> *"Hey [Name/Team]! Sent a quick email earlier — heads-up on phones [specific bug]. No charge to look, mind if I drop a cleaner preview link here?"*
+Office managers often filter generic inboxes. Pair them with a short `<35`-word human DM (0 em dashes, zero links):
+> *"Hey [Name/Team], sent a quick email earlier. Noticed [specific bug] on your mobile site. Happy to drop a quick screenshot here if helpful."*
 
-### Full 4-Touch Email Sequence (Over 14 Days — Always Same Thread, Zero Links)
-* **Touch 1 (Day 1 — `12:30 PM UK` NC / `1:30 PM UK` TN):** Upgraded `<50`-word Email #1.
-* **Touch 2 (Day 4 — Same Thread):** *"Hey [Name / Team], just floating this up in case you were out on jobs. Still happy to send that cleaner mobile preview link over — no charge to look."*
-* **Touch 3 (Day 8 — Same Thread):** *"Hey [Name / Team], quick reason I flagged [bug]: most homeowners searching Google Maps on a phone tap the next company within 3 seconds if the call button or top screen breaks. Want me to send over the cleaner mockup?"*
-* **Touch 4 (Day 14 — Polite Breakup):** *"Hey [Name / Team], assuming a website refresh isn't a priority right now — totally understand with the busy season. I won't bug you again, best of luck this year!"*
+### Full 4-Touch Email Sequence (Over 14 Days, Same Thread, Zero Links, 0 Em Dashes)
+* **Touch 1 (Day 1 · `12:30 PM UK` NC/FL / `1:30 PM UK` TN/TX):** Human peer Email #1 above (or Challenger audit-led screenshot question).
+* **Touch 2 (Day 4 · Same Thread):** *"Hey [Name / Team], wanted to check back once in case you were out on jobs. Happy to send that screenshot or quick mockup over if you'd like to see it."*
+* **Touch 3 (Day 8 · Same Thread):** *"Hey [Name / Team], only reason I mentioned [bug] is that when people pull up Google Maps on a phone, they usually tap the next company pretty fast if the top screen acts up. Let me know if you want to take a look at what I put together."*
+* **Touch 4 (Day 14 · Polite Close, Same Thread):** *"Hey [Name / Team], no worries at all if you're already sorted on the website side. I'll leave you to it, hope the rest of the month treats you well."*
 
-### Email #2 — Preview Delivery (ONLY after they reply "Sure!" — With Before/After Screenshot!)
-Attach a **side-by-side Before (`390×844` old broken site) vs. After (`390×844` new flagship preview)** mobile screenshot right alongside the live link (100% camera-free & voice-free!). Generate it in 10 seconds:
+### Email #2 — Preview Delivery (ONLY after they reply "Sure!" — Honest Pricing + Before/After PNG)
+Attach a **side-by-side Before (`390×844` current site) vs. After (`390×844` mockup)** mobile screenshot right alongside the live link. Generate it in 10 seconds:
 ```powershell
 npm run capture:before-after -- --slug <slug> --after-url https://emeka-studio.vercel.app/preview/<slug>
 ```
@@ -38,19 +37,18 @@ npm run capture:before-after -- --slug <slug> --after-url https://emeka-studio.v
 
 > Hi [Name],
 >
-> Here's the live preview I put together for [Business Name] — try opening it on your phone (I also attached a quick before/after phone screenshot):
+> Here's the mockup I put together for [Business Name]. Try opening it on your phone when you get a minute (I also attached a quick before and after screenshot):
 > **[https://emeka-studio.vercel.app/preview/slug]**
 >
-> What I fixed:
-> - Instant 1-tap click-to-call bar & clear quote button right at the top on mobile
-> - Your Google reviews & services front and center
-> - Working free-quote form routed straight to your inbox
+> Main things I cleaned up:
+> - Easy tap-to-call button right at the top on mobile
+> - Your Google reviews and services front and center
+> - Simple quote form that sends straight to your inbox
 >
-> If you'd like to use it, I can launch it on your domain in 48 hours for **$450 flat** (plus **$49/month** for hosting and any future text/photo edits — cancel anytime, and you keep 100% ownership of your domain).
+> If you want to put it live on your own domain, it's **$450 flat** (plus **$49/month** for hosting and any small edits down the line). I work solo with no office rent or sales team, which is why I keep the setup fee low instead of charging $3,500 like an agency. You keep full control of your domain and can cancel anytime.
 >
-> Want me to tweak any wording, services, or photos first? Just reply with your notes.
+> Want me to swap in your own photos or tweak any wording first? Just reply here.
 >
-> Best,
 > Emeka
 
 ---
@@ -61,8 +59,10 @@ npm run capture:before-after -- --slug <slug> --after-url https://emeka-studio.v
   > *"Absolutely — reply with the photos or wording you want and I'll update the preview link today so you can see it before paying a dime."*
 * **"Do I own my domain?"**
   > *"100% yes. Your domain stays in your own account (GoDaddy, Namecheap, etc.) — we just point two DNS records to the new site."*
+* **"Why only $450? What's the catch?"**
+  > *"Fair question. I work solo with no office rent or sales reps, and I make my steady income from the $49/month hosting and care plan once you're happy with the site. Your domain stays in your own account the whole time, so there's zero lock-in."*
 * **"Can we hop on a quick call?"**
-  > *"I keep everything over email so I can keep the price at $450 instead of agency rates and get changes done fast around your job schedule — happy to answer any question right here!"*
+  > *"I handle everything over email so I can keep the setup at $450 instead of agency rates and get changes turned around fast around your job schedule. Happy to answer any question right here!"*
 
 ---
 

@@ -3,13 +3,34 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const PROSPECTS_CSV = path.join(ROOT, "ops", "prospects.csv");
-const DEFAULT_MANIFEST =
-  "C:\\Users\\ookol\\.gemini\\antigravity\\brain\\15231b7b-8414-4822-8e68-590b785bed41\\scratch\\drafts-batch02\\manifest.json";
 
 const EASTERN_STATES = new Set([
   "CT", "DE", "FL", "GA", "IN", "KY", "MA", "MD", "ME", "MI", "NC", "NH", "NJ",
   "NY", "OH", "PA", "RI", "SC", "TN", "VA", "VT", "WV",
 ]);
+
+const BANNED_AI_PATTERNS = [
+  /—/, // em dash hard ban in cold outreach
+  /--/, // double hyphen stand-in for em dash
+  /\bno charge to look\b/i,
+  /\bzero risk\b/i,
+  /\$0 upfront\b/i,
+  /\bjust floating\b/i,
+  /\bassuming .+ isn't a priority\b/i,
+  /\bhuge respect\b/i,
+  /\bbespoke\b/i,
+  /\bdigital flagship\b/i,
+  /\beditorial authority\b/i,
+  /\bcreative partnership\b/i,
+  /\bstreamline\b/i,
+  /\boptimize\b/i,
+  /\bleverage\b/i,
+  /\belevate\b/i,
+  /\bseamless\b/i,
+  /\bgame-changer\b/i,
+  /\bdelve\b/i,
+  /\bstands as a testament\b/i,
+];
 
 function parseArgs(argv) {
   const args = {};
@@ -78,16 +99,13 @@ function parseCsv(raw) {
 
 function csvEscape(val) {
   const s = String(val ?? "");
-  if (/[",\r\n]/.test(s)) {
-    return `"${s.replace(/"/g, '""')}"`;
-  }
+  if (/[",\r\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
   return s;
 }
 
 function rootDomain(urlStr) {
   try {
-    const u = new URL(urlStr);
-    return u.hostname.replace(/^www\./i, "").toLowerCase();
+    return new URL(urlStr).hostname.replace(/^www\./i, "").toLowerCase();
   } catch {
     return String(urlStr || "").toLowerCase();
   }
@@ -97,19 +115,53 @@ function inferFirstName(notes, company) {
   const m = String(notes || "").match(
     /\b(?:Owner|Co-Owner|Founder|President|CEO|contact)\s+([A-Z][a-z]+)\b/
   );
-  if (m && !["Licensed", "Family", "Master"].includes(m[1])) return m[1];
-  const short = String(company || "").split(/\s+/)[0] || "team";
+  if (m && !["Licensed", "Family", "Master", "Roofing"].includes(m[1])) return m[1];
+  const short = String(company || "").split(/\s+/)[0] || "there";
+  if (/^1st|^4\b|^ALL$/i.test(short)) return "team";
   return `${short} team`;
 }
 
-function shortBugSummary(mobileFlaw) {
-  const clean = String(mobileFlaw || "")
-    .replace(/at 390x844,?\s*/gi, "")
+function cleanCompany(company) {
+  return String(company || "")
+    .replace(/\s*\([^)]*\)/g, "")
+    .replace(/,?\s+(LLC|Inc\.?|Co\.?|Company)$/i, "")
+    .trim();
+}
+
+function cleanNaturalBug(mobileFlaw) {
+  // Produce a crisp, readable lowercase phrase that fits smoothly inside natural prose.
+  const raw = String(mobileFlaw || "")
+    .replace(/\bat 390x844,?\s*/gi, "")
+    .replace(/\b390x844\s*/gi, "phone ")
+    .replace(/\((?!\d{3}\))[^)]*\)/g, "") // preserve area codes like (727), strip parenthetical notes
     .replace(/\s+/g, " ")
     .trim();
-  const firstClause = clean.split(/;|,\s*and\s+/i)[0].trim();
-  if (firstClause.length <= 92) return firstClause.replace(/\.$/, "");
-  return `${firstClause.slice(0, 89).replace(/[\s,.;:-]+$/, "")}...`;
+
+  // Take first clean clause before ";", ", and ", or " while "
+  const clause = raw
+    .split(/;|,\s+and\s+|\s+while\s+|\.\s+/i)[0]
+    .replace(/[.,;:\s]+$/, "")
+    .replace(/^the\s+/i, "")
+    .replace(/^severe\s+/i, "")
+    .replace(/^unresponsive\s+/i, "")
+    .replace(/^desktop-only\s+/i, "")
+    .replace(/^oversized\s+/i, "tall ")
+    .replace(/\bviewport\b/gi, "screen")
+    .replace(/\bH1\b/g, "headline")
+    .replace(/\bCTAs?\b/gi, "button")
+    .replace(/\btel:\s*links?\b/gi, "phone link")
+    .trim();
+
+  // Ensure lowercase opening unless starts with acronym/digit
+  const normalized = /^[A-Z][a-z]/.test(clause)
+    ? `${clause.charAt(0).toLowerCase()}${clause.slice(1)}`
+    : clause;
+
+  // Avoid cutting mid-phrase — if longer than 82 chars, trim cleanly at word boundary
+  if (normalized.length <= 82) return normalized;
+  const trimmed = normalized.slice(0, 82);
+  const lastSpace = trimmed.lastIndexOf(" ");
+  return lastSpace > 40 ? trimmed.slice(0, lastSpace).replace(/[,;:\s]+$/, "") : trimmed;
 }
 
 function inferTimezone(state, city) {
@@ -130,80 +182,91 @@ function inferTimezone(state, city) {
 function sanitizeSubject(s) {
   return String(s || "")
     .replace(/&/g, "and")
-    .replace(/["%<>|]/g, "")
+    .replace(/["%<>|—]/g, "")
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
 }
 
-function buildControlCopy(p, manifestEntry) {
-  if (manifestEntry) {
-    return {
-      subject: sanitizeSubject(manifestEntry.subject),
-      body: manifestEntry.body.trim(),
-    };
-  }
+const CONTROL_OPENERS = [
+  (co) => `I pulled up ${co} on my phone earlier and noticed something small.`,
+  (co) => `Opened ${co} on my phone today and caught a quick snag.`,
+  (co) => `Quick heads up after checking ${co} on mobile.`,
+  (co) => `Looked at ${co} on my phone just now and spotted an issue.`,
+];
+
+function buildControlCopy(p, idx) {
+  // CONTROL (70%): Human Peer Observation + Casual Low-Pressure Mockup Offer
   const firstName = inferFirstName(p.notes, p.business_name);
-  const greeting = firstName.endsWith("team") ? `Hi ${firstName},` : `Hi ${firstName},`;
-  const bug = shortBugSummary(p.mobile_flaw);
-  const shortCo = p.business_name.replace(/\s+(LLC|Inc\.?|Co\.?|Company)$/i, "").trim();
+  const co = cleanCompany(p.business_name);
+  const bug = cleanNaturalBug(p.mobile_flaw);
+  const opener = CONTROL_OPENERS[idx % CONTROL_OPENERS.length](co);
+  const city = String(p.city || "").split(",")[0].trim() || "local";
+
+  const body = `Hi ${firstName},
+
+${opener} Right now, ${bug}. That tends to make ${city} callers bounce.
+
+Happy to send a quick mockup of how I'd clean it up. No pressure if you're already set.
+
+Emeka`;
+
+  const subjects = [
+    `quick thing on ${co} mobile site`,
+    `heads up on your phone layout`,
+    `noticed this on ${co} on my phone`,
+    `${co} mobile view`,
+  ];
+
   return {
-    subject: sanitizeSubject(`quick note on ${shortCo} mobile site`),
-    body: `${greeting}
-
-Checked ${shortCo} on my phone — ${bug.charAt(0).toLowerCase()}${bug.slice(1)}, which costs urgent ${p.trade} calls.
-
-No charge to look — mind if I send a cleaner mobile preview over?
-
-Best,
-Emeka`,
+    subject: sanitizeSubject(subjects[idx % subjects.length]),
+    body,
+    bug,
   };
 }
 
-function buildChallengerCopy(p, manifestEntry) {
-  // Experiment #1 Challenger (30%): 3-Second Google Maps Bounce Angle
+function buildChallengerCopy(p, idx) {
+  // CHALLENGER (30%): Pure Audit-Led Insight (NO mockup/website pitch in Touch 1!)
   const firstName = inferFirstName(p.notes, p.business_name);
-  const shortCo = p.business_name.replace(/\s+(LLC|Inc\.?|Co\.?|Company)$/i, "").trim();
-  const baseBug = shortBugSummary(p.mobile_flaw)
-    .replace(/^Severe\s+/i, "")
-    .replace(/\(.*?\)/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  const bugLower = `${baseBug.charAt(0).toLowerCase()}${baseBug.slice(1)}`;
-  const rawCity = String(p.city || "").split(",")[0].trim() || "local";
+  const co = cleanCompany(p.business_name);
+  const bug = cleanNaturalBug(p.mobile_flaw);
 
-  // Keep strictly under 55 words, zero URLs, plain text
-  const body = `Hi ${firstName},
+  const body = `Hey ${firstName},
 
-Quick heads-up on phones: ${bugLower}.
+Tried checking ${co} on my phone earlier. Right now, ${bug}.
 
-When ${rawCity} homeowners tap Google Maps on a phone, they call the next shop in 3 seconds if the top screen breaks.
+Not sure if someone already handles your site, so figured I'd mention it. Want me to send a quick screenshot of what I'm seeing?
 
-Already mocked up a cleaner version — mind if I send the free preview over?
-
-Best,
 Emeka`;
 
-  const origWords = body.trim().split(/\s+/).length;
-  if (origWords > 55) {
-    return {
-      subject: sanitizeSubject(`3-second mobile test on ${shortCo}`),
-      body: `Hi ${firstName},
+  const subjects = [
+    `quick question about ${co} site`,
+    `spotted this on ${co} mobile`,
+  ];
 
-When ${rawCity} homeowners tap Google Maps on a phone, they call the next shop in 3 seconds if the top screen breaks.
-
-Spotted an issue on ${shortCo}'s mobile view. Already mocked up a cleaner version — mind if I send the free preview over?
-
-Best,
-Emeka`,
-      baseSubject: manifestEntry?.subject || "",
-    };
-  }
   return {
-    subject: sanitizeSubject(`3-second mobile test on ${shortCo}`),
+    subject: sanitizeSubject(subjects[idx % subjects.length]),
     body,
-    baseSubject: manifestEntry?.subject || "",
+    bug,
   };
+}
+
+function lintHumanCopy(slug, variant, subject, body) {
+  const issues = [];
+  const words = body.trim().split(/\s+/).length;
+  if (words < 28 || words > 65) issues.push(`words=${words}`);
+  if (/https?:\/\/|www\./i.test(body)) issues.push("contains_url");
+  if (/["%<>|&—]/.test(subject)) issues.push(`bad_subject=${subject}`);
+  for (const re of BANNED_AI_PATTERNS) {
+    if (re.test(body) || re.test(subject)) {
+      issues.push(`banned_pattern=${re}`);
+    }
+  }
+  if (issues.length > 0) {
+    console.error(`FAIL ${slug} (${variant}): ${issues.join(", ")}`);
+    return false;
+  }
+  return true;
 }
 
 function main() {
@@ -216,12 +279,6 @@ function main() {
     : path.join(ROOT, "ops", "outreach", `hunter-batch-${batchTag}.csv`);
 
   const prospects = parseCsv(fs.readFileSync(PROSPECTS_CSV, "utf8"));
-  let manifestMap = new Map();
-  if (fs.existsSync(DEFAULT_MANIFEST)) {
-    const manifest = JSON.parse(fs.readFileSync(DEFAULT_MANIFEST, "utf8"));
-    manifestMap = new Map(manifest.map((m) => [m.slug, m]));
-  }
-
   const seenEmails = new Set();
   const seenDomains = new Set();
   const eligible = [];
@@ -241,7 +298,6 @@ function main() {
     throw new Error(`No eligible prospects found with status="${statusFilter}".`);
   }
 
-  // Deterministic ~70/30 split across eligible rows
   const challengerCount = Math.round(eligible.length * challengerRatio);
   const step = challengerCount > 0 ? eligible.length / challengerCount : 9999;
   const challengerIdx = new Set();
@@ -266,24 +322,17 @@ function main() {
   const outputLines = [headers.join(",")];
   let controlCount = 0;
   let actualChallengerCount = 0;
-  let validationFailures = 0;
+  let failures = 0;
 
   eligible.forEach((p, idx) => {
     const variant = challengerIdx.has(idx) ? "challenger" : "control";
-    const manifestEntry = manifestMap.get(p.slug);
     const copy =
       variant === "challenger"
-        ? buildChallengerCopy(p, manifestEntry)
-        : buildControlCopy(p, manifestEntry);
+        ? buildChallengerCopy(p, idx)
+        : buildControlCopy(p, idx);
 
-    const words = copy.body.trim().split(/\s+/).length;
-    const hasUrl = /https?:\/\/|www\./i.test(copy.body);
-    const badSubject = /["%<>|&]/.test(copy.subject);
-    if (words < 28 || words > 55 || hasUrl || badSubject) {
-      validationFailures += 1;
-      console.error(
-        `FAIL ${p.slug} (${variant}): words=${words} hasUrl=${hasUrl} badSubject=${badSubject}`
-      );
+    if (!lintHumanCopy(p.slug, variant, copy.subject, copy.body)) {
+      failures += 1;
     }
 
     if (variant === "challenger") actualChallengerCount += 1;
@@ -298,27 +347,23 @@ function main() {
       p.state,
       copy.subject,
       copy.body,
-      shortBugSummary(p.mobile_flaw),
+      copy.bug,
       inferTimezone(p.state, p.city),
       variant,
     ];
     outputLines.push(rowVals.map(csvEscape).join(","));
   });
 
-  if (validationFailures > 0) {
-    throw new Error(`Export aborted: ${validationFailures} validation failures.`);
+  if (failures > 0) {
+    throw new Error(`Export aborted: ${failures} Anti-AI / copy lint failures.`);
   }
 
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, `${outputLines.join("\n")}\n`, "utf8");
 
-  console.log(`\nHunter CSV exported: ${outPath}`);
+  console.log(`\nHuman-linted Hunter CSV exported: ${outPath}`);
   console.log(
-    `  Rows: ${eligible.length} | control: ${controlCount} (${Math.round(
-      (controlCount / eligible.length) * 100
-    )}%) | challenger: ${actualChallengerCount} (${Math.round(
-      (actualChallengerCount / eligible.length) * 100
-    )}%)\n`
+    `  Rows: ${eligible.length} | control: ${controlCount} | challenger: ${actualChallengerCount} | em dashes: 0 | AI clichés: 0\n`
   );
 }
 

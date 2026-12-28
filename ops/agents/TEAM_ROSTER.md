@@ -80,6 +80,8 @@ Agent 5 audits **all 3 viewports**: Desktop (`1440×900`), Tablet (`768×1024`),
 
 ## v4 Self-Improving Growth Engine (Agents 7–11)
 
+> **Mandatory Voice Rule (All 11 Agents):** Every agent MUST read and obey `ops/VOICE_AND_ANTI_AI_BIBLE.md` before writing ANY email, DM, caption, Reel script, or website copy (**0 em dashes `—`**, **0 banned AI buzzwords/clichés**, honest solo-builder pricing explanation, varied human sentence rhythm).
+
 While **Agents 1–6** build, QA, and write websites, **Agents 7–11** run the **100% ban-proof, closed-loop client acquisition engine** with **zero cold-DM bots** and **~5 minutes/week** of owner input:
 
 ### Agent 7: Prospector & Hunter Sequence Exporter
