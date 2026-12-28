@@ -14,23 +14,23 @@ Copy-paste-ready checklist for all **15 Facebook / Instagram DM prospects** (**4
 
 ---
 
-## Day 1 — Today: Monday, Dec 28 (4 Standalone DMs · No Email Sent)
+## Day 1 — Monday, Dec 28 (4 Standalone DMs — Sent ✅)
 
 These 4 businesses had no public email address, so this DM is your first and only touch.
 
-- [ ] **1. Boda Plumbing** (Charlotte, NC) · IG: [instagram.com/boda.plumbing](https://instagram.com/boda.plumbing)
+- [x] **1. Boda Plumbing** (Charlotte, NC) · IG: [instagram.com/boda.plumbing](https://instagram.com/boda.plumbing)
   * **Send:** **`12:30 PM UK`** (`7:30 AM` NC) *(or **`10:00 PM UK`** / `5:00 PM` NC)*
   > Hey Dave & team! Huge respect for 37 years in Charlotte. Quick heads-up — on phones your site scrolls sideways, which makes callers bounce. No charge to look — mind if I drop a cleaner preview link here?
 
-- [ ] **2. Advanced Comfort Concepts** (Raleigh, NC) · FB: [facebook.com/acc.inc](https://www.facebook.com/acc.inc)
+- [x] **2. Advanced Comfort Concepts** (Raleigh, NC) · FB: [facebook.com/acc.inc](https://www.facebook.com/acc.inc)
   * **Send:** **`12:35 PM UK`** (`7:35 AM` NC) *(or **`10:05 PM UK`** / `5:05 PM` NC)*
   > Hey team! On phones your hero text cuts off ("Make sure y") and the footer says 0 reviews — hurting trust with Raleigh callers. No charge to look — mind if I share a cleaner mobile preview link here?
 
-- [ ] **3. Michael's Plumbing Service** (Nashville, TN) · FB: [facebook.com/ThePlumbersWhoCare](https://www.facebook.com/ThePlumbersWhoCare/)
+- [x] **3. Michael's Plumbing Service** (Nashville, TN) · FB: [facebook.com/ThePlumbersWhoCare](https://www.facebook.com/ThePlumbersWhoCare/)
   * **Send:** **`1:30 PM UK`** (`7:30 AM` TN) *(or **`11:00 PM UK`** / `5:00 PM` TN)*
   > Hey team! Love seeing a Nashville shop strong since 2001. On phones the menu icon is a blank circle and there's no call button up top. No charge to look — mind if I send a cleaner preview link here?
 
-- [ ] **4. Haskins Heating & Cooling** (Nashville, TN) · FB: [facebook.com/Haskinsheating](https://facebook.com/Haskinsheating)
+- [x] **4. Haskins Heating & Cooling** (Nashville, TN) · FB: [facebook.com/Haskinsheating](https://facebook.com/Haskinsheating)
   * **Send:** **`1:35 PM UK`** (`7:35 AM` TN) *(or **`11:05 PM UK`** / `5:05 PM` TN)*
   > Hey team! Congrats on ~40 years in Nashville. On phones your reviews section gets stuck on "Loading reviews...". No charge to look — mind if I send a cleaner preview link here?
 
