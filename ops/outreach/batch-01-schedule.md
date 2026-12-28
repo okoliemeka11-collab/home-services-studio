@@ -25,7 +25,7 @@
 | 5 | **H&S Roofing and Gutters** (Charlotte, NC) | `sales@hsroofing.com` | Generic → **DM Double-Tap** | Mon Dec 28 · `12:30 PM UK` (`7:30 AM` NC) | `empty top box on H and S mobile site` |
 | 6 | **Oakes AC Services** (Raleigh, NC) | `info@oakesacservices.com` | Generic → **DM Double-Tap** | Mon Dec 28 · `12:30 PM UK` (`7:30 AM` NC) | `no call button up top on Oakes AC mobile` |
 
-### Day 2 (Tuesday, Dec 29) — Popups, Broken Fonts & Staging Titles (6 Drafts)
+### Day 2 (Tuesday, Dec 29 — Scheduled ✅) — Popups, Broken Fonts & Staging Titles (6 Drafts)
 | # | Business | Email | Type | Schedule Send (UK Time) | Upgraded Lowercase Subject |
 |---|---|---|---|---|---|
 | 7 | **Jack Ward & Sons Plumbing Co.** (Nashville, TN) | `MACLAIN@WARDP-M.COM` | Direct (Maclain) | Tue Dec 29 · `1:30 PM UK` (`7:30 AM` TN) | `broken map on Jack Ward contact page` |
@@ -35,7 +35,7 @@
 | 11 | **Hutson Brothers Plumbing** (Nashville, TN) | `hutsonbrothersplumbing@gmail.com` | Direct Owner | Tue Dec 29 · `1:30 PM UK` (`7:30 AM` TN) | `staging title and missing phone on homepage` |
 | 12 | **Pine Knot Roofing** (Hendersonville, TN) | `info@pineknotroofing.com` | Generic → **DM Double-Tap** | Tue Dec 29 · `1:30 PM UK` (`7:30 AM` TN) | `missing top image on Pine Knot mobile site` |
 
-### Day 3 (Wednesday, Dec 30) — Mobile Friction, Headers & Typos (6 Drafts)
+### Day 3 (Wednesday, Dec 30 — Scheduled ✅) — Mobile Friction, Headers & Typos (6 Drafts)
 | # | Business | Email | Type | Schedule Send (UK Time) | Upgraded Lowercase Subject |
 |---|---|---|---|---|---|
 | 13 | **Reese Heating and Air** (Nashville, TN) | `service@reeseair.com` | Generic → **DM Double-Tap** | Wed Dec 30 · `1:30 PM UK` (`7:30 AM` TN) | `quick note on Reese Heating mobile site` |
@@ -72,7 +72,9 @@ Data shows **30%–40% of positive replies come from follow-ups**. Always reply 
 
 ## Day 2–3 Facebook / Instagram DM Double-Taps (For Generic `info@`/`service@` Inboxes)
 
-Generic inboxes often get filtered by office managers. Send a quick, casual DM **2 days after Email #1** to reach the owner directly (**zero links, <35 words**). **Send Batch 1's 5 DMs (#1–5 below) on Wed, Dec 30.**
+Generic inboxes often get filtered by office managers. Send a quick, casual DM **2 days after Email #1** to reach the owner directly (**zero links, <35 words**), **only for prospects who haven't replied**:
+* **Batch 1 (#1–5):** **Wed, Dec 30** at `12:30 PM – 2:00 PM UK` or `10:00 PM – 11:30 PM UK`
+* **Batch 2 + Batch 3 (#6–11):** **Mon, Jan 4** *(skips Dec 31–Jan 1 New Year's)* at `12:30 PM – 2:00 PM UK` or `10:00 PM – 11:30 PM UK`
 
 1. **American Heating & Cooling** (`https://www.facebook.com/nashvillehvac`):
    > Hey team! Sent a quick email earlier — heads-up your mobile site shows an under-construction notice and scrolls sideways. Mind if I drop a cleaner mobile preview link here?
@@ -102,6 +104,7 @@ Generic inboxes often get filtered by office managers. Send a quick, casual DM *
 ## Standalone Non-Email Prospects (10 Ready-to-Paste Scripts)
 
 ### 4 FB/IG DM Prospects (Zero Email Listed)
+**Send Mon, Dec 28** at `12:30 PM – 2:00 PM UK` or `10:00 PM UK`.
 1. **Boda Plumbing** (`https://instagram.com/boda.plumbing`):
    > Hey Dave & team! Huge respect for 37 years in Charlotte. Quick heads-up — on phones your site scrolls sideways, which makes callers bounce. No charge to look — mind if I drop a cleaner preview link here?
 2. **Advanced Comfort Concepts** (`https://www.facebook.com/acc.inc`):
