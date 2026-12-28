@@ -30,7 +30,11 @@ Office managers often filter generic inboxes. Pair them with a short `<35`-word 
 * **Touch 4 (Day 14 — Polite Breakup):** *"Hey [Name / Team], assuming a website refresh isn't a priority right now — totally understand with the busy season. I won't bug you again, best of luck this year!"*
 
 ### Email #2 — Preview Delivery (ONLY after they reply "Sure!" — With Before/After Screenshot!)
-Attach a **side-by-side Before (`390×844` old broken site) vs. After (`390×844` new flagship preview)** mobile screenshot right alongside the live link (100% camera-free & voice-free!):
+Attach a **side-by-side Before (`390×844` old broken site) vs. After (`390×844` new flagship preview)** mobile screenshot right alongside the live link (100% camera-free & voice-free!). Generate it in 10 seconds:
+```powershell
+npm run capture:before-after -- --slug <slug> --after-url https://emeka-studio.vercel.app/preview/<slug>
+```
+*(Outputs `ops/screenshots/before-after/<slug>-comparison.png`, reusing any pre-captured `ops/screenshots/before/<slug>.png` automatically.)*
 
 > Hi [Name],
 >

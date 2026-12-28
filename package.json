@@ -9,7 +9,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "qa:preflight": "node scripts/qa-preflight.mjs",
-    "export-client": "node scripts/export-client.mjs"
+    "export-client": "node scripts/export-client.mjs",
+    "capture:before-after": "node scripts/capture-before-after.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",
