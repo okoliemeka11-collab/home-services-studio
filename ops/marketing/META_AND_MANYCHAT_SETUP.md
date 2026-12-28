@@ -31,20 +31,19 @@ Zero cold-DM bots. **100% official Meta Graph API** — cross-posts every Reel &
 
 ---
 
-## Step 3 — Wire Official ManyChat Free `"PREVIEW"` Funnel (5 Mins)
-1. Go to [manychat.com](https://manychat.com/) → **Get Started Free** (free up to 1,000 contacts — `$0` upfront).
-2. Choose **Continue with Facebook / Instagram** (official Meta OAuth — never enter your IG password directly!). Connect **both** `@okoli.emeka11` and **`Emeka Okoli Studio`**.
-3. Click **Automation → New Automation** and build this exact **3-node flow** (duplicate once for Instagram + once for Facebook):
-   * **Trigger:** `User comments on your Post or Reel` → **Any Post or Reel** → Keyword contains **`PREVIEW`** (case-insensitive).
-   * **Optional Public Comment Reply** (boosts algorithm reach!): Rotate 2–3 replies like *"Sent you a quick DM! Check your messages 👇"* / *"Just dropped it in your DMs!"*.
-   * **Node 1 — Instant Automated DM:**
-     > Hey! Saw your PREVIEW comment — happy to mock up a free mobile preview of your site ($0 upfront, zero risk).
-     >
-     > What's your **website URL** and best **email** so I can send the link over?
-   * **Node 2 — Capture Reply (User Input):**
-     * Save their reply (URL + email).
-   * **Node 3 — Confirmation + Alert Your Inbox:**
-     * Send quick confirmation DM: *"Got it! I'll build your free mobile preview and email it over within 24 hours. No pressure to buy — just reply there with any tweaks!"*
-     * Add action: **Send Notification Email** → **`okoli.emeka11@gmail.com`**, Subject: **`NEW MANYCHAT PREVIEW LEAD`**, Body: include IG/FB handle + their reply text!
+## Step 3 — Wire Official ManyChat Free `"PREVIEW"` Funnel (5 Mins · `$0` Upfront)
+1. Go to [manychat.com](https://manychat.com/) → **Get Started Free** (stays `$0` until you upgrade after Client #1 pays `$450`).
+2. Choose **Continue with Facebook / Instagram** (official Meta OAuth — never enter your IG password directly!). Connect **`@okoli.emeka11`** (and **`Emeka Okoli Studio`** FB Page if using Messenger).
+3. Build these **2 Free-tier triggers** *(ManyChat locks `"Any Post or Reel"` behind Pro — don't pay yet!)*:
+   * **Flow 1 — `IG DM - PREVIEW` (works across ALL posts, Reels & bio forever):**
+     * **Trigger:** `User sends a message` (Instagram DM) → keyword contains **`PREVIEW`**.
+     * **Message:**
+       > Hey! Saw your PREVIEW message — happy to mock up a free mobile preview of your site ($0 upfront, zero risk).
+       >
+       > Reply with your website URL and best email so I can send the link over!
+   * **Flow 2 — `IG Comment - Before & After PREVIEW` (Free `"Specific post or reel"` trigger):**
+     * **Trigger:** `User comments on your Post or Reel` → **`Specific post or reel`** → pick your Pinned **`Before & After`** post (or swap to your latest Tuesday Reel in 10 seconds). Keyword contains **`PREVIEW`**.
+     * **Same instant DM reply** (+ optional public reply *"Sent you a quick DM! Check your messages 👇"* if Free allows).
+   * *(Optional Flow 3: duplicate Flow 1 for **FB DM - PREVIEW** once Facebook Messenger is connected!)*
 
-*(The second that email hits `okoli.emeka11@gmail.com`, **Agent 8 — Speed-to-Lead Inbox Watcher** picks it up automatically, captures their `390×844` Before shot, builds their custom `/preview/<slug>`, pushes live to Vercel, generates the Before/After PNG, and stages **Email #2** in Gmail!)*
+*(When ManyChat Free skips email alerts as Pro-only, you simply get instant DM alerts on your phone — paste any incoming URL/email here or reply directly, and **upgrade to Pro only after Client #1 pays `$450`**!)*

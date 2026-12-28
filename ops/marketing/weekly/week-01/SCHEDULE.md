@@ -21,7 +21,7 @@ Here's the clean mobile-first fix:
 
 Want a free mobile mockup of YOUR site first ($0 upfront, $450 flat only if you love it)?
 
-Comment "PREVIEW" below and I'll DM you!
+Comment or DM "PREVIEW" below and I'll send it over!
 
 #hvacbusiness #plumbingbusiness #roofingcontractor #contractormarketing #webdesignforcontractors #localbusinessowner #homeservices
 ```
@@ -40,7 +40,7 @@ Swipe to see a real anonymized layout side-by-side with a mobile-first redesign 
 
 No agency retainers. No forced Zoom calls. Free preview first — $450 flat + $49/mo only if you want it live in 48 hrs.
 
-Comment "PREVIEW" and I'll DM you a free mockup link.
+Comment or DM "PREVIEW" and I'll send a free mockup link.
 
 #plumbing #roofing #hvac #tradesman #smallbusinesswebsite #contractorlife #mobilefirstdesign
 ```
@@ -62,7 +62,7 @@ The 3-Second Google Maps Test (most local contractor sites fail at least 2 of 3)
 
 Fail even one and urgent leak/AC callers hit Back and call the next shop on the list.
 
-Comment "PREVIEW" and I'll mock up a cleaner mobile version of your site for free ($0 risk).
+Comment or DM "PREVIEW" and I'll mock up a cleaner mobile version of your site for free ($0 risk).
 
 #hvaclife #roofinglife #plumberlife #smallbusinessowner #homeimprovementcontractor #webdesign #tradesbusiness
 ```
