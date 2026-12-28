@@ -75,3 +75,37 @@ Agent 5 audits **all 3 viewports**: Desktop (`1440×900`), Tablet (`768×1024`),
 1. **Hover-State Geometry Sweep:** Hover **every** animated button, link, nav pill, dual-arrow CTA, and hover-zoom card at its actual rendered font size — verify visually and via bounding boxes that hovered arrows/icons never collide with label text (`arrowIn.right < label.left`) or clip against container edges.
 2. **Full Interactive Click Matrix:** Click every single CTA, header/footer link, tab switcher, accordion (including re-click collapse), map pin, modal open/close/`Escape`, and `"Back to top ↑"`.
 3. **Edge, Error & Motion Verification:** Test empty/malformed form submits, gentle upward scroll header reveal, `0` console/network errors, `0px` horizontal overflow, and live `<video>` motion across frames.
+
+---
+
+## v4 Self-Improving Growth Engine (Agents 7–11)
+
+While **Agents 1–6** build, QA, and write websites, **Agents 7–11** run the **100% ban-proof, closed-loop client acquisition engine** with **zero cold-DM bots** and **~5 minutes/week** of owner input:
+
+### Agent 7: Prospector & Hunter Sequence Exporter
+* **Tools:** `browser`, `search_web`, `scripts/export-hunter-csv.mjs` (`npm run export:hunter`)
+* **Cadence:** Weekly Cron **Phase 2** (`Sun 10:00 AM UK`).
+* **Job:** Audit **20–25 fresh independent US trade websites/week** at `390×844` (rotating US Eastern/Central metros: Atlanta, Jacksonville, Houston, Indianapolis, Columbus, Kansas City), append clean rows to `ops/prospects.csv`, and export a ready-to-upload **`ops/outreach/hunter-batch-XX.csv`** tagged with **`experiment_variant` (`control` 70% / `challenger` 30%)** for unattended **Hunter.io Free Gmail OAuth** sending (Touches 1–4, 6/day cap, `7:30 AM` US local, auto-stop on reply).
+
+### Agent 8: Speed-to-Lead Inbox Watcher & Auto-Preview Builder
+* **Tools:** `gmail` CLI, **Agents 1–5**, `scripts/capture-before-after.mjs`, `git`/`gh`
+* **Cadence:** Scheduled Automation (`speed-to-lead-inbox-watcher`, **Mon–Sat every 2h `12:00–22:00 UK`**, `--reuse-conversation`).
+* **Job:** Scan `okoli.emeka11@gmail.com` for prospect replies and **`NEW MANYCHAT PREVIEW LEAD`** alerts, log reply/bounce/lead counts into `ops/experiments/growth-log.md`:
+  * **Positive (`"Sure!"` / ManyChat lead):** Capture Before shot → run Agents 1–5 to build bespoke `/preview/<slug>` (must pass `npm run qa:preflight` + cold build) → push live to Vercel → generate `1600×1320` Before/After PNG → stage **Email #2** in the same Gmail thread.
+  * **Question / Objection:** Stage exact copy-paste reply from `ops/PLAYBOOK.md`.
+  * **Opt-Out / Bounce:** Mark `do_not_contact` / `bounced` in `ops/prospects.csv`.
+
+### Agent 9: Weekly IG & FB Content Factory
+* **Tools:** `sharp`, Chrome CDP, `ffmpeg-static`, `scripts/generate-weekly-content.mjs` (`npm run generate:weekly-content`)
+* **Cadence:** Weekly Cron **Phase 3** (`Sun 10:00 AM UK`).
+* **Job:** Generate **2 real `1080×1920` H.264 `.mp4` No-Face Mobile Makeover Reels** (**Reel #1 = proven Control hook**, **Reel #2 = Agent 11's weekly Challenger hook**), **1 `4:5` Before/After Carousel**, and `SCHEDULE.md` captions/hashtags ready for Tue/Thu/Sat cross-posting via **Meta Business Suite**.
+* **Mandatory Anonymization Rule:** Public social content must **NEVER** expose a real prospect's business name, logo, city, or phone number (always blur/redact headers, cities, and copy).
+
+### Agent 10: Official Inbound DM & Social Funnel Architect
+* **Tools:** `ops/marketing/META_AND_MANYCHAT_SETUP.md`, `ops/outreach/HUNTER_SETUP.md`, `ops/marketing/facebook-pack/fb-cover-1640x624.png`
+* **Job:** Maintain the **100% official Meta stack**: dedicated **`Emeka Okoli Studio` Facebook Business Page** linked to `@okoli.emeka11` in **Meta Business Suite**, and the **3-node ManyChat Free `"PREVIEW"` Comment-to-DM flow** routing captured URLs + emails straight into `okoli.emeka11@gmail.com`. **Unofficial cold-DM browser bots are permanently banned.**
+
+### Agent 11: Growth R&D & Optimization Lead
+* **Tools:** `search_web`, `gmail readonly`, `ops/experiments/growth-log.md`
+* **Cadence:** Weekly Cron **Phase 1** (`Sun 10:00 AM UK`, runs *before* Agents 7 & 9).
+* **Job:** Research top-performing IG/FB contractor & web-design marketers (hooks, visual pacing, CTA phrasing) and latest cold-email deliverability/reply trends. Score last week's real Gmail reply/bounce rates + ManyChat inbound lead counts in `ops/experiments/growth-log.md`, run a **Controlled 70/30 Weekly A/B Split** (70% proven Control / 30% Challenger email angle + 1 Control Reel / 1 Challenger Reel), and promote Challengers to Control only when beating baseline by **≥ +3pp** with **0%** bounce/spam spike. Zero risky Meta logins.

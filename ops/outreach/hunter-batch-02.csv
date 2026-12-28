@@ -1,0 +1,201 @@
+email,first_name,company,trade,city,state,subject,email_1_body,custom_bug,timezone,experiment_variant
+info@faithbuildersoftampabay.com,Faith team,Faith Builders of Tampa Bay LLC,roofing,Tampa,FL,form cut off on faith builders mobile site,"Hi Faith Builders team,
+
+Checked your site on my phone — the headline and free inspection form get sliced off both sides with a sideways scrollbar, which makes urgent Tampa roof callers bounce.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka","Severe horizontal overflow pushes top license bar, nav, hero H1",America/New_York,control
+MerrickAC@gmail.com,Brennan,Patriot A/C & Heating Inc.,hvac,St. Petersburg,FL,3-second mobile test on patriot a/c and heating,"Hi Brennan,
+
+When St. Petersburg homeowners tap Google Maps on a phone, they call the next shop in 3 seconds if the top screen breaks.
+
+Spotted an issue on Patriot A/C & Heating's mobile view. Already mocked up a cleaner version — mind if I send the free preview over?
+
+Best,
+Emeka","Oversized header crops red (727) 344-0133 button in half, pushes H1 offscreen",America/New_York,challenger
+tamparoofing@aol.com,Tampa team,Tampa Roofing Company Inc.,roofing,Tampa,FL,blank top screen on tampa roofing mobile site,"Hi Brian and Keith,
+
+Checked Tampa Roofing on my phone — the top screen loads as a blank white gap and your 813 phone number is not clickable, making leak callers bounce.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka","Header phone (813) 238-6436 is non-clickable plain text (0 tel: links), giant blank white...",America/New_York,control
+contactus@1stcallair.com,1st team,1st Call Air Conditioning LLC,hvac,Clearwater,FL,blank hero and missing images on 1st call mobile,"Hi 1st Call Air team,
+
+Checked your site on my phone — the top screen loads as a blank white hero with missing image boxes and no call button, losing urgent Clearwater AC calls.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka","Blank dark header and giant empty white hero with broken gray image placeholders, zero H1",America/New_York,control
+info@westsideroofingco.com,West team,West Side Roofing Company,roofing,Clearwater,FL,3-second mobile test on west side roofing,"Hi West team,
+
+When Clearwater homeowners tap Google Maps on a phone, they call the next shop in 3 seconds if the top screen breaks.
+
+Spotted an issue on West Side Roofing's mobile view. Already mocked up a cleaner version — mind if I send the free preview over?
+
+Best,
+Emeka",Stacked contact bar and double logo push H1 to y=882px while tall WPConsent cookie popup...,America/New_York,challenger
+office@wormleyroofing.com,Wormley team,Wormley Roofing Inc.,roofing,Orlando,FL,phone number not clickable on wormley mobile,"Hi Wormley Roofing team,
+
+Checked your site on my phone — both 321-303-0766 numbers are plain text with no tap-to-call button up top, forcing urgent Orlando roof callers to copy it manually.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka","Both top-bar and hero 321-303-0766 numbers are plain text (0 tel: links), no H1 or CTA ab...",America/New_York,control
+joe@knottsps.com,Joe,Knott's Plumbing Services,plumbing,St. Petersburg,FL,headline cut off on knotts plumbing mobile site,"Hi Joe,
+
+Checked Knott's Plumbing on my phone — the layout scrolls sideways, slicing your headline and overlapping your logo onto the menu, which makes urgent St. Pete callers bounce.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka","Severe horizontal overflow crops hero headline on both edges, overlaps logo onto Services...",America/New_York,control
+jjmplumbing84@gmail.com,JJM team,JJM Plumbing,plumbing,Tampa,FL,3-second mobile test on jjm plumbing,"Hi JJM team,
+
+When Tampa homeowners tap Google Maps on a phone, they call the next shop in 3 seconds if the top screen breaks.
+
+Spotted an issue on JJM Plumbing's mobile view. Already mocked up a cleaner version — mind if I send the free preview over?
+
+Best,
+Emeka","Menu button overlaps social icons, Call/Request buttons fuse together, form dropdown show...",America/New_York,challenger
+service@harveybakerplumbing.com,Harvey team,Harvey Baker Plumbing,plumbing,Orlando,FL,no call button up top on harvey baker mobile,"Hi Harvey Baker team,
+
+Checked your site on my phone — there is no phone number or tap-to-call button at the top, and the emergency number on Contact is plain text.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka","No phone or tap-to-call button in mobile header/hero, low-contrast subtext over bright va...",America/New_York,control
+dispatch@choiceservicesfl.com,Choice team,Choice Plumbing Orlando,plumbing,Orlando,FL,template text live on choice plumbing about page,"Hi Choice Plumbing team,
+
+Quick heads-up — your About page still shows placeholder text (""edit this section to add your voice""), and the sticky bar overlaps your mobile buttons.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka",Sticky bottom Call/Book bar overlaps hero CTAs on mobile and About Us page still displays...,America/New_York,control
+graywaterplumbing@gmail.com,Graywater team,Graywater Plumbing,plumbing,Clearwater,FL,3-second mobile test on graywater plumbing,"Hi Graywater team,
+
+When Clearwater homeowners tap Google Maps on a phone, they call the next shop in 3 seconds if the top screen breaks.
+
+Spotted an issue on Graywater Plumbing's mobile view. Already mocked up a cleaner version — mind if I send the free preview over?
+
+Best,
+Emeka","Owner badge overlaps Jeremy's head in hero photo, white cookie banner covers lower trust...",America/New_York,challenger
+jerry@sonofaplumberinc.com,Jerry,Son of a Plumber Inc,plumbing,Tampa,FL,blank gap and overlapping bar on mobile site,"Hi Jerry,
+
+Checked Son of a Plumber on my phone — a big white gap pushes your headline down, there is no quote button up top, and the sticky bar overlaps text.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka","Large blank white gap below mobile header pushes headline down, no online quote button ab...",America/New_York,control
+meloair@gmail.com,Melo team,Melo Air,hvac,Tampa,FL,dimmed headline on melo air mobile site,"Hi Melo Air team,
+
+Checked your site on my phone — your main headline and trust badges appear dimmed into the dark navy background, making them hard to read during an AC outage.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka","Hero H1, subtext",America/New_York,control
+service@bartdepury.com,Bart team,Bart DePury Air Conditioning,hvac,Tampa,FL,chat icon covering call button on mobile site,"Hi Bart DePury team,
+
+Checked your site on my phone — the top phone number splits across three lines and the green chat bubble overlaps your main Call button right where callers tap.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka","Top-bar phone wraps across 3 vertical lines, green chat icon overlaps hero Call button",America/New_York,control
+mary@sheffieldplumbing.com,Sheffield team,Sheffield Plumbing,plumbing,Dallas,TX,3-second mobile test on sheffield plumbing,"Hi Sheffield team,
+
+When Dallas homeowners tap Google Maps on a phone, they call the next shop in 3 seconds if the top screen breaks.
+
+Spotted an issue on Sheffield Plumbing's mobile view. Already mocked up a cleaner version — mind if I send the free preview over?
+
+Best,
+Emeka","Desktop-only fixed-width layout causes severe horizontal overflow clipping hero copy, nav...",America/Chicago,challenger
+service@militaryplumbing.com,Military team,Military Plumbing,plumbing,Dallas,TX,phone button sliced off on military plumbing mobile,"Hi Jeff and Kimberly,
+
+Checked Military Plumbing on my phone — the page overflows sideways, slicing your phone number and Schedule Now button off the right edge where DFW callers tap.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka","Unresponsive horizontal overflow clips hero headline, top-bar phone number",America/Chicago,control
+ashly@madcomech.com,Mad team,Mad Company Mechanical (MADCO),hvac,Austin,TX,blank hero and unclickable phone on madco mobile,"Hi Ashly,
+
+Checked MADCO Mechanical on my phone — the top screen loads blank or wraps ""MECHANI / CAL"" mid-word, and 512-825-0468 is not clickable for urgent Austin calls.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka",Hero renders blank white screen on initial mobile load or wraps headline mid-word ('MECHA...,America/Chicago,control
+Service@ICEHVAC.com,Roger,ICE HVAC LLC,hvac,Bedford,TX,3-second mobile test on ice hvac,"Hi Roger,
+
+When Bedford homeowners tap Google Maps on a phone, they call the next shop in 3 seconds if the top screen breaks.
+
+Spotted an issue on ICE HVAC's mobile view. Already mocked up a cleaner version — mind if I send the free preview over?
+
+Best,
+Emeka",Hero shows only logo and intro text with no click-to-call or quote CTA above fold,America/Chicago,challenger
+allphatx@gmail.com,ALL team,ALL P.H.A.,hvac,San Antonio,TX,no clickable phone link on all p.h.a. mobile site,"Hi ALL P.H.A. team,
+
+Checked your site on my phone — despite ""One call, we service it all,"" there is no tap-to-call button anywhere on the homepage, costing 24/7 San Antonio calls.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka","Zero click-to-call button or tel: link anywhere on homepage despite 'One call, we service...",America/Chicago,control
+Hello@SonsRoofs.com,SONS team,SONS ROOFING,roofing,Dallas-Fort Worth,TX,popup blocking contact button on sons roofing mobile,"Hi Reichert family,
+
+Checked Sons Roofing on my phone — the cookie popup covers the bottom third and hides your Text Us button while your phone number sits offscreen.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka","Giant cookie consent modal covers 35% of screen blocking floating Text Us CTA, phone +1 (...",America/Chicago,control
+info@eagleroofco.com,Eagle team,Eagle Roofing & Contracting,roofing,San Antonio,TX,3-second mobile test on eagle roofing and contracting,"Hi Eagle team,
+
+When San Antonio homeowners tap Google Maps on a phone, they call the next shop in 3 seconds if the top screen breaks.
+
+Spotted an issue on Eagle Roofing & Contracting's mobile view. Already mocked up a cleaner version — mind if I send the free preview over?
+
+Best,
+Emeka",Oversized 531px multi-line H1 pushes both Free Estimate and Call buttons completely below...,America/Chicago,challenger
+office@rlaplumbingllc.com,Silvestre,Aqua Bright Plumbing (R.L.A Plumbing LLC),plumbing,Austin,TX,blank white gap at top of aqua bright mobile site,"Hi Silvestre and team,
+
+Checked Aqua Bright on my phone — a huge blank white gap fills the top half of the screen, hiding your call and booking buttons below view.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka",~450px blank white gap at top of 390x844 viewport pushes H1 down to y=581 and hides click...,America/Chicago,control
+info@albertoplumbing.com,Alberto team,Alberto Plumbing,plumbing,Austin,TX,cookie banner covering alberto plumbing mobile,"Hi Alberto Plumbing team,
+
+Checked your site on my phone — a large cookie banner covers the bottom third of the screen with no visible Call Now or Estimate button above view.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka",Large cookie consent banner covers bottom third of 390x844 screen while hero lacks any Ca...,America/Chicago,control
+MC1Plumbing.csr@gmail.com,MC team,MC 1 Plumbing LLC,plumbing,San Antonio,TX,3-second mobile test on mc 1 plumbing,"Hi MC team,
+
+When San Antonio homeowners tap Google Maps on a phone, they call the next shop in 3 seconds if the top screen breaks.
+
+Spotted an issue on MC 1 Plumbing's mobile view. Already mocked up a cleaner version — mind if I send the free preview over?
+
+Best,
+Emeka",Oversized stacked mobile header pushes main headline and primary CTA below fold while flo...,America/Chicago,challenger
+thewaterboysvcs@gmail.com,The team,The Water Boy Plumbing Services LLC,plumbing,San Antonio,TX,badges covering logo on water boy mobile site,"Hi Water Boy team,
+
+Checked your site on my phone — floating badges cover your license number and push your Book Service button half offscreen under a floating phone icon.
+
+No charge to look — mind if I send a cleaner mobile preview over?
+
+Best,
+Emeka","Floating review and Same-Day badges cover logo/RMP-46364, push H1 to y=565",America/Chicago,control
