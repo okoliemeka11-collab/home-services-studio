@@ -13,7 +13,8 @@
     "capture:before-after": "node scripts/capture-before-after.mjs",
     "generate:ig-pack": "node scripts/generate-ig-pack.mjs",
     "export:hunter": "node scripts/export-hunter-csv.mjs",
-    "generate:weekly-content": "node scripts/generate-weekly-content.mjs"
+    "generate:weekly-content": "node scripts/generate-weekly-content.mjs",
+    "test:autopilot": "node scripts/test-autopilot.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",

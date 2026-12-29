@@ -89,19 +89,15 @@ While **Agents 1–6** build, QA, and write websites, **Agents 7–11** run the 
 * **Cadence:** Weekly Cron **Phase 2** (`Sun 10:00 AM UK`).
 * **Job:** Audit **20–25 fresh independent US trade websites/week** at `390×844` (rotating US Eastern/Central metros: Atlanta, Jacksonville, Houston, Indianapolis, Columbus, Kansas City), append clean rows to `ops/prospects.csv`, and export a ready-to-upload **`ops/outreach/hunter-batch-XX.csv`** tagged with **`experiment_variant` (`control` 70% / `challenger` 30%)** for unattended **Hunter.io Free Gmail OAuth** sending (Touches 1–4, 6/day cap, `7:30 AM` US local, auto-stop on reply).
 
-### Agent 8: Speed-to-Lead Inbox Watcher, Auto-Preview Builder & Closing Ops
-* **Tools:** `gmail` CLI, `stripe_stripe` MCP (`GetCheckoutSessions`), **Agents 1–5**, `scripts/capture-before-after.mjs`, `scripts/export-client.mjs`, `ops/stripe-config.json`, `ops/inbox-state.json`, `git`/`gh`
-* **Cadence:** Scheduled Automation (`speed-to-lead-inbox-watcher`, **Mon–Sat every 1h `11:00–23:00 UK`**, `--reuse-conversation`, drafts-only).
-* **Job:** Scan `okoli.emeka11@gmail.com` for unread prospect replies, direct inbound emails, website `Free Website Preview Request` forms, `NEW SETUP ONBOARDING` forms, ManyChat leads, and bounces, **AND** poll Stripe `GetCheckoutSessions` on the active account defined in `ops/stripe-config.json` (`mode`: `"sandbox"` or `"live"`). Track processed Gmail message IDs and Stripe session IDs inside `ops/inbox-state.json` so nothing is ever processed twice. Never auto-send emails (`gmail mutate create-draft` only):
-  * **`positive_preview` (`"Sure!"` / website form / ManyChat lead):** Capture Before shot → run Agents 1–5 to build bespoke `/preview/<slug>` (must pass `npm run qa:preflight` + cold build) → push live to Vercel → generate `1600×1320` Before/After PNG → stage **Email #2** in the same Gmail thread.
-  * **`ready_to_buy_immediate` (direct buyer from cold outreach):** Build `/preview/<slug>` + Before/After PNG if missing → push → stage **Email #3B** containing preview link + personalized `$450` link (`?client_reference_id=<slug>&prefilled_email=<email>`).
-  * **`ready_to_buy` (post-preview `"Let's go live"`):** Stage **Email #3** with personalized `$450` Setup link.
-  * **`revision_request`:** Apply edits to `/preview/<slug>` → pass preflight + build → push → stage updated preview reply draft.
-  * **`question_objection`:** Stage exact 0-em-dash reply from `ops/PLAYBOOK.md`.
-  * **`paid_setup` (Stripe paid session or `NEW SETUP ONBOARDING` form):** Mark `paid_setup` in `ops/prospects.csv`, increment `Closed ($450)` in `ops/experiments/growth-log.md` (if slug starts with `test-`, log under a separate Test Runs note instead of production metrics), run `npm run export-client -- <slug>`, and stage **Email #4** (Launch & DNS Kickoff with 3-step registrar instructions).
-  * **`site_live` (marked live by Emeka without Email #5 staged):** Stage **Email #5** with personalized `$49/mo` Hosting link + Customer Portal link.
-  * **`paid_hosting` (Stripe paid hosting session):** Mark `hosting_active` in `ops/prospects.csv`.
-  * **`opt_out` / `bounce`:** Mark `do_not_contact` / `bounced`.
+### Agent 8: Preview Fulfillment & Outbox Queue Builder (3-Layer Cloud Autopilot)
+* **Tools:** `gh` CLI (`lead-preview` issues), **Agents 1–5**, `scripts/capture-before-after.mjs`, `scripts/export-client.mjs`, `stripe_stripe` MCP (`GetCheckoutSessions`), `ops/outbox.json`, `ops/stripe-config.json`, `ops/inbox-state.json`, `git`
+* **Architecture (Zero Draft Bottleneck, Zero Blocked Gmail CLI):**
+  * **Layer 1 (Hunter.io Free):** Cold outbound sequences ONLY (Touches 1–4, `6/day` cap).
+  * **Layer 2 (Google Apps Script `ops/automation/studio-autopilot.gs`):** Runs 24/7 in Google's cloud every **60 seconds**; auto-sends instant (<60s) human replies for `missing_url`, `positive_preview`, `ready_to_buy`, `ready_to_buy_immediate`, `question_objection`, and `paid_setup_onboarding`, and auto-sends queued items from `ops/outbox.json` (Email #2 previews + PNGs, Email #5 hosting links).
+  * **Layer 3 (Vercel `/api/webhooks/stripe` + `/api/intake` + Agent 8):** Stripe webhooks and website forms hit Apps Script in **< 3–5 seconds**. Agent 8 runs hourly (Mon–Sat `11:00–23:00 UK`), checks `gh issue list --label lead-preview`, `ops/prospects.csv`, and Stripe `GetCheckoutSessions`:
+    * For open `lead-preview` issues: captures Before shot → builds bespoke `/preview/<slug>` (Zero-Defect Gate) → pushes live to Vercel → captures `1600×1320` Before/After PNG → appends **Email #2** to `ops/outbox.json` + pushes so Apps Script sends it automatically within 60 seconds → closes issue.
+    * For paid Stripe sessions (`paid_setup` / `paid_hosting`) not in `ops/inbox-state.json`: marks status in `ops/prospects.csv`, logs `Closed ($450)` in `ops/experiments/growth-log.md` (separating `test-` slugs into Test Runs), and runs `npm run export-client -- <slug>`.
+    * For `site_live` rows missing Email #5: appends **Email #5** (personalized `$49/mo` link + Customer Portal URL) to `ops/outbox.json`.
 
 ### Agent 9: Weekly IG & FB Content Factory
 * **Tools:** `sharp`, Chrome CDP, `ffmpeg-static`, `scripts/generate-weekly-content.mjs` (`npm run generate:weekly-content`)

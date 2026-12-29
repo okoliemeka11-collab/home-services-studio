@@ -123,17 +123,17 @@ npm run capture:before-after -- --slug <slug> --after-url https://emeka-studio.v
 
 ---
 
-## 3. "First-Yes" Launch & Reinvestment Checklist (Stripe-Integrated)
+## 3. 3-Layer Zero-Touch Cloud Autopilot Checklist (Setup Once: 2 Minutes)
 
-1. **Stripe Mode Config (`ops/stripe-config.json`):** Starts in `"sandbox"` (`acct_1Us0YLGvE8BH9EdM`) so you can run the full 5-stage test gauntlet with zero real charges. After testing passes, mirror Products/Links/Branding/Portal to `"live"` (`acct_1Us2Q3Gd3cGqHIJC`) and flip `"mode": "live"`.
-2. **Idempotency Ledger (`ops/inbox-state.json`):** Agent 8 records every processed Gmail message ID and Stripe Checkout Session ID here so no lead or payment is ever processed twice.
-3. **Send Email #3 (or #3B for direct buyers)** with the pre-filled `$450` link (`?client_reference_id=<slug>&prefilled_email=<email>`).
-4. **Once `$450` pays (auto-detected by Agent 8 via Stripe `GetCheckoutSessions` or `/thank-you` form):**
-   * Set up their live quote form at [Web3Forms](https://web3forms.com/) or [Formspree](https://formspree.io/) pointing to the client's email and paste the URL into `formEndpoint`.
-   * Run `npm run export-client -- <slug>`, push `exports/<slug>` to a new private GitHub repo, import in Vercel, and attach their custom domain.
-   * Send **Email #4** with their registrar's 3-step DNS records.
-5. **Once DNS is verified live:** Update row status in `ops/prospects.csv` to `site_live`. Agent 8 stages **Email #5** with their pre-filled `$49/mo` subscription link + Customer Portal link!
-6. **Reinvest `$18` for Scale:** Buy a secondary lookalike sending domain (`~$12/yr`) + Google Workspace inbox (`~$6/mo`), add SPF/DKIM/DMARC DNS records, warm 14 days, and scale outbound safely from 6/day to 30/day without touching your personal Gmail.
+1. **Layer 1 (Hunter.io Free):** Cold outbound sequences ONLY (Touches 1 to 4, `6/day` cap). Hunter does not reply to inbound requests.
+2. **Layer 2 (Google Apps Script Cloud Autopilot):** Paste `ops/automation/studio-autopilot.gs` into [script.google.com](https://script.google.com) following [AUTOPILOT_SETUP.md](./automation/AUTOPILOT_SETUP.md). Runs **every 60 seconds 24/7** inside Google's cloud to auto-send human replies (< 60s) AND auto-send queued items from `ops/outbox.json` (Email #2 previews + Before/After PNGs, Email #5 hosting links). Zero manual drafts waiting on you.
+3. **Layer 3 (Vercel Webhooks + Stripe + Agent 8):**
+   * `https://emeka-studio.vercel.app/api/webhooks/stripe` verifies Stripe HMAC signatures and fires Email #4 DNS confirmation in **< 3 seconds** via Apps Script.
+   * `https://emeka-studio.vercel.app/api/intake` handles website preview requests and `/thank-you` onboarding forms in **< 5 seconds** (with seamless FormSubmit fallback).
+   * **Stripe Mode Config (`ops/stripe-config.json`):** Starts in `"sandbox"` (`acct_1Us0YLGvE8BH9EdM`). Apps Script auto-reads it from GitHub, so flipping `"mode": "live"` after testing updates the whole stack automatically.
+   * **Idempotency Ledger (`ops/inbox-state.json`) & Outbox (`ops/outbox.json`):** Prevent duplicate processing and decouple Agent 8 from Windows Gmail CLI permissions.
+4. **Once DNS is verified live:** Update row status in `ops/prospects.csv` to `site_live`. Agent 8 queues **Email #5** (pre-filled `$49/mo` Hosting link + Customer Portal link) into `ops/outbox.json`, and Apps Script sends it automatically within 60 seconds.
+5. **Reinvest `$18` for Scale:** Buy a secondary lookalike sending domain (`~$12/yr`) + Google Workspace inbox (`~$6/mo`), add SPF/DKIM/DMARC DNS records, warm 14 days, and scale outbound safely from 6/day to 30/day without touching your personal Gmail.
 
 ---
 

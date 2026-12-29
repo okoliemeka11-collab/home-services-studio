@@ -140,6 +140,33 @@ export function PreviewRequestModal() {
     const timer = setTimeout(() => controller.abort(), 8000);
 
     try {
+      // Layer 1: Try instant Cloud Autopilot (/api/intake -> Apps Script -> <5s email reply)
+      const intakeRes = await fetch("/api/intake", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "preview_request",
+          business_name: businessName.trim(),
+          trade_and_city: tradeCity.trim() || "Home Services",
+          current_website: websiteUrl.trim() || "",
+          email: email.trim(),
+        }),
+        signal: controller.signal,
+      });
+
+      if (intakeRes.ok) {
+        const intakeData = (await intakeRes.json()) as {
+          ok?: boolean;
+          delivery?: string;
+        };
+        if (intakeData.ok && intakeData.delivery === "autopilot") {
+          setDeliveryStatus("sent");
+          setSubmitted(true);
+          return;
+        }
+      }
+
+      // Layer 2: Seamless fallback to FormSubmit if Apps Script webhook isn't configured yet
       const res = await fetch(`https://formsubmit.co/ajax/${STUDIO_EMAIL}`, {
         method: "POST",
         headers: {
