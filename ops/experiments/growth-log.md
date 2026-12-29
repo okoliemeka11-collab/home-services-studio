@@ -32,7 +32,7 @@ Owned by **Agent 11 (Growth R&D & Optimization Lead)** — runs every Sunday at 
 
 | Week Starting | Channel / Variant | Sent / Posted | Replies | Positive (`"Sure!"`) | Bounces | ManyChat Leads | Previews Built | Closed (`$450`) | Verdict |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-28` | Batch 01 Email (`control`) | 18 | 0 | 0 | 0 | — | 0 | 0 | Live (in progress) |
+| `2026-12-28` | Batch 01 Email (`control`) | 18 | 0 | 0 | 1 | — | 0 | 0 | Live (in progress) |
 | `2026-12-28` | Batch 01 Standalone DMs | 4 | 0 | 0 | — | — | 0 | 0 | Live (in progress) |
 | `2027-01-06` | Batch 02 Email (`control`) | 0 | 0 | 0 | 0 | — | 0 | 0 | Queued for Hunter.io |
 | `2027-01-06` | Batch 02 Email (`challenger`) | 0 | 0 | 0 | 0 | — | 0 | 0 | Queued for Hunter.io |
