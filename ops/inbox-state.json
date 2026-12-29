@@ -1,0 +1,6 @@
+{
+  "processed_gmail_message_ids": [],
+  "processed_stripe_session_ids": [],
+  "last_run_utc": null,
+  "notes": "Idempotency ledger for Agent 8. Never process a Gmail message ID or Stripe Checkout Session ID twice."
+}

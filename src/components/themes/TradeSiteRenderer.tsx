@@ -35,7 +35,12 @@ export function TradeSiteRenderer({ config }: TradeSiteRendererProps) {
 
   return (
     <div className={`min-h-screen ${pageBg} text-slate-900 pb-20 md:pb-0`}>
-      <PreviewBanner businessName={config.businessName} isDemo={config.isDemo} />
+      <PreviewBanner
+        businessName={config.businessName}
+        isDemo={config.isDemo}
+        slug={config.slug}
+        contactEmail={config.email}
+      />
 
       {/* Top Sticky Navigation */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">

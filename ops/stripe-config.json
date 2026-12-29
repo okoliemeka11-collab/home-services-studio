@@ -1,0 +1,33 @@
+{
+  "mode": "sandbox",
+  "sandbox": {
+    "account_name": "Emeka Okoli Studio sandbox",
+    "stripe_context": "acct_1Us0YLGvE8BH9EdM",
+    "livemode": false,
+    "setup_product_id": "prod_Vtr3zu2kDBUJSW",
+    "setup_price_id": "price_1Us3LCGvE8BH9EdM5AyZwc95",
+    "setup_link_id": "plink_1Us3LJGvE8BH9EdM91SxbyVk",
+    "setup_link_url": "https://buy.stripe.com/test_eVqaEXgEQ9MX0pJ6hDcEw00",
+    "hosting_product_id": "prod_Vtr3VqF15BIee6",
+    "hosting_price_id": "price_1Us3LCGvE8BH9EdMzQ5a36wC",
+    "hosting_link_id": "plink_1Us3LJGvE8BH9EdMamC1X5ne",
+    "hosting_link_url": "https://buy.stripe.com/test_8x2cN54W8gbl5K3axTcEw01",
+    "portal_config_id": "bpc_1Us3MGGvE8BH9EdMYYGKoSzG",
+    "portal_login_url": "https://billing.stripe.com/p/login/test_eVqaEXgEQ9MX0pJ6hDcEw00"
+  },
+  "live": {
+    "account_name": "Emeka Okoli Studio",
+    "stripe_context": "acct_1Us2Q3Gd3cGqHIJC",
+    "livemode": true,
+    "setup_product_id": "",
+    "setup_price_id": "",
+    "setup_link_id": "",
+    "setup_link_url": "",
+    "hosting_product_id": "",
+    "hosting_price_id": "",
+    "hosting_link_id": "",
+    "hosting_link_url": "",
+    "portal_config_id": "",
+    "portal_login_url": ""
+  }
+}

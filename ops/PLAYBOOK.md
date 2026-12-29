@@ -51,14 +51,71 @@ npm run capture:before-after -- --slug <slug> --after-url https://emeka-studio.v
 >
 > Emeka
 
+### Email #3 — Ready to Buy After Preview ($450 Setup Link, 0 Em Dashes)
+> Hi [Name],
+>
+> Glad you like the preview. Here is the direct Stripe link for the one-time **$450 flat setup fee**:
+> **{{setup_link_with_params}}**
+> *(Use `?client_reference_id=<slug>&prefilled_email=<email>` so payment reconciles cleanly.)*
+>
+> Right after you pay, Stripe sends you to a quick 30-second page to share your domain registrar (GoDaddy, Namecheap, etc.). Your domain stays in your own account the whole time. I will email back with two simple DNS records to point it live.
+>
+> No monthly hosting bill starts until your new site is live on your domain and you are happy with it.
+>
+> Emeka
+
+### Email #3B — Direct Immediate Buyer From Cold Outreach (Preview + $450 Link Together, 0 Em Dashes)
+> Hi [Name],
+>
+> Appreciate you getting back so fast. Here is the live mockup I put together for [Business Name] (also attached a quick before and after screenshot):
+> **[https://emeka-studio.vercel.app/preview/slug]**
+>
+> I work solo with no office rent or sales team, so it is **$450 flat** to launch it on your own domain, then **$49/month** once it is live for hosting, SSL, and small email updates. You keep full control of your domain and can cancel anytime.
+>
+> If you want to go straight ahead, here is your direct Stripe link for the **$450 setup**:
+> **{{setup_link_with_params}}**
+>
+> Want any wording or photo swapped first? Just reply here and I will update the preview today.
+>
+> Emeka
+
+### Email #4 — Post-Payment Launch & DNS Kickoff (0 Em Dashes, No Pressure on $49/mo Yet)
+> Hi [Name],
+>
+> Got your $450 setup payment, thank you. I have exported your standalone site and wired up your quote form to send straight to [leads_email].
+>
+> Next step to put **[domain.com]** live (takes about 3 minutes in **[registrar]**):
+> 1. Log into your **[registrar]** account and open **DNS Settings** for [domain.com].
+> 2. Update the **A record** (`@`) to point to `76.76.21.21`.
+> 3. Update the **CNAME record** (`www`) to point to `cname.vercel-dns.com`.
+>
+> Reply "done" once those are saved and I will verify SSL and send a note as soon as everything loads cleanly. No need to touch hosting billing until it is live.
+>
+> Emeka
+
+### Email #5 — Site Live + $49/mo Hosting Link + Customer Portal (0 Em Dashes)
+> Hi [Name],
+>
+> Your new site is officially live on **[https://domain.com]** with SSL active and your quote form tested.
+>
+> Whenever you get a minute, here is the link to turn on the **$49/month hosting and care plan** (covers hosting, SSL, uptime checks, and small text or photo edits over email):
+> **{{hosting_link_with_params}}**
+>
+> You can also download receipts, swap cards, or cancel anytime in one click here:
+> **{{portal_login_url}}**
+>
+> If you have been happy with how easy this was, a quick 2-sentence quote I can share on my site would mean a lot. Thanks again for working with me.
+>
+> Emeka
+
 ---
 
 ## 2. Async Objection Handling (Copy-Paste Replies)
 
 * **"Can you change X / add our own truck photos?"**
-  > *"Absolutely — reply with the photos or wording you want and I'll update the preview link today so you can see it before paying a dime."*
+  > *"Absolutely. Reply with the photos or wording you want and I'll update the preview link today so you can see it before paying anything."*
 * **"Do I own my domain?"**
-  > *"100% yes. Your domain stays in your own account (GoDaddy, Namecheap, etc.) — we just point two DNS records to the new site."*
+  > *"100% yes. Your domain stays in your own account (GoDaddy, Namecheap, etc.). We just point two DNS records to the new site."*
 * **"Why only $450? What's the catch?"**
   > *"Fair question. I work solo with no office rent or sales reps, and I make my steady income from the $49/month hosting and care plan once you're happy with the site. Your domain stays in your own account the whole time, so there's zero lock-in."*
 * **"Can we hop on a quick call?"**
@@ -66,21 +123,17 @@ npm run capture:before-after -- --slug <slug> --after-url https://emeka-studio.v
 
 ---
 
-## 3. "First-Yes" Launch & Reinvestment Checklist (20 Minutes Total)
+## 3. "First-Yes" Launch & Reinvestment Checklist (Stripe-Integrated)
 
-1. **Create Stripe Account & 2 Payment Links** (at `dashboard.stripe.com`):
-   * Link 1: **Website Makeover Setup — \$450** (one-time)
-   * Link 2: **Hosting & Care Plan — \$49/month** (recurring subscription)
-2. **Send the \$450 link** via email. Once paid:
-3. **Set up their live quote form (2 mins):** Create a free form endpoint at [Web3Forms](https://web3forms.com/) or [Formspree](https://formspree.io/) pointing to the client's email and paste the URL into `formEndpoint`.
-4. **Export standalone client site:**
-   ```powershell
-   npm run export-client -- <slug>
-   ```
-   Push `exports/<slug>` to a new private GitHub repo, import it in Vercel, and add their custom domain.
-5. **Send registrar DNS instructions:** Tell Antigravity *"Write 3-step DNS instructions for GoDaddy/Namecheap to point [domain.com] to Vercel"* and paste into email.
-6. **Verify live + send \$49/mo subscription link** + ask for a 2-sentence testimonial!
-7. **Reinvest `$18` for Scale:** Buy a secondary lookalike sending domain (`~$12/yr`) + Google Workspace inbox (`~$6/mo`), add SPF/DKIM/DMARC DNS records, warm 14 days, and scale outbound safely from 6/day → 30/day without touching your personal Gmail.
+1. **Stripe Mode Config (`ops/stripe-config.json`):** Starts in `"sandbox"` (`acct_1Us0YLGvE8BH9EdM`) so you can run the full 5-stage test gauntlet with zero real charges. After testing passes, mirror Products/Links/Branding/Portal to `"live"` (`acct_1Us2Q3Gd3cGqHIJC`) and flip `"mode": "live"`.
+2. **Idempotency Ledger (`ops/inbox-state.json`):** Agent 8 records every processed Gmail message ID and Stripe Checkout Session ID here so no lead or payment is ever processed twice.
+3. **Send Email #3 (or #3B for direct buyers)** with the pre-filled `$450` link (`?client_reference_id=<slug>&prefilled_email=<email>`).
+4. **Once `$450` pays (auto-detected by Agent 8 via Stripe `GetCheckoutSessions` or `/thank-you` form):**
+   * Set up their live quote form at [Web3Forms](https://web3forms.com/) or [Formspree](https://formspree.io/) pointing to the client's email and paste the URL into `formEndpoint`.
+   * Run `npm run export-client -- <slug>`, push `exports/<slug>` to a new private GitHub repo, import in Vercel, and attach their custom domain.
+   * Send **Email #4** with their registrar's 3-step DNS records.
+5. **Once DNS is verified live:** Update row status in `ops/prospects.csv` to `site_live`. Agent 8 stages **Email #5** with their pre-filled `$49/mo` subscription link + Customer Portal link!
+6. **Reinvest `$18` for Scale:** Buy a secondary lookalike sending domain (`~$12/yr`) + Google Workspace inbox (`~$6/mo`), add SPF/DKIM/DMARC DNS records, warm 14 days, and scale outbound safely from 6/day to 30/day without touching your personal Gmail.
 
 ---
 

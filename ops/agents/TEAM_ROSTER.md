@@ -89,13 +89,19 @@ While **Agents 1–6** build, QA, and write websites, **Agents 7–11** run the 
 * **Cadence:** Weekly Cron **Phase 2** (`Sun 10:00 AM UK`).
 * **Job:** Audit **20–25 fresh independent US trade websites/week** at `390×844` (rotating US Eastern/Central metros: Atlanta, Jacksonville, Houston, Indianapolis, Columbus, Kansas City), append clean rows to `ops/prospects.csv`, and export a ready-to-upload **`ops/outreach/hunter-batch-XX.csv`** tagged with **`experiment_variant` (`control` 70% / `challenger` 30%)** for unattended **Hunter.io Free Gmail OAuth** sending (Touches 1–4, 6/day cap, `7:30 AM` US local, auto-stop on reply).
 
-### Agent 8: Speed-to-Lead Inbox Watcher & Auto-Preview Builder
-* **Tools:** `gmail` CLI, **Agents 1–5**, `scripts/capture-before-after.mjs`, `git`/`gh`
-* **Cadence:** Scheduled Automation (`speed-to-lead-inbox-watcher`, **Mon–Sat every 2h `12:00–22:00 UK`**, `--reuse-conversation`).
-* **Job:** Scan `okoli.emeka11@gmail.com` for prospect replies and **`NEW MANYCHAT PREVIEW LEAD`** alerts, log reply/bounce/lead counts into `ops/experiments/growth-log.md`:
-  * **Positive (`"Sure!"` / ManyChat lead):** Capture Before shot → run Agents 1–5 to build bespoke `/preview/<slug>` (must pass `npm run qa:preflight` + cold build) → push live to Vercel → generate `1600×1320` Before/After PNG → stage **Email #2** in the same Gmail thread.
-  * **Question / Objection:** Stage exact copy-paste reply from `ops/PLAYBOOK.md`.
-  * **Opt-Out / Bounce:** Mark `do_not_contact` / `bounced` in `ops/prospects.csv`.
+### Agent 8: Speed-to-Lead Inbox Watcher, Auto-Preview Builder & Closing Ops
+* **Tools:** `gmail` CLI, `stripe_stripe` MCP (`GetCheckoutSessions`), **Agents 1–5**, `scripts/capture-before-after.mjs`, `scripts/export-client.mjs`, `ops/stripe-config.json`, `ops/inbox-state.json`, `git`/`gh`
+* **Cadence:** Scheduled Automation (`speed-to-lead-inbox-watcher`, **Mon–Sat every 1h `11:00–23:00 UK`**, `--reuse-conversation`, drafts-only).
+* **Job:** Scan `okoli.emeka11@gmail.com` for unread prospect replies, direct inbound emails, website `Free Website Preview Request` forms, `NEW SETUP ONBOARDING` forms, ManyChat leads, and bounces, **AND** poll Stripe `GetCheckoutSessions` on the active account defined in `ops/stripe-config.json` (`mode`: `"sandbox"` or `"live"`). Track processed Gmail message IDs and Stripe session IDs inside `ops/inbox-state.json` so nothing is ever processed twice. Never auto-send emails (`gmail mutate create-draft` only):
+  * **`positive_preview` (`"Sure!"` / website form / ManyChat lead):** Capture Before shot → run Agents 1–5 to build bespoke `/preview/<slug>` (must pass `npm run qa:preflight` + cold build) → push live to Vercel → generate `1600×1320` Before/After PNG → stage **Email #2** in the same Gmail thread.
+  * **`ready_to_buy_immediate` (direct buyer from cold outreach):** Build `/preview/<slug>` + Before/After PNG if missing → push → stage **Email #3B** containing preview link + personalized `$450` link (`?client_reference_id=<slug>&prefilled_email=<email>`).
+  * **`ready_to_buy` (post-preview `"Let's go live"`):** Stage **Email #3** with personalized `$450` Setup link.
+  * **`revision_request`:** Apply edits to `/preview/<slug>` → pass preflight + build → push → stage updated preview reply draft.
+  * **`question_objection`:** Stage exact 0-em-dash reply from `ops/PLAYBOOK.md`.
+  * **`paid_setup` (Stripe paid session or `NEW SETUP ONBOARDING` form):** Mark `paid_setup` in `ops/prospects.csv`, increment `Closed ($450)` in `ops/experiments/growth-log.md` (if slug starts with `test-`, log under a separate Test Runs note instead of production metrics), run `npm run export-client -- <slug>`, and stage **Email #4** (Launch & DNS Kickoff with 3-step registrar instructions).
+  * **`site_live` (marked live by Emeka without Email #5 staged):** Stage **Email #5** with personalized `$49/mo` Hosting link + Customer Portal link.
+  * **`paid_hosting` (Stripe paid hosting session):** Mark `hosting_active` in `ops/prospects.csv`.
+  * **`opt_out` / `bounce`:** Mark `do_not_contact` / `bounced`.
 
 ### Agent 9: Weekly IG & FB Content Factory
 * **Tools:** `sharp`, Chrome CDP, `ffmpeg-static`, `scripts/generate-weekly-content.mjs` (`npm run generate:weekly-content`)

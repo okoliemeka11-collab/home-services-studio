@@ -26,11 +26,14 @@ const copyPaths = [
   "postcss.config.mjs",
   ".gitignore",
   "public",
+  "ops/stripe-config.json",
   "src/app/globals.css",
   "src/app/layout.tsx",
   "src/types",
+  "src/lib",
   "src/components/QuoteForm.tsx",
   "src/components/PreviewBanner.tsx",
+  "src/components/motion",
   "src/components/themes",
   "src/data/prospects",
 ];
@@ -49,6 +52,7 @@ const standalonePage = `import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getProspectBySlug } from "@/data/prospects";
 import { TradeSiteRenderer } from "@/components/themes/TradeSiteRenderer";
+import { SmoothScrollEngine } from "@/components/motion/SmoothScrollEngine";
 
 const CLIENT_SLUG = ${JSON.stringify(slug)};
 
@@ -56,7 +60,7 @@ export function generateMetadata(): Metadata {
   const config = getProspectBySlug(CLIENT_SLUG);
   if (!config) return { title: "Website" };
   return {
-    title: \`\${config.businessName} — \${config.city}, \${config.state}\`,
+    title: \`\${config.businessName} | \${config.city}, \${config.state}\`,
     description: config.heroSubheadline,
   };
 }
@@ -64,7 +68,11 @@ export function generateMetadata(): Metadata {
 export default function ClientHomePage() {
   const config = getProspectBySlug(CLIENT_SLUG);
   if (!config) notFound();
-  return <TradeSiteRenderer config={config} />;
+  return (
+    <SmoothScrollEngine>
+      <TradeSiteRenderer config={config} />
+    </SmoothScrollEngine>
+  );
 }
 `;
 

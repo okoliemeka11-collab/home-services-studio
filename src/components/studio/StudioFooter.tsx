@@ -170,7 +170,15 @@ export function StudioFooter() {
           {/* Bottom Bar + M18 Back to Top */}
           <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#C8BEB3]">
             <span>© {new Date().getFullYear()} Emeka Okoli</span>
-            <span>Over Email · US Home Services</span>
+            <div className="flex flex-wrap items-center gap-5">
+              <Link href="/terms" className="hover:text-[#FAF9F6] transition-colors">
+                Terms
+              </Link>
+              <Link href="/privacy" className="hover:text-[#FAF9F6] transition-colors">
+                Privacy
+              </Link>
+              <span className="hidden sm:inline">Over Email · US Home Services</span>
+            </div>
             <button
               type="button"
               onClick={() => handleBackToTop()}
