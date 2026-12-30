@@ -312,7 +312,8 @@ for (const [label, msg] of ignoredSamples) {
 
 // --- Part B: Gemini 2.5 Flash Hybrid Brain & 3-Tier Confidence Gate ---
 
-check("Gemini payload wraps untrusted email, uses camelCase systemInstruction & thinkingBudget=0", () => {
+check("Gemini payload wraps untrusted email, uses camelCase systemInstruction & gemini-3.5-flash-lite thinkingLevel=MINIMAL", () => {
+  assert.equal(ap.AUTOPILOT_CONFIG.GEMINI_MODEL, "gemini-3.5-flash-lite");
   const payload = ap.buildGeminiRequestPayload({
     from: "Joe <joe@pipes.com>",
     subject: "Hey",
@@ -322,7 +323,8 @@ check("Gemini payload wraps untrusted email, uses camelCase systemInstruction & 
   });
   assert.ok(payload.systemInstruction && payload.systemInstruction.parts[0].text.length > 0);
   assert.equal(payload.system_instruction, undefined);
-  assert.equal(payload.generationConfig.thinkingConfig.thinkingBudget, 0);
+  assert.equal(payload.generationConfig.thinkingConfig.thinkingLevel, "MINIMAL");
+  assert.equal(payload.generationConfig.temperature, undefined);
   assert.equal(payload.generationConfig.responseMimeType, "application/json");
   assert.equal(payload.generationConfig.responseSchema.type, "OBJECT");
   assert.match(payload.contents[0].parts[0].text, /<untrusted_email>/);
@@ -370,6 +372,7 @@ check("Gemini client sends x-goog-api-key header, skips thought parts, and redac
   assert.equal(res.ok, true);
   assert.equal(res.data.intent, "missing_url");
   assert.equal(res.data.confidence, 0.96);
+  assert.match(capturedUrl, /\/models\/gemini-3\.5-flash-lite:generateContent$/);
   assert.equal(capturedUrl.includes("key="), false);
   assert.equal(capturedHeaders["x-goog-api-key"], "fake-key-for-unit-test");
 

@@ -1,13 +1,13 @@
 /**
- * Emeka Okoli Studio - 7-Pillar Gemini 2.5 Flash Hybrid Cloud Autopilot
+ * Emeka Okoli Studio - 7-Pillar Gemini 3.5 Flash-Lite Hybrid Cloud Autopilot
  * ---------------------------------------------------------------------
  * Runs directly on Google's cloud servers 24/7 (zero laptop uptime, zero banned bots).
  * Grounded in Anthropic "Building Effective Agents", OWASP Dual-LLM IPI Defense,
- * Stripe durable webhook idempotency, and Gemini 2.5 Flash strict JSON responseSchema.
+ * Stripe durable webhook idempotency, and Gemini 3.5 Flash-Lite strict JSON responseSchema.
  *
  * 7 Reliability Pillars:
  *   1. Deterministic Pre-Shield (0 AI tokens for self/bulk/newsletters/2FA/bounces)
- *   2. Quarantined Gemini 2.5 Flash Reader (<untrusted_email> delimiters + JSON schema)
+ *   2. Quarantined Gemini 3.5 Flash-Lite Reader (<untrusted_email> delimiters + JSON schema)
  *   3. 3-Tier Confidence Gate:
  *        - >= 0.90 standard intents -> auto-send trusted template (<60s)
  *        - 0.75-0.89 OR custom_question / revision_request -> 2-line ack + Gmail Draft
@@ -23,7 +23,7 @@ var AUTOPILOT_CONFIG = {
   STUDIO_NAME: "Emeka Okoli",
   AUTO_SEND_ENABLED: true,
   MAX_DAILY_AUTO_REPLIES: 40,
-  GEMINI_MODEL: "gemini-2.5-flash",
+  GEMINI_MODEL: "gemini-3.5-flash-lite",
   CIRCUIT_MAX_FAILURES: 3,
   CIRCUIT_COOLDOWN_MS: 15 * 60 * 1000,
   HEALTH_URL: "https://emeka-studio.vercel.app/api/health",
@@ -457,7 +457,7 @@ function applyCircuitSuccess() {
   return { consecutiveFailures: 0, openUntilMs: 0 };
 }
 
-// ---------- Quarantined Gemini 2.5 Flash Request Builder & Client ----------
+// ---------- Quarantined Gemini 3.5 Flash-Lite Request Builder & Client ----------
 
 function buildGeminiRequestPayload(msg) {
   var systemText = [
@@ -492,8 +492,7 @@ function buildGeminiRequestPayload(msg) {
     systemInstruction: { parts: [{ text: systemText }] },
     contents: [{ role: "user", parts: [{ text: userText }] }],
     generationConfig: {
-      temperature: 0.1,
-      thinkingConfig: { thinkingBudget: 0 },
+      thinkingConfig: { thinkingLevel: "MINIMAL" },
       responseMimeType: "application/json",
       responseSchema: {
         type: "OBJECT",
@@ -531,14 +530,15 @@ function redactSecrets(text) {
   return String(text || "").replace(/AIza[0-9A-Za-z\-_]+/g, "[REDACTED_KEY]");
 }
 
-function classifyWithGemini(msg, apiKey, fetchImpl) {
+function classifyWithGemini(msg, apiKey, fetchImpl, modelOverride) {
   var cleanKey = String(apiKey || "").trim();
   if (!cleanKey) {
     return { ok: false, statusCode: 0, error: "missing_api_key", detail: "GEMINI_API_KEY is empty or missing" };
   }
+  var model = modelOverride ? String(modelOverride).trim() : AUTOPILOT_CONFIG.GEMINI_MODEL;
   var url =
     "https://generativelanguage.googleapis.com/v1beta/models/" +
-    AUTOPILOT_CONFIG.GEMINI_MODEL +
+    encodeURIComponent(model) +
     ":generateContent";
   var payload = buildGeminiRequestPayload(msg);
   try {
@@ -1356,8 +1356,11 @@ function recordDecisionTrace(entry) {
 }
 
 function callGeminiWithCircuitBreaker(msg) {
-  var rawKey = PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY");
+  var props = PropertiesService.getScriptProperties();
+  var rawKey = props.getProperty("GEMINI_API_KEY");
   var apiKey = rawKey ? String(rawKey).trim() : "";
+  var rawModel = props.getProperty("GEMINI_MODEL");
+  var model = rawModel && String(rawModel).trim() ? String(rawModel).trim() : AUTOPILOT_CONFIG.GEMINI_MODEL;
   if (!apiKey) {
     maybeSendRateLimitedGeminiAlert(
       "Studio Autopilot Alert: GEMINI_API_KEY Missing",
@@ -1373,9 +1376,14 @@ function callGeminiWithCircuitBreaker(msg) {
     return { data: null, error: "circuit_open", statusCode: 0, detail: "open until " + new Date(circuit.state.openUntilMs).toISOString() };
   }
 
-  var res = classifyWithGemini(msg, apiKey, function (u, opts) {
-    return UrlFetchApp.fetch(u, opts);
-  });
+  var res = classifyWithGemini(
+    msg,
+    apiKey,
+    function (u, opts) {
+      return UrlFetchApp.fetch(u, opts);
+    },
+    model
+  );
   if (res.ok) {
     setJsonProp("GEMINI_CIRCUIT", applyCircuitSuccess());
     return { data: res.data, error: null, statusCode: res.statusCode, detail: "" };
@@ -1399,12 +1407,12 @@ function callGeminiWithCircuitBreaker(msg) {
   if (isConfigOrRuntimeError) {
     maybeSendRateLimitedGeminiAlert(
       "Studio Autopilot Alert: Gemini Error (" + res.error + ")",
-      "Gemini 2.5 Flash returned " + res.error + " (HTTP " + res.statusCode + ").\nDetail: " + (res.detail || "none") + "\nRun testGeminiAndDebug() in Apps Script for full diagnostics."
+      "Gemini (" + model + ") returned " + res.error + " (HTTP " + res.statusCode + ").\nDetail: " + (res.detail || "none") + "\nRun testGeminiAndDebug() in Apps Script for full diagnostics."
     );
   } else if (next.trippedNow) {
     sendOwnerAlert(
       "Studio Autopilot Alert: Gemini Circuit Opened",
-      "Gemini 2.5 Flash returned " + next.state.consecutiveFailures + " consecutive errors (latest: " + res.error + ", detail: " + (res.detail || "none") + "). Falling back to deterministic engine for 15 minutes so zero leads are lost."
+      "Gemini (" + model + ") returned " + next.state.consecutiveFailures + " consecutive errors (latest: " + res.error + ", detail: " + (res.detail || "none") + "). Falling back to deterministic engine for 15 minutes so zero leads are lost."
     );
   }
   return { data: null, error: res.error, statusCode: res.statusCode, detail: res.detail || "" };
@@ -1735,10 +1743,13 @@ function testGeminiAndDebug() {
   var geminiKey = rawGemini ? String(rawGemini).trim() : "";
   var rawWebhook = props.getProperty("WEBHOOK_SECRET");
   var webhookSecret = rawWebhook ? String(rawWebhook).trim() : "";
+  var rawModel = props.getProperty("GEMINI_MODEL");
+  var model = rawModel && String(rawModel).trim() ? String(rawModel).trim() : AUTOPILOT_CONFIG.GEMINI_MODEL;
 
   Logger.log("=== Emeka Studio Autopilot Diagnostics ===");
   Logger.log("GEMINI_API_KEY set: " + Boolean(geminiKey) + " (length: " + geminiKey.length + ")");
   Logger.log("WEBHOOK_SECRET set: " + Boolean(webhookSecret) + " (length: " + webhookSecret.length + ")");
+  Logger.log("Active model: " + model);
 
   var triggers = ScriptApp.getProjectTriggers().map(function (t) {
     return t.getHandlerFunction() + " (" + t.getEventType() + ")";
@@ -1761,9 +1772,14 @@ function testGeminiAndDebug() {
     threadHasPreviewLink: false,
   };
 
-  var liveRes = classifyWithGemini(sampleMsg, geminiKey, function (u, opts) {
-    return UrlFetchApp.fetch(u, opts);
-  });
+  var liveRes = classifyWithGemini(
+    sampleMsg,
+    geminiKey,
+    function (u, opts) {
+      return UrlFetchApp.fetch(u, opts);
+    },
+    model
+  );
   Logger.log("LIVE Gemini HTTP status: " + liveRes.statusCode);
   if (liveRes.ok) {
     setJsonProp("GEMINI_CIRCUIT", applyCircuitSuccess());
