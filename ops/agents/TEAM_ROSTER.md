@@ -1,26 +1,22 @@
-# 6-Agent Reference-to-Polish AI Team Roster (Zero-Slop, Motion & Video Parity Contract)
+# 11-Agent Conversion-First AI Team Roster (Ringbase)
 
-This studio operates on a strict, high-craft 6-agent assembly line inside Antigravity Ultra. **Generic shared templates, AI slop, blocky scroll motion, and silent `<video>` → `<img>` substitutions are permanently banned.**
+**Ringbase** operates on an evidence-backed, conversion-first assembly line inside Antigravity Ultra. **Flashy vanity sites, preloader curtains, scroll-jacking, generic shared templates, and AI slop are permanently banned.**
 
 ---
 
-## The Permanent Zero-Slop, Motion & Video Parity Contract
+## The Permanent Conversion-First & Anti-Slop Contract (`ops/WEBSITE_CONVERSION_RUBRIC.md`)
 
-1. **Autonomous Reference Selection Gate (Agent 2 — Phase 1):** Before Agent 4 writes a single line of code, Agent 2 scouts **2–3 live Awwwards SOTD / Framer Award / \$50M+ market-leader websites**, captures real screenshots, and **autonomously picks the single strongest fit** for the trade (no waiting bottleneck unless Emeka explicitly asks to choose).
-2. **Mandatory 0% → 100% Motion, Scroll, Graphics & `VIDEO_SLOT` Forensics (Agent 2 — Phase 2):** Agent 2 slowly wheel-scrolls the chosen reference from `0%` to `100%`, inspects live DOM/CSS/JS physics (`Lenis`, `GSAP`, `ScrollTrigger`, `clip-path`, `transform`, curtain loaders, smart headers, hover swaps), explicitly tags every `<video>` on the reference as **`VIDEO_SLOT_1..N`**, and saves the numbered **`M1..Mn` Blueprint** under `ops/motion/<slug>-blueprint.md`.
-3. **Zero Shared Cookie-Cutter Templates:** Every flagship build (Studio `/`, Plumbing, Roofing, HVAC) is its own **independent, bespoke design** faithfully matching its own approved reference—never one skeleton with swapped hex codes.
-4. **Standardized Silky Scroll Engine + Real Looping Video Parity (Agent 3 & Agent 4):**
-   - Every build uses `SmoothScrollEngine` (`Lenis` `lerp: 0.075`, `lenis/dist/lenis.css`, `overflow-x: clip` — **never** `overflow-x: hidden` on `html`/`body`) synced with `gsap.ticker` + `ScrollTrigger.update`.
-   - Fast crisp **`~0.8–0.9s` curtain/monogram intro** whenever the approved reference has one.
-   - **Mandatory `VIDEO_SLOT` Rule:** Every `VIDEO_SLOT` identified by Agent 2 MUST be filled with a **real, commercial-safe, self-hosted HD `.mp4` loop** (`< 6 MB` in `public/videos/`) sourced by Agent 3 (Mixkit / Coverr / Pexels), rendered as `<video autoPlay muted loop playsInline preload="auto" poster="...">` with an AI-generated editorial `poster` fallback and palette-matched CSS color grading. **Never silently downgrade a reference video to a still `<img>`.**
-   - **3–5 bespoke AI-generated editorial photos** per site for cards, bento grids, and poster fallbacks.
-5. **Brutal Creative Director, Active Wheel-Scroll & Video Playback QA (Agent 5):** Agent 5 reads the approved reference screenshot + `ops/motion/<slug>-blueprint.md`, **actively wheel-scrolls our live build from `0%` to `100%`**, verifies live DOM `transform`/`clip-path` deltas for **every `M1..Mn` item**, and runs a mandatory **Live Video Playback Audit** on EVERY `VIDEO_SLOT` (`readyState >= 2`, `!paused`, `videoWidth > 0`, and advancing `currentTime`). Scores ruthlessly out of 10 on:
-   - **Visual Craft**
-   - **Motion & Scroll Parity (vs. `M1..Mn` + Video Playback)**
-   - **Reference Fidelity**
-   - **Anti-Slop Originality**
-   If **ANY** `M1..Mn` or `VIDEO_SLOT` fails, or **ANY** score is `< 9/10`, Agent 5 triggers automatic polish rounds until **100% pass and all 4 scores are ≥ 9/10**.
-6. **1-at-a-Time 10/10 Sequence:** Build and verify each flagship independently to 9+/10 before moving to the next.
+1. **Conversion-First Reference Selection Gate (Agent 2):** Before Agent 4 writes code, Agent 2 scouts **2-3 billion-dollar B2B / category-leader websites** (e.g., `ramp.com`, `getjobber.com`, `stripe.com`) scored strictly against the **100-Point Conversion Rubric** (`ops/WEBSITE_CONVERSION_RUBRIC.md`). Flashy Awwwards art-museum sites with preloaders or scroll-jacking are **automatically disqualified** for B2B conversion builds.
+2. **Mandatory `S1..S8` Architecture & `M1..M6` Motion Blueprint (Agent 2):** Agent 2 documents ordered conversion sections (`S1..S8`), real product/demo proof points, risk-reversal microcopy, and purposeful low-friction micro-interactions (`M1..M6`, zero scroll-jacking, zero preloader delay) under `ops/motion/<slug>-blueprint.md`.
+3. **Zero Shared Cookie-Cutter Templates:** Every flagship build (`Ringbase /`, Plumbing, Roofing, HVAC) is an independent, trade-authentic implementation tailored to its approved benchmark and buyer psychology.
+4. **Speed & Motion Discipline (Agent 3 & Agent 4):**
+   - **Flagship B2B conversion sites (like `Ringbase /`):** Pure native browser scroll (`0ms` preloader delay, `< 1.2s` mobile first paint), crisp sticky header elevation, inline single-field capture, high-contrast `#EA580C` primary CTA, and transparent pricing.
+   - **Trade demo showcases (`/preview/demo-*`):** Keep `SmoothScrollEngine` / real commercial-safe HD `.mp4` loops ONLY when they stay fast (`< 6 MB` in `public/videos/`, `autoPlay muted loop playsInline preload="auto" poster="..."`) and never block the 1-tap Call CTA.
+5. **Brutal Conversion & Visual QA (Agent 5):** Agent 5 scores every live build against the **100-Point Rubric (`ops/WEBSITE_CONVERSION_RUBRIC.md`)** across Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`):
+   - **Part A: Conversion Architecture & Speed (50 pts)**
+   - **Part B: Visual Craft & Zero-Defect Execution (50 pts)**
+   Minimum **`90/100` required to ship**, with **0** disqualifiers, **0** console/network errors, and **0px** horizontal overflow.
+6. **1-at-a-Time Sequence:** Build and verify each flagship independently to `>= 90/100` before moving to the next.
 
 ---
 
@@ -30,23 +26,23 @@ This studio operates on a strict, high-craft 6-agent assembly line inside Antigr
 * **Tools:** `browser`, `search_web`
 * **Job:** Audit the prospect's current website + Google reviews and output a **Conversion Brief** (primary CTA, top 2 real mobile flaws, services, areas, license numbers, rating/reviews, authentic review quotes).
 
-### Agent 2: Reference Scout (Phase 1 Visuals + Phase 2 `M1..Mn` & `VIDEO_SLOT` Forensics)
+### Agent 2: Reference Scout (Conversion-First `S1..S8` & `M1..M6` Forensics)
 * **Tools:** `search_web`, `browser`
 * **Job:**
-  * **Phase 1:** Scout 2–3 live Awwwards SOTD / Framer / \$50M+ market-leader sites and pick the single strongest fit.
-  * **Phase 2:** Slowly wheel-scroll the chosen reference `0% → 100%`, documenting scroll physics, every section in order, every animation/graphic (`M1..Mn`), and every `<video>` (`VIDEO_SLOT_1..N`) into `ops/motion/<slug>-blueprint.md`.
+  * Scout 2-3 live high-converting B2B or `$50M+` trade-category benchmarks and score them using **`ops/WEBSITE_CONVERSION_RUBRIC.md`** (50 pts Conversion + 50 pts Craft). Disqualify preloaders, scroll-jacking, vague poetic H1s, and hidden pricing.
+  * Document exact ordered sections (`S1..S8`) and purposeful micro-interactions (`M1..M6`) into `ops/motion/<slug>-blueprint.md`.
 
-### Agent 3: Brand & Visual Director (Photos + Commercial-Safe Video)
+### Agent 3: Brand & Visual Director (Photos + Copy + Color Systems)
 * **Tools:** `image-generator`, `browser`, `search_web`
-* **Job:** Translate the approved reference into a bespoke brand identity: custom color system, editorial font pairing, trade-authentic copy, **3–5 custom AI-generated photos** (poster fallbacks + cards), and **real commercial-safe HD `.mp4` loops** (`< 6 MB` in `public/videos/`) for every `VIDEO_SLOT` with color-grading specs.
+* **Job:** Translate the approved benchmark into a distinct, trade-authentic identity obeying `ops/VOICE_AND_ANTI_AI_BIBLE.md` and `ops/BRAND_STRATEGY_RINGBASE.md` (`0` em dashes, `0` banned buzzwords, WCAG AA+ contrast, high-contrast primary CTA, crisp trade imagery).
 
 ### Agent 4: Lead Frontend Builder
 * **Tools:** Terminal, Files, `gh` CLI
-* **Job:** Build an **independent, bespoke Next.js implementation** wired to `SmoothScrollEngine` implementing every `M1..Mn` item and every `VIDEO_SLOT` (`autoPlay muted loop playsInline preload="auto" poster="..."` + explicit `.play().catch(() => {})` on mount). Pass `npm run typecheck` and `npm run build` with zero errors before handing off to Agent 5.
+* **Job:** Build fast, accessible, responsive Next.js implementations matching the `S1..S8` conversion blueprint and `M1..M6` micro-interactions. Pass `npm run qa:preflight`, `npx tsc --noEmit`, and a cold `npm run build` with zero errors before handing off to Agent 5.
 
-### Agent 5: Brutal Creative Director, Motion & Video QA
+### Agent 5: Brutal Conversion & Visual QA Auditor
 * **Tools:** `browser`, `read_file`
-* **Job:** Compare our build side-by-side against the approved reference screenshot, **actively wheel-scroll `0% → 100%`** to verify live `transform` deltas, programmatically verify **live `<video>` playback** (`readyState >= 2`, `!paused`, `videoWidth > 0`, advancing `currentTime`), confirm Desktop (`1440×900`) & Mobile (`390×844`) zero defects, and require `≥ 9/10` across all 4 dimensions.
+* **Job:** Audit Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`) live in the browser. Score every build on the **100-Point Rubric (`ops/WEBSITE_CONVERSION_RUBRIC.md`)**, verify zero preloader delay, test every interactive click/input/accordion/modal state, confirm `0` console errors and `0px` horizontal overflow, and block launch until score is **`>= 90/100`**.
 
 ### Agent 6: Prospector & Async Outreach Closer
 * **Tools:** `search_web`, `gmail` CLI

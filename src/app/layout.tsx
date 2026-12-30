@@ -40,9 +40,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Emeka Okoli — Architectural Web Design for US Home Services",
+  title: "Ringbase | Mobile-First Websites for US Plumbers, Roofers & HVAC Shops",
   description:
-    "Bespoke, high-converting websites for US plumbers, roofers, HVAC, and home service contractors. $450 flat setup + $49/mo care plan. 100% async over email.",
+    "Fast, call-focused websites for US plumbers, roofers, and HVAC contractors. Inspect a live mobile mockup before paying. $450 flat setup plus $49/mo once live.",
 };
 
 export default function RootLayout({

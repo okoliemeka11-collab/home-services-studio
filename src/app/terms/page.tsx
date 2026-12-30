@@ -3,33 +3,33 @@ import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Emeka Okoli Studio",
+  title: "Terms of Service | Ringbase",
   description:
-    "Plain English terms for Emeka Okoli Studio website setup and monthly hosting.",
+    "Plain English terms for Ringbase website setup and monthly hosting.",
 };
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#1B1714]">
-      <header className="border-b border-black/10 bg-[#FAF9F6]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0F172A]">
+      <header className="border-b border-[#E4E2DC] bg-white">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-5 sm:px-8 py-5">
           <Link
             href="/"
-            className="flex items-center gap-3 text-[#1B1714] hover:opacity-75 transition-opacity"
+            className="flex items-center gap-2.5 text-[#0F172A] hover:opacity-80 transition-opacity"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center bg-[#2B2520] font-serif text-[16px] text-[#FAF9F6]">
-              EO
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F172A] text-xs font-bold text-[#EA580C]">
+              R
             </span>
-            <span className="text-[14px] font-medium tracking-tight">
-              Emeka Okoli Studio
+            <span className="text-[17px] font-bold tracking-[-0.03em]">
+              Ringbase
             </span>
           </Link>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#635A51] hover:text-[#1B1714] transition-colors"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#475569] hover:text-[#0F172A] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Studio
+            Back to Ringbase
           </Link>
         </div>
       </header>
@@ -111,8 +111,9 @@ export default function TermsPage() {
             </h2>
             <p className="mt-2">
               All communication, preview reviews, launch steps, and updates are
-              handled directly over email with Emeka Okoli so pricing stays low
-              and changes stay easy to track around your job schedule.
+              handled directly over email with Ringbase (operated by Emeka
+              Okoli) so pricing stays low and changes stay easy to track around
+              your job schedule.
             </p>
           </section>
 

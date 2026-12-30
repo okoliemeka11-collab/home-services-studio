@@ -78,6 +78,14 @@
 }
 
 :root {
+  --rb-canvas: #ffffff;
+  --rb-stone: #f5f4f0;
+  --rb-border: #e4e2dc;
+  --rb-slate: #0f172a;
+  --rb-muted: #475569;
+  --rb-ember: #ea580c;
+  --rb-ember-hover: #c2410c;
+  --rb-emerald: #059669;
   --dado-canvas: #ffffff;
   --dado-warm: #faf9f6;
   --dado-espresso: #2b2520;

@@ -40,7 +40,7 @@ export function PreviewBanner({
             Preview for <strong className="text-white">{businessName}</strong>
             <span className="hidden sm:inline">
               {" "}
-              by Emeka Okoli · $450 flat + $49/mo
+              by Ringbase · $450 flat + $49/mo
             </span>
           </span>
         </div>

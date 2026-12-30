@@ -8,6 +8,7 @@ const STUDIO_EMAIL = "okoli.emeka11@gmail.com";
 export function openPreviewRequestModal(detail?: {
   trade?: string;
   subject?: string;
+  prefill?: string;
 }) {
   window.dispatchEvent(
     new CustomEvent("studio:open-request", { detail: detail ?? {} })
@@ -33,10 +34,20 @@ export function PreviewRequestModal() {
 
   useEffect(() => {
     const onOpen = (e: Event) => {
-      const detail = (e as CustomEvent<{ trade?: string; subject?: string }>)
-        .detail;
+      const detail = (
+        e as CustomEvent<{ trade?: string; subject?: string; prefill?: string }>
+      ).detail;
+      const pre = (detail?.prefill ?? "").trim();
       setTradeCity(detail?.trade ?? "");
       setSubject(detail?.subject ?? "Free Website Preview Request");
+      if (pre) {
+        if (pre.includes("@")) {
+          setEmail(pre);
+          setWebsiteUrl("");
+        } else {
+          setWebsiteUrl(pre);
+        }
+      }
       setError("");
       setSending(false);
       setDeliveryStatus("idle");
@@ -91,9 +102,9 @@ export function PreviewRequestModal() {
   const fullSubject = `${subject} (${businessName.trim() || "New Business"})`;
 
   const mailBody = [
-    `Hi Emeka,`,
+    `Hi Ringbase team,`,
     ``,
-    `I'd love a free custom website preview for my business:`,
+    `I'd like a free mobile website preview for my business:`,
     `- Business Name: ${businessName.trim()}`,
     `- Trade & City: ${tradeCity.trim() || "Home Services"}`,
     `- Current Website: ${websiteUrl.trim() || "None / Not listed"}`,
@@ -447,9 +458,9 @@ export function PreviewRequestModal() {
             <button
               type="submit"
               disabled={sending}
-              className="mt-6 w-full bg-[#1B1714] text-white py-3.5 text-[13px] font-medium uppercase tracking-[0.1em] hover:bg-[#2B2520] disabled:opacity-60 transition-colors cursor-pointer"
+              className="mt-6 w-full rounded-lg bg-[#EA580C] text-white py-3.5 text-[13px] font-semibold uppercase tracking-[0.06em] hover:bg-[#C2410C] disabled:opacity-60 transition-colors cursor-pointer"
             >
-              {sending ? "Sending Request..." : "Send Free Preview Request →"}
+              {sending ? "Sending Request..." : "Send Free Preview Request"}
             </button>
 
             <div className="mt-5 pt-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#635A51]">

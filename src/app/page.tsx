@@ -1,31 +1,29 @@
-import { SmoothScrollEngine } from "@/components/motion/SmoothScrollEngine";
-import { CurtainPreloader } from "@/components/motion/MotionPrimitives";
-import { ArchitecturalHeader } from "@/components/studio/ArchitecturalHeader";
-import { StudioHero } from "@/components/studio/StudioHero";
-import { EditorialApproach } from "@/components/studio/EditorialApproach";
-import { BentoShowcase } from "@/components/studio/BentoShowcase";
-import { PricingPaybackBand } from "@/components/studio/PricingPaybackBand";
-import { WordmarkInterlude } from "@/components/studio/WordmarkInterlude";
-import { StudioFooter } from "@/components/studio/StudioFooter";
+import { RingbaseHeader } from "@/components/ringbase/RingbaseHeader";
+import { RingbaseHero } from "@/components/ringbase/RingbaseHero";
+import { RingbaseProofStrip } from "@/components/ringbase/RingbaseProofStrip";
+import { RingbaseWorkflow } from "@/components/ringbase/RingbaseWorkflow";
+import { RingbaseDemosGrid } from "@/components/ringbase/RingbaseDemosGrid";
+import { RingbaseRoiBand } from "@/components/ringbase/RingbaseRoiBand";
+import { RingbaseComparison } from "@/components/ringbase/RingbaseComparison";
+import { RingbasePricingFaq } from "@/components/ringbase/RingbasePricingFaq";
+import { RingbaseFooter } from "@/components/ringbase/RingbaseFooter";
 import { PreviewRequestModal } from "@/components/studio/PreviewRequestModal";
 
-export default function StudioHomePage() {
+export default function HomePage() {
   return (
-    <SmoothScrollEngine>
-      <div className="min-h-screen bg-[#2B2520] text-[#1B1714] overflow-x-clip">
-        <CurtainPreloader />
-        <ArchitecturalHeader />
-        {/* Main content sheet sits at z-10 above the M17 parallaxing espresso footer */}
-        <main className="relative z-10 bg-white">
-          <StudioHero />
-          <EditorialApproach />
-          <BentoShowcase />
-          <PricingPaybackBand />
-          <WordmarkInterlude />
-        </main>
-        <StudioFooter />
-        <PreviewRequestModal />
-      </div>
-    </SmoothScrollEngine>
+    <div className="min-h-screen bg-white text-[#0F172A] overflow-x-clip">
+      <RingbaseHeader />
+      <main>
+        <RingbaseHero />
+        <RingbaseProofStrip />
+        <RingbaseWorkflow />
+        <RingbaseDemosGrid />
+        <RingbaseRoiBand />
+        <RingbaseComparison />
+        <RingbasePricingFaq />
+      </main>
+      <RingbaseFooter />
+      <PreviewRequestModal />
+    </div>
   );
 }
