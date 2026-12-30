@@ -7,33 +7,32 @@ export function RingbaseLogo({
   variant = "dark",
   className = "",
 }: RingbaseLogoProps) {
-  const textColor = variant === "light" ? "text-white" : "text-[#0F172A]";
-  const tileBg = variant === "light" ? "#FFFFFF" : "#0F172A";
-  const ringStroke = "#EA580C";
-  const coreDot = variant === "light" ? "#0F172A" : "#FFFFFF";
+  const textColor = variant === "light" ? "text-white" : "text-[#111315]";
+  const markBg = variant === "light" ? "#FFFFFF" : "#111315";
+  const dotColor = variant === "light" ? "#111315" : "#FFFFFF";
 
   return (
     <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       <svg
-        width="28"
-        height="28"
-        viewBox="0 0 28 28"
+        width="32"
+        height="32"
+        viewBox="0 0 32 32"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect width="28" height="28" rx="7" fill={tileBg} />
+        <rect width="32" height="32" rx="7" fill={markBg} />
         <path
-          d="M14 6.5A7.5 7.5 0 1 1 6.5 14"
-          stroke={ringStroke}
-          strokeWidth="2.8"
+          d="M16 7.5A8.5 8.5 0 1 1 7.5 16"
+          stroke="#D94E28"
+          strokeWidth="3.1"
           strokeLinecap="round"
         />
-        <circle cx="14" cy="14" r="2.7" fill={coreDot} />
+        <circle cx="16" cy="16" r="3" fill={dotColor} />
       </svg>
       <span
-        className={`text-[19px] font-bold tracking-[-0.03em] leading-none ${textColor}`}
+        className={`text-[21px] font-bold tracking-[-0.03em] leading-none ${textColor}`}
       >
         Ringbase
       </span>

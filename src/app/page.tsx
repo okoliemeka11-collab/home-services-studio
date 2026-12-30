@@ -1,26 +1,24 @@
 import { RingbaseHeader } from "@/components/ringbase/RingbaseHeader";
 import { RingbaseHero } from "@/components/ringbase/RingbaseHero";
-import { RingbaseProofStrip } from "@/components/ringbase/RingbaseProofStrip";
-import { RingbaseWorkflow } from "@/components/ringbase/RingbaseWorkflow";
-import { RingbaseDemosGrid } from "@/components/ringbase/RingbaseDemosGrid";
-import { RingbaseRoiBand } from "@/components/ringbase/RingbaseRoiBand";
-import { RingbaseComparison } from "@/components/ringbase/RingbaseComparison";
-import { RingbasePricingFaq } from "@/components/ringbase/RingbasePricingFaq";
+import { RingbaseBrandVideoBand } from "@/components/ringbase/RingbaseBrandVideoBand";
+import { RingbaseDualSplit } from "@/components/ringbase/RingbaseDualSplit";
+import { RingbaseVideoCarousel } from "@/components/ringbase/RingbaseVideoCarousel";
+import { RingbaseCaseCards } from "@/components/ringbase/RingbaseCaseCards";
+import { RingbaseIntegrationsPricing } from "@/components/ringbase/RingbaseIntegrationsPricing";
 import { RingbaseFooter } from "@/components/ringbase/RingbaseFooter";
 import { PreviewRequestModal } from "@/components/studio/PreviewRequestModal";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-white text-[#0F172A] overflow-x-clip">
+    <div className="min-h-screen bg-white text-[#111315] overflow-x-clip">
       <RingbaseHeader />
       <main>
         <RingbaseHero />
-        <RingbaseProofStrip />
-        <RingbaseWorkflow />
-        <RingbaseDemosGrid />
-        <RingbaseRoiBand />
-        <RingbaseComparison />
-        <RingbasePricingFaq />
+        <RingbaseBrandVideoBand />
+        <RingbaseDualSplit />
+        <RingbaseVideoCarousel />
+        <RingbaseCaseCards />
+        <RingbaseIntegrationsPricing />
       </main>
       <RingbaseFooter />
       <PreviewRequestModal />

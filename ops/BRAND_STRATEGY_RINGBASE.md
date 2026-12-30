@@ -40,13 +40,12 @@ Grounded in B2B color psychology (50ms first-impression research, blue-family st
 
 | Token | Hex | Role | Research Rationale |
 | :--- | :--- | :--- | :--- |
-| **Optical White** | `#FFFFFF` | Primary canvas | Maximum readability, editorial restraint, matches Ramp & Stripe authority |
-| **Warm Industrial Stone** | `#F5F4F0` | Cards, demo stages, input containers | Warm neutral separation without sterile hospital white or dark-mode fatigue |
-| **Hairline Border** | `#E4E2DC` | Architectural `1px` dividers & gridlines | Creates precision structure without heavy drop-shadow clutter |
-| **Deep Trade Slate** | `#0F172A` | Headings, dark ROI band, logo bedrock, footer | Blue-family institutional trust, safety, competence, and high contrast (`> 17:1` on white) |
-| **Slate Muted** | `#475569` | Body copy & secondary metadata | Effortless WCAG AA+ scannability (`> 7:1` on white) |
-| **Signal Ember** | `#EA580C` (hover `#C2410C`) | Primary CTA buttons ONLY | Rooted in trade/safety industry cues; isolates the single money action on screen with crisp contrast |
-| **Dispatch Emerald** | `#059669` | Live indicator dots & checkmarks only | Signals verified live status and positive outcomes sparingly |
+| **Optical White** | `#FFFFFF` | Primary canvas & cards | Crisp enterprise authority matching `$9.5B` category leader ServiceTitan |
+| **Deep Graphite** | `#1A1D21` | Hero dark card container | Rich non-Tailwind industrial charcoal with high contrast (`> 16:1` for white text) |
+| **Obsidian Black** | `#111315` | Enterprise footer & deep text | Solid grounding contrast across the footer and headings |
+| **Signal Vermilion** | `#D94E28` (hover `#BF401E`) | Primary conversion CTAs ONLY | Warm trade-industrial vermilion (distinct from generic Tailwind `orange-600`) isolating the money action |
+| **Industrial Blueprint** | `#1E56D9` | Play triggers, ROI metrics & hub icon | Classic B2B blue-family trust accent matching ServiceTitan's visual grammar |
+| **Slate Border** | `#ECEEF0` / `#E5E7EB` | Subtle card & utility dividers | Clean `1px` separation with zero heavy shadow noise |
 
 ### Typography & Geometric Mark
 - **Primary Sans:** `Plus Jakarta Sans` (tight `-0.03em` bold headlines, crisp regular body).

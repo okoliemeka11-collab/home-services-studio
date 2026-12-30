@@ -244,7 +244,7 @@ export function PreviewRequestModal() {
             </p>
             <h2
               id="preview-request-title"
-              className="mt-2 font-serif font-light text-[34px] sm:text-[40px] leading-[1.02] tracking-[-0.02em] text-[#1B1714] pr-10"
+              className="mt-2 font-sans font-bold text-[28px] sm:text-[32px] leading-[1.12] tracking-[-0.025em] text-[#111315] pr-10"
             >
               {deliveryStatus === "sent"
                 ? "Got it, thanks."
@@ -354,12 +354,12 @@ export function PreviewRequestModal() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B86B35]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D94E28]">
               Handled Over Email · No Calls
             </p>
             <h2
               id="preview-request-title"
-              className="mt-2 font-serif font-light text-[34px] sm:text-[42px] leading-[1.0] tracking-[-0.02em] text-[#1B1714] pr-10"
+              className="mt-2 font-sans font-bold text-[28px] sm:text-[32px] leading-[1.12] tracking-[-0.025em] text-[#111315] pr-10"
             >
               Request Your Free Preview
             </h2>
@@ -458,7 +458,7 @@ export function PreviewRequestModal() {
             <button
               type="submit"
               disabled={sending}
-              className="mt-6 w-full rounded-lg bg-[#EA580C] text-white py-3.5 text-[13px] font-semibold uppercase tracking-[0.06em] hover:bg-[#C2410C] disabled:opacity-60 transition-colors cursor-pointer"
+              className="mt-6 w-full rounded-[6px] bg-[#D94E28] text-white py-3.5 text-[14px] font-semibold hover:bg-[#BF401E] disabled:opacity-60 transition-colors cursor-pointer"
             >
               {sending ? "Sending Request..." : "Send Free Preview Request"}
             </button>

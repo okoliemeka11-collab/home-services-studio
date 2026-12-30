@@ -1,22 +1,18 @@
-# 11-Agent Conversion-First AI Team Roster (Ringbase)
+# 11-Agent 100%-Fidelity Reference-to-Polish AI Team Roster (Ringbase)
 
-**Ringbase** operates on an evidence-backed, conversion-first assembly line inside Antigravity Ultra. **Flashy vanity sites, preloader curtains, scroll-jacking, generic shared templates, and AI slop are permanently banned.**
+**Ringbase** runs on Emeka's **Golden 100%-Fidelity Clone + Motion & Video Parity Workflow** inside Antigravity Ultra. **Blending multiple sites into generic Tailwind boxes, inventing layouts from memory, and replacing reference `<video>` slots with still photos are permanently banned.**
 
 ---
 
-## The Permanent Conversion-First & Anti-Slop Contract (`ops/WEBSITE_CONVERSION_RUBRIC.md`)
+## The Permanent Golden Workflow Contract
 
-1. **Conversion-First Reference Selection Gate (Agent 2):** Before Agent 4 writes code, Agent 2 scouts **2-3 billion-dollar B2B / category-leader websites** (e.g., `ramp.com`, `getjobber.com`, `stripe.com`) scored strictly against the **100-Point Conversion Rubric** (`ops/WEBSITE_CONVERSION_RUBRIC.md`). Flashy Awwwards art-museum sites with preloaders or scroll-jacking are **automatically disqualified** for B2B conversion builds.
-2. **Mandatory `S1..S8` Architecture & `M1..M6` Motion Blueprint (Agent 2):** Agent 2 documents ordered conversion sections (`S1..S8`), real product/demo proof points, risk-reversal microcopy, and purposeful low-friction micro-interactions (`M1..M6`, zero scroll-jacking, zero preloader delay) under `ops/motion/<slug>-blueprint.md`.
-3. **Zero Shared Cookie-Cutter Templates:** Every flagship build (`Ringbase /`, Plumbing, Roofing, HVAC) is an independent, trade-authentic implementation tailored to its approved benchmark and buyer psychology.
-4. **Speed & Motion Discipline (Agent 3 & Agent 4):**
-   - **Flagship B2B conversion sites (like `Ringbase /`):** Pure native browser scroll (`0ms` preloader delay, `< 1.2s` mobile first paint), crisp sticky header elevation, inline single-field capture, high-contrast `#EA580C` primary CTA, and transparent pricing.
-   - **Trade demo showcases (`/preview/demo-*`):** Keep `SmoothScrollEngine` / real commercial-safe HD `.mp4` loops ONLY when they stay fast (`< 6 MB` in `public/videos/`, `autoPlay muted loop playsInline preload="auto" poster="..."`) and never block the 1-tap Call CTA.
-5. **Brutal Conversion & Visual QA (Agent 5):** Agent 5 scores every live build against the **100-Point Rubric (`ops/WEBSITE_CONVERSION_RUBRIC.md`)** across Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`):
-   - **Part A: Conversion Architecture & Speed (50 pts)**
-   - **Part B: Visual Craft & Zero-Defect Execution (50 pts)**
-   Minimum **`90/100` required to ship**, with **0** disqualifiers, **0** console/network errors, and **0px** horizontal overflow.
-6. **1-at-a-Time Sequence:** Build and verify each flagship independently to `>= 90/100` before moving to the next.
+1. **ONE Single Conversion-Filtered Reference (Agent 2 — Phase 1):** Agent 2 uses `ops/WEBSITE_CONVERSION_RUBRIC.md` strictly as the **selection filter** to scout **2-3 real `$50k-$100k+` high-converting category-leader websites** (never flashy empty-shell art sites, never generic templates) and picks **ONE single winner**.
+2. **Complete `0% -> 100%` Forensics (Agent 2 — Phase 2):** Agent 2 slowly wheel-scrolls that **ONE chosen reference** from `0%` to `100%`, captures screenshots of **every section**, records exact layout/column/typography/button measurements (`S1..Sn`), documents every motion/interaction (`M1..Mn`), and tags **every `<video>` / player (`VIDEO_SLOT_1..N`)** into `ops/motion/<slug>-blueprint.md`.
+3. **100% Exact Clone — Only Brand, Colors & Product Change (Agent 3 & Agent 4):**
+   - Copy the **ONE chosen reference 100%**: exact section order, exact column ratios, exact typography scale/weights, exact card geometry, exact button sizing, exact scroll/motion behavior (`M1..Mn`), and real self-hosted HD `.mp4` `<video>` loops (`< 6.5 MB` in `public/videos/`, `autoPlay muted loop playsInline preload="auto" poster="..."`) inside **every `VIDEO_SLOT`**.
+   - Change **ONLY**: brand name/logo, custom non-generic brand color palette, product/audience copy (`ops/VOICE_AND_ANTI_AI_BIBLE.md`: `0` em dashes, `0` banned AI clichés), and trade-authentic photos/videos.
+4. **Side-by-Side 100% Fidelity + Live Video + Zero-Defect QA (Agent 5):** Agent 5 inspects our live build side-by-side against the ONE chosen reference's `0% -> 100%` screenshots across Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`). Programmatically verifies **every `<video>`** (`readyState >= 2`, `!paused`, `videoWidth > 0`, advancing `currentTime`), checks `>= 44px` mobile touch targets, `0` console/network errors, `0px` horizontal overflow, and fails any generic Tailwind drift!
+5. **1-at-a-Time Sequence:** Build and verify each flagship independently before moving to the next.
 
 ---
 
@@ -26,23 +22,23 @@
 * **Tools:** `browser`, `search_web`
 * **Job:** Audit the prospect's current website + Google reviews and output a **Conversion Brief** (primary CTA, top 2 real mobile flaws, services, areas, license numbers, rating/reviews, authentic review quotes).
 
-### Agent 2: Reference Scout (Conversion-First `S1..S8` & `M1..M6` Forensics)
+### Agent 2: Reference Scout (Conversion Filter + `0% -> 100%` Forensics)
 * **Tools:** `search_web`, `browser`
 * **Job:**
-  * Scout 2-3 live high-converting B2B or `$50M+` trade-category benchmarks and score them using **`ops/WEBSITE_CONVERSION_RUBRIC.md`** (50 pts Conversion + 50 pts Craft). Disqualify preloaders, scroll-jacking, vague poetic H1s, and hidden pricing.
-  * Document exact ordered sections (`S1..S8`) and purposeful micro-interactions (`M1..M6`) into `ops/motion/<slug>-blueprint.md`.
+  * **Phase 1:** Scout 2-3 elite `$50k-$100k+` real-world category leaders filtered by `ops/WEBSITE_CONVERSION_RUBRIC.md` and select **ONE single winner**.
+  * **Phase 2:** Wheel-scroll that ONE winner `0% -> 100%`, documenting every section (`S1..Sn`), typography spec, button geometry, animation (`M1..Mn`), and `<video>` (`VIDEO_SLOT_1..N`) into `ops/motion/<slug>-blueprint.md`.
 
-### Agent 3: Brand & Visual Director (Photos + Copy + Color Systems)
+### Agent 3: Brand & Visual Director (Bespoke Colors + Photos + HD Videos)
 * **Tools:** `image-generator`, `browser`, `search_web`
-* **Job:** Translate the approved benchmark into a distinct, trade-authentic identity obeying `ops/VOICE_AND_ANTI_AI_BIBLE.md` and `ops/BRAND_STRATEGY_RINGBASE.md` (`0` em dashes, `0` banned buzzwords, WCAG AA+ contrast, high-contrast primary CTA, crisp trade imagery).
+* **Job:** Swap ONLY the reference's brand identity into the target brand's bespoke non-generic palette, trade copy (`ops/VOICE_AND_ANTI_AI_BIBLE.md`), photorealistic trade images (`image-generator`), and real commercial-safe HD `.mp4` loops (`< 6.5 MB` in `public/videos/`) for every `VIDEO_SLOT`.
 
-### Agent 4: Lead Frontend Builder
+### Agent 4: Lead Frontend Builder (100% Faithful Implementation)
 * **Tools:** Terminal, Files, `gh` CLI
-* **Job:** Build fast, accessible, responsive Next.js implementations matching the `S1..S8` conversion blueprint and `M1..M6` micro-interactions. Pass `npm run qa:preflight`, `npx tsc --noEmit`, and a cold `npm run build` with zero errors before handing off to Agent 5.
+* **Job:** Clone the ONE chosen reference **100% faithfully** in clean modular Next.js components — exact section order, proportions, typography, hover/motion physics, and live `<video>` playback in every `VIDEO_SLOT`. Pass `npm run qa:preflight`, `npx tsc --noEmit`, and a cold `npm run build` with zero errors before handing off to Agent 5.
 
-### Agent 5: Brutal Conversion & Visual QA Auditor
+### Agent 5: Brutal Side-by-Side Fidelity, Video & Zero-Defect QA
 * **Tools:** `browser`, `read_file`
-* **Job:** Audit Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`) live in the browser. Score every build on the **100-Point Rubric (`ops/WEBSITE_CONVERSION_RUBRIC.md`)**, verify zero preloader delay, test every interactive click/input/accordion/modal state, confirm `0` console errors and `0px` horizontal overflow, and block launch until score is **`>= 90/100`**.
+* **Job:** Compare our live build **section-by-section against the reference screenshots** across Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`), programmatically verify live `<video>` playback on every `VIDEO_SLOT`, verify all interactive controls & `>= 44px` mobile touch targets, `0` console/network errors, `0px` horizontal overflow, and block launch on any generic SaaS drift.
 
 ### Agent 6: Prospector & Async Outreach Closer
 * **Tools:** `search_web`, `gmail` CLI
