@@ -166,10 +166,18 @@ export async function POST(req: Request) {
       );
     }
 
+    let respData: { duplicate?: boolean } = {};
+    try {
+      respData = (await forwardRes.json()) as { duplicate?: boolean };
+    } catch {
+      respData = {};
+    }
+
     return NextResponse.json({
       ok: true,
       received: true,
       forwarded: true,
+      duplicate: Boolean(respData.duplicate),
       event_type: isSubscription ? "stripe_hosting_paid" : "stripe_setup_paid",
     });
   } catch (err) {

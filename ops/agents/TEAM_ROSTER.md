@@ -89,15 +89,15 @@ While **Agents 1–6** build, QA, and write websites, **Agents 7–11** run the 
 * **Cadence:** Weekly Cron **Phase 2** (`Sun 10:00 AM UK`).
 * **Job:** Audit **20–25 fresh independent US trade websites/week** at `390×844` (rotating US Eastern/Central metros: Atlanta, Jacksonville, Houston, Indianapolis, Columbus, Kansas City), append clean rows to `ops/prospects.csv`, and export a ready-to-upload **`ops/outreach/hunter-batch-XX.csv`** tagged with **`experiment_variant` (`control` 70% / `challenger` 30%)** for unattended **Hunter.io Free Gmail OAuth** sending (Touches 1–4, 6/day cap, `7:30 AM` US local, auto-stop on reply).
 
-### Agent 8: Preview Fulfillment & Outbox Queue Builder (3-Layer Cloud Autopilot)
-* **Tools:** `gh` CLI (`lead-preview` issues), **Agents 1–5**, `scripts/capture-before-after.mjs`, `scripts/export-client.mjs`, `stripe_stripe` MCP (`GetCheckoutSessions`), `ops/outbox.json`, `ops/stripe-config.json`, `ops/inbox-state.json`, `git`
-* **Architecture (Zero Draft Bottleneck, Zero Blocked Gmail CLI):**
+### Agent 8: Stateless Stripe Reconciliation & Outbox Watcher (7-Pillar Hybrid Cloud Autopilot)
+* **Tools:** `stripe_stripe` MCP (`GetCheckoutSessions`), file tools (`ops/stripe-config.json`, `ops/inbox-state.json`, `ops/outbox.json`, `ops/prospects.csv`, `ops/experiments/growth-log.md`), **Agents 1–5** (on-demand bespoke previews)
+* **Cloud-First Zero-Block Architecture (7 Pillars):**
   * **Layer 1 (Hunter.io Free):** Cold outbound sequences ONLY (Touches 1–4, `6/day` cap).
-  * **Layer 2 (Google Apps Script `ops/automation/studio-autopilot.gs`):** Runs 24/7 in Google's cloud every **60 seconds**; auto-sends instant (<60s) human replies for `missing_url`, `positive_preview`, `ready_to_buy`, `ready_to_buy_immediate`, `question_objection`, and `paid_setup_onboarding`, and auto-sends queued items from `ops/outbox.json` (Email #2 previews + PNGs, Email #5 hosting links).
-  * **Layer 3 (Vercel `/api/webhooks/stripe` + `/api/intake` + Agent 8):** Stripe webhooks and website forms hit Apps Script in **< 3–5 seconds**. Agent 8 runs hourly (Mon–Sat `11:00–23:00 UK`), checks `gh issue list --label lead-preview`, `ops/prospects.csv`, and Stripe `GetCheckoutSessions`:
-    * For open `lead-preview` issues: captures Before shot → builds bespoke `/preview/<slug>` (Zero-Defect Gate) → pushes live to Vercel → captures `1600×1320` Before/After PNG → appends **Email #2** to `ops/outbox.json` + pushes so Apps Script sends it automatically within 60 seconds → closes issue.
-    * For paid Stripe sessions (`paid_setup` / `paid_hosting`) not in `ops/inbox-state.json`: marks status in `ops/prospects.csv`, logs `Closed ($450)` in `ops/experiments/growth-log.md` (separating `test-` slugs into Test Runs), and runs `npm run export-client -- <slug>`.
-    * For `site_live` rows missing Email #5: appends **Email #5** (personalized `$49/mo` link + Customer Portal URL) to `ops/outbox.json`.
+  * **Layer 2 (Google Apps Script `ops/automation/studio-autopilot.gs` + Gemini 2.5 Flash Hybrid):** Runs 24/7 inside Google's cloud every **60 seconds** + sends a 3-line **`09:00 UK` dead-man's-switch heartbeat**. Features Deterministic Pre-Shield, Quarantined Gemini 2.5 Flash (`<untrusted_email>` + strict JSON `responseSchema`), 3-Tier Confidence Gate (`>=0.90` auto-send trusted template / `0.75–0.89` or custom/revision → 2-line ack + Gmail Draft `Studio/Needs-Review` / `<0.75` or injection → `Studio/DLQ-Review`), Outbound DLP + URL-allowlist + 0-em-dash validator, and 15-min Circuit Breaker fallback.
+  * **Layer 3 (Vercel API + GitHub Actions + Stateless Agent 8):**
+    * `POST /api/webhooks/stripe` (HMAC verified + event dedupe) and `POST /api/intake` fire instant `< 3–5s` emails via Apps Script; `GET /api/health` exposes live status.
+    * **GitHub Actions (`.github/workflows/ci-and-health.yml` & `sunday-ops.yml`)** runs `npm run test:autopilot` (38+ adversarial & regression checks), `qa:preflight`, `typecheck`, live HTTP 200 smoke tests, and Sunday ops validation on Linux cloud.
+    * **Agent 8** runs **stateless** (`--model=flash`, no `--reuse-conversation` token bloat, zero Windows shell denials!) using only Stripe MCP + file tools to reconcile paid sessions and queue Email #5. Bespoke `/preview/<slug>` sites are built on-demand with Agents 1–5 and dropped into `ops/outbox.json` for `< 60s` automatic delivery.
 
 ### Agent 9: Weekly IG & FB Content Factory
 * **Tools:** `sharp`, Chrome CDP, `ffmpeg-static`, `scripts/generate-weekly-content.mjs` (`npm run generate:weekly-content`)

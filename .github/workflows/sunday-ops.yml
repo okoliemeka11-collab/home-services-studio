@@ -1,0 +1,43 @@
+name: Sunday Cloud Ops Audit
+
+on:
+  schedule:
+    - cron: "0 10 * * 0" # Sundays 10:00 UTC
+  workflow_dispatch:
+
+jobs:
+  weekly-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run test:autopilot
+      - run: npm run qa:preflight
+      - name: Validate ops JSON & prospects.csv integrity
+        run: |
+          node -e '
+            const fs = require("fs");
+            for (const f of ["ops/stripe-config.json", "ops/outbox.json", "ops/inbox-state.json"]) {
+              JSON.parse(fs.readFileSync(f, "utf8"));
+            }
+            const sc = JSON.parse(fs.readFileSync("ops/stripe-config.json", "utf8"));
+            const ob = JSON.parse(fs.readFileSync("ops/outbox.json", "utf8"));
+            const csv = fs.readFileSync("ops/prospects.csv", "utf8").trim().split(/\r?\n/);
+            const headerCols = csv[0].split(",").length;
+            const summary = [
+              "## Sunday Cloud Ops Snapshot",
+              `- **Stripe Mode:** \`${sc.mode}\``,
+              `- **Prospects Rows:** ${csv.length - 1} (${headerCols} columns)`,
+              `- **Outbox Queue Items:** ${(ob.items || []).length}`,
+              "- **JSON Integrity:** PASS",
+              "- **Autopilot Tests & Preflight:** PASS",
+            ].join("\n");
+            console.log(summary);
+            if (process.env.GITHUB_STEP_SUMMARY) {
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
+            }
+          '

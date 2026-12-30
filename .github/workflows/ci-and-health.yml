@@ -1,0 +1,49 @@
+name: CI & Daily Live Health
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  schedule:
+    - cron: "30 8 * * *" # Daily 08:30 UTC (before 09:00 UK heartbeat)
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run test:autopilot
+      - run: npm run qa:preflight
+      - run: npm run typecheck
+
+  live-smoke:
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - name: Check live Vercel endpoints return HTTP 200
+        run: |
+          set -e
+          URLS=(
+            "https://emeka-studio.vercel.app/"
+            "https://emeka-studio.vercel.app/thank-you?plan=setup"
+            "https://emeka-studio.vercel.app/terms"
+            "https://emeka-studio.vercel.app/privacy"
+            "https://emeka-studio.vercel.app/api/health"
+            "https://emeka-studio.vercel.app/api/webhooks/stripe"
+            "https://emeka-studio.vercel.app/api/intake"
+            "https://emeka-studio.vercel.app/stripe/studio-mark.png"
+            "https://emeka-studio.vercel.app/stripe/product-setup-450.png"
+            "https://emeka-studio.vercel.app/stripe/product-hosting-49.png"
+          )
+          for u in "${URLS[@]}"; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$u")
+            echo "$code $u"
+            test "$code" -eq 200
+          done
