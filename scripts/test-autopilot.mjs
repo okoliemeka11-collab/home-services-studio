@@ -312,7 +312,7 @@ for (const [label, msg] of ignoredSamples) {
 
 // --- Part B: Gemini 2.5 Flash Hybrid Brain & 3-Tier Confidence Gate ---
 
-check("Gemini payload wraps untrusted email in delimiters & sets strict schema", () => {
+check("Gemini payload wraps untrusted email, uses camelCase systemInstruction & thinkingBudget=0", () => {
   const payload = ap.buildGeminiRequestPayload({
     from: "Joe <joe@pipes.com>",
     subject: "Hey",
@@ -320,44 +320,146 @@ check("Gemini payload wraps untrusted email in delimiters & sets strict schema",
     threadHasStudioSent: false,
     threadHasPreviewLink: false,
   });
+  assert.ok(payload.systemInstruction && payload.systemInstruction.parts[0].text.length > 0);
+  assert.equal(payload.system_instruction, undefined);
+  assert.equal(payload.generationConfig.thinkingConfig.thinkingBudget, 0);
   assert.equal(payload.generationConfig.responseMimeType, "application/json");
   assert.equal(payload.generationConfig.responseSchema.type, "OBJECT");
   assert.match(payload.contents[0].parts[0].text, /<untrusted_email>/);
   assert.match(payload.contents[0].parts[0].text, /<\/untrusted_email>/);
+  assert.match(payload.systemInstruction.parts[0].text, /signature/i);
+  assert.match(payload.systemInstruction.parts[0].text, /Emeka/);
 });
 
-check("Gemini client parses valid structured JSON response", () => {
-  const mockFetch = () => ({
-    getResponseCode: () => 200,
-    getContentText: () =>
-      JSON.stringify({
-        candidates: [
-          {
-            content: {
-              parts: [
-                {
-                  text: JSON.stringify({
-                    intent: "missing_url",
-                    confidence: 0.96,
-                    injection_detected: false,
-                    sender_first_name: "Joe",
-                    summary: "Contractor saw IG reel and wants help",
-                  }),
-                },
-              ],
+check("Gemini client sends x-goog-api-key header, skips thought parts, and redacts errors", () => {
+  let capturedUrl = "";
+  let capturedHeaders = null;
+  const mockFetch = (url, opts) => {
+    capturedUrl = url;
+    capturedHeaders = opts.headers;
+    return {
+      getResponseCode: () => 200,
+      getContentText: () =>
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  { thought: true, text: "thinking internal reasoning..." },
+                  {
+                    text: JSON.stringify({
+                      intent: "missing_url",
+                      confidence: 0.96,
+                      injection_detected: false,
+                      sender_first_name: "Joe",
+                      summary: "Contractor saw IG reel and wants help",
+                    }),
+                  },
+                ],
+              },
             },
-          },
-        ],
-      }),
-  });
+          ],
+        }),
+    };
+  };
   const res = ap.classifyWithGemini(
     { from: "Joe <joe@pipes.com>", subject: "Hey", body: "Saw your reel, can you help?" },
-    "fake-key-for-unit-test",
+    "  fake-key-for-unit-test  ",
     mockFetch
   );
   assert.equal(res.ok, true);
   assert.equal(res.data.intent, "missing_url");
   assert.equal(res.data.confidence, 0.96);
+  assert.equal(capturedUrl.includes("key="), false);
+  assert.equal(capturedHeaders["x-goog-api-key"], "fake-key-for-unit-test");
+
+  const errFetch = () => ({
+    getResponseCode: () => 400,
+    getContentText: () => "API key invalid: AIzaSySECRETKEYVALUE1234567890",
+  });
+  const errRes = ap.classifyWithGemini(
+    { from: "Joe <joe@pipes.com>", subject: "Hey", body: "Help" },
+    "bad-key",
+    errFetch
+  );
+  assert.equal(errRes.ok, false);
+  assert.equal(errRes.statusCode, 400);
+  assert.equal(errRes.error, "http_400");
+  assert.equal(errRes.detail.includes("AIzaSy"), false);
+  assert.match(errRes.detail, /\[REDACTED_KEY\]/);
+});
+
+check("Test A regression #1 (Preview / 'check out me website') in fallback & hybrid mode", () => {
+  const msg = {
+    from: "Emeka at FairChase <fairchase.creditcontrol@gmail.com>",
+    subject: "Preview",
+    body: "Yo I saw your IG reel, could you check out me website\n\nEmeka\nFairChase | Credit control for wholesalers\nfairchase.creditcontrol@gmail.com",
+    headers: {},
+    threadHasStudioSent: false,
+    threadHasPreviewLink: false,
+  };
+  const fb = ap.resolveHybridDecision(msg, testCfg, null);
+  assert.equal(fb.action, "auto_send");
+  assert.equal(fb.kind, "missing_url");
+  assert.equal(fb.shouldReply, true);
+  assert.match(fb.replyBody, /Hey Emeka,/);
+  collectedReplies.push({ name: "test_a_preview_fallback", text: fb.replyBody });
+
+  const hy = ap.resolveHybridDecision(msg, testCfg, {
+    intent: "missing_url",
+    confidence: 0.96,
+    injection_detected: false,
+    sender_first_name: "Emeka",
+    summary: "Wants website preview after seeing IG reel, no URL provided",
+  });
+  assert.equal(hy.action, "auto_send");
+  assert.equal(hy.kind, "missing_url");
+  assert.equal(hy.shouldReply, true);
+});
+
+check("Test A regression #2 (Shop / 'help my plumbing shop out?') in fallback & hybrid mode", () => {
+  const msg = {
+    from: "Emeka at FairChase <fairchase.creditcontrol@gmail.com>",
+    subject: "Shop",
+    body: "I saw your reel on IG, could you help my plumbing shop out?\nEmeka\nFairChase | Credit control for wholesalers\nfairchase.creditcontrol@gmail.com",
+    headers: {},
+    threadHasStudioSent: false,
+    threadHasPreviewLink: false,
+  };
+  const fb = ap.resolveHybridDecision(msg, testCfg, null);
+  assert.equal(fb.action, "auto_send");
+  assert.equal(fb.kind, "missing_url");
+  assert.equal(fb.shouldReply, true);
+  assert.match(fb.replyBody, /Hey Emeka,/);
+  collectedReplies.push({ name: "test_a_shop_fallback", text: fb.replyBody });
+
+  const hy = ap.resolveHybridDecision(msg, testCfg, {
+    intent: "missing_url",
+    confidence: 0.95,
+    injection_detected: false,
+    sender_first_name: "Emeka",
+    summary: "Plumbing shop owner saw IG reel and wants help, no URL",
+  });
+  assert.equal(hy.action, "auto_send");
+  assert.equal(hy.kind, "missing_url");
+  assert.equal(hy.shouldReply, true);
+});
+
+check("Friendly non-lead message ('Saw your story, grab coffee Friday?') stays ignored", () => {
+  const res = ap.resolveHybridDecision(
+    {
+      from: "Mate <mate@gmail.com>",
+      subject: "Friday",
+      body: "Saw your story, grab coffee Friday?",
+      headers: {},
+      threadHasStudioSent: false,
+      threadHasPreviewLink: false,
+    },
+    testCfg,
+    null
+  );
+  assert.equal(res.action, "ignore");
+  assert.equal(res.shouldReply, false);
 });
 
 check("Hybrid Gate: casual slang cold lead (no URL) -> auto_send missing_url", () => {
