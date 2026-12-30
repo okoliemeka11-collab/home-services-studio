@@ -1,89 +1,88 @@
-# `@okoli.emeka11` — 5-Minute Instagram Upgrade & Upload Checklist
+# `@emekaokolistudio` Instagram Upgrade & Upload Guide
 
-Everything in this folder is **ready to upload straight to Instagram** — no editing, no cropping, zero prospect logos or private info exposed.
+Every asset in this folder uses the faceless architectural **EO STUDIO** identity, clean no-banner phone captures, zero em dashes, zero banned AI buzzwords, and 3 to 5 hashtags max.
 
 ---
 
-## Step 1 — Fix Your Profile Header (60 Seconds)
-Open Instagram → **Edit Profile**:
-* **Name:** `Emeka Okoli | Trade Websites` *(matches `"Emeka"` in your DMs + searchable for "websites")*
-* **Category:** Turn ON **`Web Designer`** (and add email button: `okoli.emeka11@gmail.com`)
-* **Bio:**
+## Profile Header
+* **Avatar:** `ops/marketing/brand/eo-avatar-1080.png` (circle-safe `EO STUDIO` mark)
+* **Username:** `emekaokolistudio` (fallback: `emeka.studio` then `eostudio.trades`)
+* **Display Name:** `Emeka Okoli Studio | Trade Sites`
+* **Category:** `Web Designer` (displayed publicly) + Email button: `okoli.emeka11@gmail.com`
+* **Bio (128 chars, never truncates behind `... more`):**
   ```
-  Websites that get plumbers, roofers & HVAC pros more calls
-  Free live preview first — $450 flat, live in 48 hrs
-  See live demos 👇
+  Mobile websites for US plumbers, roofers & HVAC shops
+  Live mockup first. $450 flat + $49/mo live. No calls.
+  See 3 live demos below
   ```
-* **Link in Bio** *(CRITICAL — your post tells people to tap it!)*:
-  * **URL:** `https://emeka-studio.vercel.app/`
-  * **Title:** `See Live Trade Demos (Free Preview)`
+* **Link in Bio:** `https://emeka-studio.vercel.app/`
 
 ---
 
-## Step 2 — Upload & PIN Your 3 Top-Row Posts (`4:5` Portrait)
+## 3 Pinned Top-Row Carousels (`4:5` Portrait)
 
-> Upload in order **Post 3 → Post 2 → Post 1** so **Before & After** sits top-left, **3 Live Demos** sits center, and **Pricing / Zero-Risk** sits top-right! Then tap **`•••` → Pin to profile grid** on each.
+> Publish in order **Post 3 -> Post 2 -> Post 1**, then pin all 3 so the top row reads left to right: **Before/After | 3 Live Demos | How It Works & Pricing**.
 
-### Post 1 (`post-1-before-after/` · 2 slides — `slide-1-cover.png`, `slide-2-breakdown.png`)
+### Post 1 (`post-1-before-after/` - 3 slides: `slide-1-cover.png` to `slide-3-cta.png`)
 ```
-Same trade. Completely different phone call rate.
+Pulled up a bunch of plumber, roofer, and HVAC sites on my phone this week.
 
-Most plumber, roofer & HVAC websites weren't built for how homeowners actually search today — stressed, on a phone, tapping the first site that looks trustworthy and lets them call in one tap.
+When a homeowner's pipe bursts or the AC quits, they tap the first shop on Google Maps. If the headline overlaps the logo or there is no clear call button, they usually hit back and call the next guy.
 
-Swipe for the 3 fixes I build into every mobile redesign:
-1. 1-tap call bar right where the thumb lands
-2. Google reviews, years & license front and center
-3. Fast-loading quote form with zero popup spam
+Swipe through for the 3 small mobile fixes that matter most.
 
-Want to see yours mocked up like this? Free preview first — $0 upfront. Only pay if you love it ($450 flat, live in 48 hrs).
+Want to see how yours would look cleaned up on a phone before you spend anything? Comment "PREVIEW" or visit emeka-studio.vercel.app and I will send a working mockup over email.
 
-DM "PREVIEW" or tap the link in my bio.
-
-#plumbingbusiness #roofingcontractor #hvacbusiness #tradesbusiness #webdesignforcontractors #localbusinessmarketing #homeimprovementcontractor
+#plumbing #roofing #hvac #homeservices #smallbusiness
 ```
 
-### Post 2 (`post-2-live-demos/` · 4 slides — `slide-1-cover.png` → `slide-4-hvac.png`)
+### Post 2 (`post-2-live-demos/` - 4 slides: `slide-1-cover.png` to `slide-4-hvac.png`)
 ```
-3 home-service websites built to make the phone ring.
+3 live trade website builds you can test right on your phone.
 
-Plumbing · Roofing · HVAC. Swipe through to inspect each mobile design up close — and tap the link in my bio to test all 3 live on your phone.
+Plumbing, roofing, and HVAC. Each one puts the call button where your thumb lands, keeps reviews and license details up front, and skips popup clutter.
 
-No generic $50 template with a logo slapped on top. Every site is built around the trade, the local area, and urgent mobile callers.
+All 3 demos are linked on emeka-studio.vercel.app if you want to tap around.
 
-Want a free preview built for your company first?
-DM "PREVIEW" or tap the link in my bio.
+If you want me to mock up your own shop before paying anything ($450 flat setup + $49/mo hosting and email edits once live), comment "PREVIEW" and I will reply with the next step.
 
-#plumbing #roofing #hvac #contractorlife #smallbusinesswebsite #webdesign #homeservices
+#plumber #roofer #hvactech #webdesign #trades
 ```
 
-### Post 3 (`post-3-how-it-works/` · 3 slides — `slide-1-hook.png` → `slide-3-pricing.png`)
+### Post 3 (`post-3-how-it-works/` - 3 slides: `slide-1-hook.png` to `slide-3-pricing.png`)
 ```
-Stop paying agencies $3,000+ before seeing a single page.
+Why I build contractor sites for $450 flat instead of $3,000+ upfront.
 
-Here's how we do it instead — zero phone calls, zero risk:
-1. Free live preview built for your business ($0 upfront)
-2. Tweak any wording, services or truck photos over email
-3. Launch on your domain in 48 hours — you keep 100% ownership
+I work solo with no office rent or sales reps. You open a working mobile mockup first before paying anything. If you want to put it live, it is $450 flat setup plus $49/month for hosting, SSL, and small text or photo edits over email.
 
-$450 flat setup + $49/month for hosting and any future edits. Cancel anytime.
+Your domain stays in your own registrar account the whole time. No phone calls required, and you can cancel hosting anytime.
 
-Ready to see yours? DM "PREVIEW" or tap the link in my bio.
+Comment "PREVIEW" or visit emeka-studio.vercel.app to see yours mocked up first.
 
-#contractors #plumber #roofer #hvaclife #tradesman #smallbusinessowner #webdesignstudio
+#contractors #smallbusinessowner #homeservices #webdesign
 ```
 
 ---
 
-## Step 3 — Add Your 3 Story Highlights (With Clickable Link Stickers!)
+## Reel #1 (`ops/marketing/weekly/week-01/reel-1-roast-makeover.mp4` + `reel-1-cover.png`)
+```
+Opened about 60 plumber, roofer, and HVAC sites on my phone this week.
 
-Post these 5 Stories from `stories/`, tap the **Sticker icon → Link**, and save each to the matching Highlight using the covers in `covers/`:
+Same issue showed up on way too many of them. Someone's AC dies, they tap your listing on Google Maps, and the headline overlaps the logo or there is no easy button to call.
 
-| Highlight Title | Cover Image (`covers/`) | Story Image(s) (`stories/`) | Link Sticker URL & Text |
+They usually just hit back and call the next guy.
+
+Send this to a buddy in the trades who has not checked their site on a phone in a while. If you want me to look at yours and send a quick mockup, comment "PREVIEW" or visit emeka-studio.vercel.app.
+
+#hvac #plumbing #roofing #homeservices #smallbusiness
+```
+
+---
+
+## 4 Story Highlights
+| Highlight Title | Cover (`covers/`) | Story Slides (`stories/`) | Link Sticker URL |
 |---|---|---|---|
-| **`Live Demos`** | `cover-live-demos.png` | `story-1-demo-plumbing.png` | `https://emeka-studio.vercel.app/preview/demo-plumbing` (`Test Plumbing Demo`) |
-| **`Live Demos`** | *(same)* | `story-2-demo-roofing.png` | `https://emeka-studio.vercel.app/preview/demo-roofing` (`Test Roofing Demo`) |
-| **`Live Demos`** | *(same)* | `story-3-demo-hvac.png` | `https://emeka-studio.vercel.app/preview/demo-hvac` (`Test HVAC Demo`) |
-| **`Before/After`** | `cover-before-after.png` | `story-4-before-after.png` | `https://emeka-studio.vercel.app/` (`Get a Free Preview`) |
-| **`Pricing`** | `cover-pricing-faq.png` | `story-5-pricing-faq.png` | `https://emeka-studio.vercel.app/` (`Request Free Preview`) |
-
-*(Tip: Place each Link Sticker in the clean open space near the bottom under `"TAP BELOW ↓"` — that area was left empty on purpose!)*
+| `Live Demos` | `cover-live-demos.png` | `story-1-demo-plumbing.png`, `story-2-demo-roofing.png`, `story-3-demo-hvac.png` | `/preview/demo-plumbing`, `/preview/demo-roofing`, `/preview/demo-hvac` |
+| `Before/After` | `cover-before-after.png` | `story-4-before-after.png` | `https://emeka-studio.vercel.app/` |
+| `Pricing` | `cover-pricing.png` | `story-5-pricing-faq.png` | `https://emeka-studio.vercel.app/` |
+| `How It Works` | `cover-how-it-works.png` | `post-3-how-it-works/slide-2-steps.png` | `https://emeka-studio.vercel.app/` |

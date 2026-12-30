@@ -6,8 +6,10 @@ import path from "node:path";
 import sharp from "sharp";
 
 const ROOT = process.cwd();
+const BRAND_DIR = path.join(ROOT, "ops", "marketing", "brand");
 const OUT_ROOT = path.join(ROOT, "ops", "marketing", "instagram-pack");
 const DIRS = {
+  brand: BRAND_DIR,
   post1: path.join(OUT_ROOT, "post-1-before-after"),
   post2: path.join(OUT_ROOT, "post-2-live-demos"),
   post3: path.join(OUT_ROOT, "post-3-how-it-works"),
@@ -15,6 +17,7 @@ const DIRS = {
   covers: path.join(OUT_ROOT, "covers"),
 };
 
+const HANDLE = "@emekaokolistudio";
 const BEFORE_SRC = path.join(
   ROOT,
   "ops",
@@ -33,6 +36,7 @@ const MOBILE_UA =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
 
 const FONT = "Segoe UI, Arial, sans-serif";
+const SERIF = "Georgia, 'Times New Roman', serif";
 
 function xmlEscape(str) {
   return String(str ?? "")
@@ -192,6 +196,25 @@ async function withChrome(fn) {
   }
 }
 
+async function hidePreviewBanner(cdp) {
+  try {
+    await cdp.send("Runtime.evaluate", {
+      expression: `
+        Array.from(document.querySelectorAll('div')).forEach(el => {
+          const cls = el.className ? String(el.className) : '';
+          const txt = el.textContent || '';
+          if (cls.includes('bg-[#2B2520]') && (txt.includes('Demo Makeover') || txt.includes('Live Preview'))) {
+            el.style.display = 'none';
+          }
+        });
+        window.scrollTo(0, 0);
+      `,
+    });
+  } catch {
+    // ignore
+  }
+}
+
 async function captureDemo(port, url, outPath) {
   const targetRes = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, {
     method: "PUT",
@@ -245,7 +268,9 @@ async function captureDemo(port, url, outPath) {
     } catch {
       // ignore
     }
-    await sleep(3200);
+    await sleep(3000);
+    await hidePreviewBanner(cdp);
+    await sleep(500);
 
     const shot = await cdp.send("Page.captureScreenshot", {
       format: "png",
@@ -265,53 +290,66 @@ async function captureDemo(port, url, outPath) {
   }
 }
 
-/**
- * Strictly anonymizes the legacy Before screenshot so NO real prospect's
- * business name, logo, phone number, city, or bio text is exposed on Instagram.
- */
+async function generateStudioAvatar(outPath) {
+  // Circle-safe 1080x1080 architectural studio monogram matching Stripe & website.
+  // No square outer border; generous >=22% safe circular padding so IG/FB avatars never clip.
+  const svg = Buffer.from(
+    `<svg width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="avGlow" cx="50%" cy="38%" r="65%">
+          <stop offset="0%" stop-color="#352E28"/>
+          <stop offset="100%" stop-color="#221D19"/>
+        </radialGradient>
+      </defs>
+      <rect width="1080" height="1080" fill="url(#avGlow)"/>
+      <!-- Subtle circular architectural accent strictly inside IG/FB circle crop -->
+      <circle cx="540" cy="540" r="468" fill="none" stroke="#E09158" stroke-opacity="0.22" stroke-width="3"/>
+      <text x="540" y="596" text-anchor="middle" fill="#FAF9F6"
+            font-family="${SERIF}" font-size="370" font-weight="400" letter-spacing="-10">EO</text>
+      <rect x="372" y="668" width="336" height="14" rx="2" fill="#E09158"/>
+      <text x="540" y="758" text-anchor="middle" fill="#DFD7CE"
+            font-family="${FONT}" font-size="48" font-weight="600" letter-spacing="18">STUDIO</text>
+    </svg>`
+  );
+  await sharp(svg).png({ compressionLevel: 8 }).toFile(outPath);
+}
+
 async function createAnonymizedBefore(srcPath, outPath) {
-  // Original is 780x1688
   const W = 780;
   const H = 1688;
-
-  // Blur the header bar (0..215) to erase logo + phone number completely
   const headerBlur = await sharp(srcPath)
     .extract({ left: 0, top: 0, width: W, height: 215 })
     .blur(30)
     .toBuffer();
-
-  // Blur the lower blue copy band (1260..1688) where the company name appears
   const footerBlur = await sharp(srcPath)
     .extract({ left: 0, top: 1260, width: W, height: H - 1260 })
     .blur(26)
     .toBuffer();
+  const truckSliverBlur = await sharp(srcPath)
+    .extract({ left: 0, top: 880, width: 70, height: 140 })
+    .blur(20)
+    .toBuffer();
 
-  // Blur the "Cary" / "10 YEARS" center overlap slightly? Keep overlap visually obvious
-  // while completely redacting identifying words ("Cary", "10 YEARS", "Serv", truck door text).
   const overlaySvg = Buffer.from(
     `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-      <!-- Top header privacy bar replacing logo & phone -->
-      <rect x="0" y="0" width="${W}" height="212" fill="#FFFFFF" fill-opacity="0.72"/>
-      <rect x="28" y="68" width="490" height="82" rx="16" fill="#181715" fill-opacity="0.90"/>
-      <text x="273" y="119" text-anchor="middle" font-family="${FONT}" font-size="30" font-weight="700" letter-spacing="1.4" fill="#F8F6F1">Typical Legacy Trade Site</text>
-      <rect x="548" y="76" width="194" height="66" rx="12" fill="#D5D0C6" fill-opacity="0.75"/>
-      <text x="645" y="118" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="700" fill="#5A554E">(555) •••-••••</text>
+      <rect x="0" y="0" width="${W}" height="212" fill="#FFFFFF" fill-opacity="0.78"/>
+      <rect x="28" y="68" width="490" height="82" rx="16" fill="#181715" fill-opacity="0.92"/>
+      <text x="273" y="119" text-anchor="middle" font-family="${FONT}" font-size="30" font-weight="700" letter-spacing="1.2" fill="#F8F6F1">Typical Legacy Trade Site</text>
+      <rect x="548" y="76" width="194" height="66" rx="12" fill="#D5D0C6" fill-opacity="0.82"/>
+      <text x="645" y="118" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="700" fill="#5A554E">(555) ***-****</text>
 
-      <!-- Redact city word "Cary" with generic label while keeping messy badge overlap visible -->
-      <rect x="492" y="510" width="248" height="106" rx="14" fill="#D9702A" fill-opacity="0.96"/>
-      <text x="616" y="582" text-anchor="middle" font-family="${FONT}" font-size="60" font-weight="800" fill="#FFE8CC">Local</text>
+      <rect x="492" y="510" width="250" height="108" rx="14" fill="#D9702A" fill-opacity="0.98"/>
+      <text x="617" y="583" text-anchor="middle" font-family="${FONT}" font-size="60" font-weight="800" fill="#FFE8CC">Local</text>
 
-      <!-- Redact left edge "Serv" logo peek on truck door -->
-      <rect x="0" y="900" width="58" height="92" rx="4" fill="#9E9B96" fill-opacity="0.96"/>
+      <rect x="0" y="880" width="68" height="140" fill="#A6A6A6" fill-opacity="0.96"/>
 
-      <!-- Frosted privacy bar covering real business name inside bottom blue copy -->
-      <rect x="0" y="1260" width="${W}" height="428" fill="#1D6692" fill-opacity="0.92"/>
+      <rect x="0" y="1260" width="${W}" height="428" fill="#1D6692" fill-opacity="0.94"/>
       <rect x="34" y="1308" width="286" height="36" rx="8" fill="#FFFFFF" fill-opacity="0.22"/>
       <rect x="34" y="1376" width="690" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.20"/>
       <rect x="34" y="1414" width="640" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.16"/>
       <rect x="34" y="1452" width="590" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.16"/>
-      <rect x="34" y="1518" width="380" height="44" rx="10" fill="#102C3F" fill-opacity="0.55"/>
-      <text x="224" y="1548" text-anchor="middle" font-family="${FONT}" font-size="22" font-weight="700" fill="#FFFFFF" fill-opacity="0.88">Names &amp; logo anonymized</text>
+      <rect x="34" y="1518" width="380" height="44" rx="10" fill="#102C3F" fill-opacity="0.60"/>
+      <text x="224" y="1548" text-anchor="middle" font-family="${FONT}" font-size="22" font-weight="700" fill="#FFFFFF" fill-opacity="0.92">Names &amp; logo anonymized</text>
     </svg>`
   );
 
@@ -319,6 +357,7 @@ async function createAnonymizedBefore(srcPath, outPath) {
     .composite([
       { input: headerBlur, left: 0, top: 0 },
       { input: footerBlur, left: 0, top: 1260 },
+      { input: truckSliverBlur, left: 0, top: 880 },
       { input: overlaySvg, left: 0, top: 0 },
     ])
     .png()
@@ -336,7 +375,6 @@ async function roundedPhoneBuffer(screenPath, screenW, screenH, bezel = 10) {
       <rect width="${screenW}" height="${screenH}" rx="${innerR}" ry="${innerR}" fill="#fff"/>
     </svg>`
   );
-
   const borderSvg = Buffer.from(
     `<svg width="${screenW}" height="${screenH}" xmlns="http://www.w3.org/2000/svg">
       <rect x="0.5" y="0.5" width="${screenW - 1}" height="${screenH - 1}" rx="${innerR}" ry="${innerR}" fill="none" stroke="#181715" stroke-opacity="0.14" stroke-width="1"/>
@@ -376,7 +414,7 @@ function alabasterBg(W, H) {
     `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#F8F6F1"/>
+          <stop offset="0%" stop-color="#FAF9F6"/>
           <stop offset="100%" stop-color="#EFEAE0"/>
         </linearGradient>
       </defs>
@@ -391,17 +429,17 @@ function obsidianBg(W, H) {
     `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="ob" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1C1A17"/>
-          <stop offset="100%" stop-color="#100F0D"/>
+          <stop offset="0%" stop-color="#2B2520"/>
+          <stop offset="100%" stop-color="#14110F"/>
         </linearGradient>
         <radialGradient id="glow" cx="85%" cy="12%" r="55%">
-          <stop offset="0%" stop-color="#D96B27" stop-opacity="0.16"/>
-          <stop offset="100%" stop-color="#100F0D" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#E09158" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#14110F" stop-opacity="0"/>
         </radialGradient>
       </defs>
       <rect width="${W}" height="${H}" fill="url(#ob)"/>
       <rect width="${W}" height="${H}" fill="url(#glow)"/>
-      <rect x="24" y="24" width="${W - 48}" height="${H - 48}" rx="28" fill="none" stroke="#2E2B27" stroke-width="1.5"/>
+      <rect x="24" y="24" width="${W - 48}" height="${H - 48}" rx="28" fill="none" stroke="#3B332C" stroke-width="1.5"/>
     </svg>`
   );
 }
@@ -418,10 +456,13 @@ async function generateAll() {
   };
 
   try {
-    console.log("1. Anonymizing BEFORE reference screenshot...");
+    console.log("1. Generating circle-safe architectural EO STUDIO avatar (1080x1080)...");
+    await generateStudioAvatar(path.join(DIRS.brand, "eo-avatar-1080.png"));
+
+    console.log("2. Anonymizing BEFORE reference screenshot...");
     await createAnonymizedBefore(BEFORE_SRC, screens.beforeAnon);
 
-    console.log("2. Capturing 3 live Vercel trade demos at 390x844 (2x Retina)...");
+    console.log("3. Capturing 3 live Vercel trade demos (banner hidden, 390x844 @2x)...");
     await withChrome(async (port) => {
       for (const [key, url] of Object.entries(DEMO_URLS)) {
         console.log(`   - ${key}: ${url}`);
@@ -429,10 +470,10 @@ async function generateAll() {
       }
     });
 
-    console.log("3. Rendering 17 agency-grade Instagram PNG assets...");
+    console.log("4. Rendering 3 flagship IG carousels, 5 Stories & 4 Highlight covers...");
 
     // =========================================================
-    // POST 1 — BEFORE & AFTER (1080x1350, safe 1080x1080 center!)
+    // POST 1: BEFORE & AFTER (3 slides, 1080x1350, Anti-AI)
     // =========================================================
     {
       const W = 1080;
@@ -442,13 +483,11 @@ async function generateAll() {
 
       const overlay = Buffer.from(
         `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-          <!-- Safe 1080x1080 center starts at y=135, ends at y=1215 -->
-          <rect x="64" y="158" width="44" height="4" rx="2" fill="#181715"/>
-          <text x="64" y="188" font-family="${FONT}" font-size="16" font-weight="700" letter-spacing="2.4" fill="#6E665C">BEFORE &amp; AFTER  ·  MOBILE REDESIGN</text>
-          <text x="64" y="246" font-family="${FONT}" font-size="48" font-weight="800" fill="#181715">Why Trade Sites Lose</text>
-          <text x="64" y="302" font-family="${FONT}" font-size="48" font-weight="800" fill="#C94B2A">Calls on Mobile.</text>
+          <rect x="64" y="154" width="44" height="4" rx="2" fill="#2B2520"/>
+          <text x="64" y="186" font-family="${FONT}" font-size="16" font-weight="700" letter-spacing="2.4" fill="#6E665C">BEFORE &amp; AFTER  ·  MOBILE AUDIT</text>
+          <text x="64" y="248" font-family="${FONT}" font-size="48" font-weight="800" fill="#181715">Why Local Trade Sites</text>
+          <text x="64" y="304" font-family="${FONT}" font-size="48" font-weight="800" fill="#B86B35">Lose Calls on Mobile.</text>
 
-          <!-- Pills -->
           <rect x="128" y="338" width="276" height="40" rx="20" fill="#FDECEB" stroke="#EABCB8" stroke-width="1.2"/>
           <circle cx="158" cy="358" r="5" fill="#C93B2B"/>
           <text x="275" y="364" text-anchor="middle" font-family="${FONT}" font-size="15" font-weight="700" fill="#9E2A1E">BEFORE  ·  Cluttered</text>
@@ -457,14 +496,12 @@ async function generateAll() {
           <circle cx="706" cy="358" r="5" fill="#177A52"/>
           <text x="822" y="364" text-anchor="middle" font-family="${FONT}" font-size="15" font-weight="700" fill="#115C3E">AFTER  ·  1-Tap Call</text>
 
-          <!-- Arrow badge -->
-          <circle cx="540" cy="790" r="34" fill="#181715"/>
-          <path d="M527 790 L551 790 M543 780 L553 790 L543 800" fill="none" stroke="#F8F6F1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="540" cy="790" r="34" fill="#2B2520"/>
+          <path d="M527 790 L551 790 M543 780 L553 790 L543 800" fill="none" stroke="#FAF9F6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- Footer strip inside 1080x1350 -->
           <line x1="64" y1="1244" x2="1016" y2="1244" stroke="#DFD9CE" stroke-width="1.2"/>
-          <text x="64" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#181715">EMEKA OKOLI STUDIO</text>
-          <text x="1016" y="1288" text-anchor="end" font-family="${FONT}" font-size="18" font-weight="700" fill="#6E665C">SWIPE FOR BREAKDOWN  →</text>
+          <text x="64" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#2B2520">EMEKA OKOLI STUDIO</text>
+          <text x="1016" y="1288" text-anchor="end" font-family="${FONT}" font-size="18" font-weight="700" fill="#6E665C">${HANDLE}</text>
         </svg>`
       );
 
@@ -479,42 +516,38 @@ async function generateAll() {
 
       const slide2 = Buffer.from(
         `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-          <rect x="64" y="112" width="44" height="4" rx="2" fill="#181715"/>
-          <text x="64" y="146" font-family="${FONT}" font-size="16" font-weight="700" letter-spacing="2.4" fill="#6E665C">THE 3-SECOND MOBILE FIX</text>
-          <text x="64" y="216" font-family="${FONT}" font-size="52" font-weight="800" fill="#181715">Homeowners pick the</text>
-          <text x="64" y="276" font-family="${FONT}" font-size="52" font-weight="800" fill="#181715">first shop that works.</text>
+          <rect x="64" y="112" width="44" height="4" rx="2" fill="#2B2520"/>
+          <text x="64" y="146" font-family="${FONT}" font-size="16" font-weight="700" letter-spacing="2.4" fill="#6E665C">WHAT ACTUALLY FIXES IT</text>
+          <text x="64" y="216" font-family="${FONT}" font-size="52" font-weight="800" fill="#181715">Homeowners call the</text>
+          <text x="64" y="276" font-family="${FONT}" font-size="52" font-weight="800" fill="#181715">first page that works.</text>
 
-          <!-- Card 1 -->
           <rect x="64" y="346" width="952" height="200" rx="24" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="1.5"/>
-          <rect x="104" y="388" width="66" height="66" rx="18" fill="#181715"/>
-          <text x="137" y="431" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="800" fill="#F8F6F1">01</text>
-          <text x="200" y="418" font-family="${FONT}" font-size="30" font-weight="800" fill="#181715">1-Tap Call Bar in the Thumb Zone</text>
+          <rect x="104" y="388" width="66" height="66" rx="18" fill="#2B2520"/>
+          <text x="137" y="431" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="800" fill="#FAF9F6">01</text>
+          <text x="200" y="418" font-family="${FONT}" font-size="30" font-weight="800" fill="#181715">1-Tap Call Bar Where the Thumb Lands</text>
           <text x="200" y="462" font-family="${FONT}" font-size="23" fill="#5A534B">No pinching, zooming, or plain-text numbers.</text>
-          <text x="200" y="498" font-family="${FONT}" font-size="23" fill="#5A534B">Emergency callers dial in one tap from Google Maps.</text>
+          <text x="200" y="498" font-family="${FONT}" font-size="23" fill="#5A534B">Callers dial straight from Google Maps in one tap.</text>
 
-          <!-- Card 2 -->
           <rect x="64" y="576" width="952" height="200" rx="24" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="1.5"/>
           <rect x="104" y="618" width="66" height="66" rx="18" fill="#177A52"/>
           <text x="137" y="661" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="800" fill="#FFFFFF">02</text>
-          <text x="200" y="648" font-family="${FONT}" font-size="30" font-weight="800" fill="#181715">Google Reviews &amp; License Up Front</text>
-          <text x="200" y="692" font-family="${FONT}" font-size="23" fill="#5A534B">Your 5-star reputation, years in business, and</text>
-          <text x="200" y="728" font-family="${FONT}" font-size="23" fill="#5A534B">license number earn trust before they scroll.</text>
+          <text x="200" y="648" font-family="${FONT}" font-size="30" font-weight="800" fill="#181715">Reviews &amp; License Above the Fold</text>
+          <text x="200" y="692" font-family="${FONT}" font-size="23" fill="#5A534B">Your years on the job, local reviews, and license</text>
+          <text x="200" y="728" font-family="${FONT}" font-size="23" fill="#5A534B">number show up before they even scroll.</text>
 
-          <!-- Card 3 -->
           <rect x="64" y="806" width="952" height="200" rx="24" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="1.5"/>
-          <rect x="104" y="848" width="66" height="66" rx="18" fill="#C94B2A"/>
+          <rect x="104" y="848" width="66" height="66" rx="18" fill="#B86B35"/>
           <text x="137" y="891" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="800" fill="#FFFFFF">03</text>
-          <text x="200" y="878" font-family="${FONT}" font-size="30" font-weight="800" fill="#181715">Instant Mobile Quote Form</text>
-          <text x="200" y="922" font-family="${FONT}" font-size="23" fill="#5A534B">Fast-loading pages with zero popup spam and</text>
-          <text x="200" y="958" font-family="${FONT}" font-size="23" fill="#5A534B">quote requests sent straight to your inbox.</text>
+          <text x="200" y="878" font-family="${FONT}" font-size="30" font-weight="800" fill="#181715">Simple Mobile Quote Form</text>
+          <text x="200" y="922" font-family="${FONT}" font-size="23" fill="#5A534B">No coupon popups blocking the screen. Quote</text>
+          <text x="200" y="958" font-family="${FONT}" font-size="23" fill="#5A534B">requests land straight in your regular email.</text>
 
-          <!-- CTA bar -->
-          <rect x="64" y="1062" width="952" height="128" rx="24" fill="#181715"/>
-          <text x="112" y="1116" font-family="${FONT}" font-size="29" font-weight="800" fill="#F8F6F1">Free live preview first — $0 upfront</text>
-          <text x="112" y="1156" font-family="${FONT}" font-size="22" fill="#C9C2B8">$450 flat to launch in 48 hrs · $49/mo hosting &amp; edits</text>
+          <rect x="64" y="1062" width="952" height="128" rx="24" fill="#2B2520"/>
+          <text x="112" y="1116" font-family="${FONT}" font-size="29" font-weight="800" fill="#FAF9F6">See a live mockup before you pay</text>
+          <text x="112" y="1156" font-family="${FONT}" font-size="22" fill="#DFD7CE">$450 flat setup + $49/mo hosting &amp; email edits</text>
 
-          <text x="64" y="1282" font-family="${FONT}" font-size="19" font-weight="700" fill="#181715">DM &quot;PREVIEW&quot; OR TAP LINK IN BIO</text>
-          <text x="1016" y="1282" text-anchor="end" font-family="${FONT}" font-size="18" fill="#6E665C">@okoli.emeka11</text>
+          <text x="64" y="1282" font-family="${FONT}" font-size="19" font-weight="700" fill="#2B2520">EMEKA OKOLI STUDIO</text>
+          <text x="1016" y="1282" text-anchor="end" font-family="${FONT}" font-size="18" fill="#6E665C">${HANDLE}</text>
         </svg>`
       );
 
@@ -522,10 +555,41 @@ async function generateAll() {
         .composite([{ input: slide2, left: 0, top: 0 }])
         .png({ compressionLevel: 8 })
         .toFile(path.join(DIRS.post1, "slide-2-breakdown.png"));
+
+      const slide3 = Buffer.from(
+        `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+          <rect x="76" y="218" width="52" height="4" rx="2" fill="#E09158"/>
+          <text x="76" y="260" font-family="${FONT}" font-size="18" font-weight="700" letter-spacing="2.8" fill="#C8BEB3">SOLO BUILDER  ·  OVER EMAIL</text>
+
+          <text x="76" y="382" font-family="${FONT}" font-size="60" font-weight="800" fill="#FAF9F6">Want to see how</text>
+          <text x="76" y="458" font-family="${FONT}" font-size="60" font-weight="800" fill="#E09158">yours would look</text>
+          <text x="76" y="534" font-family="${FONT}" font-size="60" font-weight="800" fill="#FAF9F6">on a phone?</text>
+
+          <text x="76" y="622" font-family="${FONT}" font-size="27" fill="#DFD7CE">I work solo with no office rent or sales reps.</text>
+          <text x="76" y="664" font-family="${FONT}" font-size="27" fill="#DFD7CE">Send your link and I will build a working mockup</text>
+          <text x="76" y="706" font-family="${FONT}" font-size="27" fill="#DFD7CE">first. Only pay if you want to put it live.</text>
+
+          <rect x="76" y="792" width="928" height="196" rx="28" fill="#E09158"/>
+          <text x="540" y="870" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="700" fill="#2B2520">COMMENT</text>
+          <text x="540" y="948" text-anchor="middle" font-family="${FONT}" font-size="68" font-weight="800" letter-spacing="4" fill="#181715">&quot;PREVIEW&quot;</text>
+
+          <text x="540" y="1062" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="600" fill="#FAF9F6">Or visit emeka-studio.vercel.app</text>
+          <text x="540" y="1110" text-anchor="middle" font-family="${FONT}" font-size="22" fill="#C8BEB3">$450 flat setup + $49/mo hosting &amp; edits · Cancel anytime</text>
+
+          <line x1="76" y1="1244" x2="1004" y2="1244" stroke="#3B332C" stroke-width="1.2"/>
+          <text x="76" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#FAF9F6">EMEKA OKOLI STUDIO</text>
+          <text x="1004" y="1288" text-anchor="end" font-family="${FONT}" font-size="18" fill="#C8BEB3">${HANDLE}</text>
+        </svg>`
+      );
+
+      await sharp(obsidianBg(W, H))
+        .composite([{ input: slide3, left: 0, top: 0 }])
+        .png({ compressionLevel: 8 })
+        .toFile(path.join(DIRS.post1, "slide-3-cta.png"));
     }
 
     // =========================================================
-    // POST 2 — 3 LIVE TRADE DEMOS IN PHONE FRAMES (1080x1350)
+    // POST 2: 3 LIVE TRADE DEMOS (4 slides, 1080x1350, No-Banner)
     // =========================================================
     {
       const W = 1080;
@@ -536,14 +600,14 @@ async function generateAll() {
 
       const coverOverlay = Buffer.from(
         `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-          <rect x="64" y="154" width="44" height="4" rx="2" fill="#D96B27"/>
-          <text x="64" y="186" font-family="${FONT}" font-size="16" font-weight="700" letter-spacing="2.4" fill="#B8AFA3">LIVE PORTFOLIO  ·  PLUMBING · ROOFING · HVAC</text>
-          <text x="64" y="250" font-family="${FONT}" font-size="48" font-weight="800" fill="#F8F6F1">3 Trade Websites Built</text>
-          <text x="64" y="306" font-family="${FONT}" font-size="48" font-weight="800" fill="#F09A5E">to Make Phones Ring.</text>
+          <rect x="64" y="154" width="44" height="4" rx="2" fill="#E09158"/>
+          <text x="64" y="186" font-family="${FONT}" font-size="16" font-weight="700" letter-spacing="2.4" fill="#C8BEB3">LIVE DEMOS  ·  PLUMBING · ROOFING · HVAC</text>
+          <text x="64" y="250" font-family="${FONT}" font-size="48" font-weight="800" fill="#FAF9F6">3 Trade Websites Built</text>
+          <text x="64" y="306" font-family="${FONT}" font-size="48" font-weight="800" fill="#E09158">for Real Phone Calls.</text>
 
-          <line x1="64" y1="1244" x2="1016" y2="1244" stroke="#2E2B27" stroke-width="1.2"/>
-          <text x="64" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#F8F6F1">EMEKA OKOLI STUDIO</text>
-          <text x="1016" y="1288" text-anchor="end" font-family="${FONT}" font-size="18" font-weight="700" fill="#F09A5E">SWIPE TO INSPECT ALL 3  →</text>
+          <line x1="64" y1="1244" x2="1016" y2="1244" stroke="#3B332C" stroke-width="1.2"/>
+          <text x="64" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#FAF9F6">EMEKA OKOLI STUDIO</text>
+          <text x="1016" y="1288" text-anchor="end" font-family="${FONT}" font-size="18" font-weight="700" fill="#E09158">${HANDLE}</text>
         </svg>`
       );
 
@@ -565,13 +629,13 @@ async function generateAll() {
           pillBg: "#E3F2F3",
           pillFg: "#144F54",
           title: "Red River Plumbing",
-          subtitle: "Emergency-ready layout built for fast calls.",
+          subtitle: "Built for urgent leak and drain calls.",
           bullets: [
             ["Sticky 1-tap Call & Book", "bar right in the thumb zone"],
-            ["Upfront service & guarantee", "trust cards before you scroll"],
-            ["Zero clutter, instant load", "on mobile cellular networks"],
+            ["Reviews and guarantees", "visible before scrolling"],
+            ["Clean fast load speed", "on cellular connections"],
           ],
-          footerRight: "NEXT: ROOFING  →",
+          footerRight: "NEXT: ROOFING  >",
         },
         {
           file: "slide-3-roofing.png",
@@ -580,40 +644,39 @@ async function generateAll() {
           pillBg: "#F9ECE3",
           pillFg: "#A3451C",
           title: "Front Range Roofing",
-          subtitle: "Built to convert storm-damaged homeowners.",
+          subtitle: "Clear layout for storm inspection leads.",
           bullets: [
-            ["Interactive free roof", "inspection estimator flow"],
-            ["Clean service-area map &", "project proof sections"],
-            ["High-contrast typography", "built for bright sunlight"],
+            ["Simple roof inspection", "request right above the fold"],
+            ["Service area and past", "project photos up front"],
+            ["High-contrast text", "readable outdoors in daylight"],
           ],
-          footerRight: "NEXT: HVAC  →",
+          footerRight: "NEXT: HVAC  >",
         },
         {
           file: "slide-4-hvac.png",
           screen: screens.hvac,
           pill: "HVAC  ·  PHOENIX, AZ DEMO",
           pillBg: "#ECEAE6",
-          pillFg: "#181715",
+          pillFg: "#2B2520",
           title: "Summit Air & Heating",
-          subtitle: "24/7 dispatch vibe without agency bloat.",
+          subtitle: "Made for 24/7 AC repair calls.",
           bullets: [
-            ["Same-Day AC booking CTA", "visible right above the fold"],
-            ["Thumb-zone Call Now &", "Book AC sticky bottom bar"],
-            ["QA-tested across iPhone,", "tablet & desktop screens"],
+            ["Same-day booking button", "visible on first load"],
+            ["Thumb-zone Call Now", "sticky bottom bar"],
+            ["Tested cleanly across", "iPhone, tablet & desktop"],
           ],
-          footerRight: "TRY ALL 3  ·  LINK IN BIO",
+          footerRight: "ALL 3 LIVE IN BIO",
         },
       ];
 
       for (const spec of singleDemoSpecs) {
         const phone = await roundedPhoneBuffer(spec.screen, 412, 892, 10);
-        const bg = alabasterBg(W, H);
         const cardsSvg = spec.bullets
           .map((pair, idx) => {
             const y = 392 + idx * 158;
             return `
             <rect x="64" y="${y}" width="438" height="136" rx="22" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="1.5"/>
-            <text x="96" y="${y + 42}" font-family="${FONT}" font-size="14" font-weight="800" letter-spacing="1.5" fill="#177A52">✓  BUILT IN</text>
+            <text x="96" y="${y + 42}" font-family="${FONT}" font-size="14" font-weight="800" letter-spacing="1.5" fill="#177A52">INCLUDED</text>
             <text x="96" y="${y + 78}" font-family="${FONT}" font-size="22" font-weight="700" fill="#181715">${xmlEscape(pair[0])}</text>
             <text x="96" y="${y + 108}" font-family="${FONT}" font-size="21" font-weight="500" fill="#5A534B">${xmlEscape(pair[1])}</text>`;
           })
@@ -628,19 +691,17 @@ async function generateAll() {
 
             ${cardsSvg}
 
-            <!-- Offer chip -->
-            <rect x="64" y="886" width="438" height="136" rx="22" fill="#181715"/>
-            <text x="96" y="942" font-family="${FONT}" font-size="26" font-weight="800" fill="#F8F6F1">Free Preview First</text>
-            <text x="96" y="982" font-family="${FONT}" font-size="20" fill="#C9C2B8">$450 flat · Live in 48 hours</text>
+            <rect x="64" y="886" width="438" height="136" rx="22" fill="#2B2520"/>
+            <text x="96" y="942" font-family="${FONT}" font-size="25" font-weight="800" fill="#FAF9F6">Live Mockup First</text>
+            <text x="96" y="982" font-family="${FONT}" font-size="19" fill="#DFD7CE">$450 flat + $49/mo · 48 hrs</text>
 
             <line x1="64" y1="1244" x2="1016" y2="1244" stroke="#DFD9CE" stroke-width="1.2"/>
-            <text x="64" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#181715">emeka-studio.vercel.app</text>
-            <text x="1016" y="1288" text-anchor="end" font-family="${FONT}" font-size="18" font-weight="700" fill="#181715">${xmlEscape(spec.footerRight)}</text>
+            <text x="64" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#2B2520">emeka-studio.vercel.app</text>
+            <text x="1016" y="1288" text-anchor="end" font-family="${FONT}" font-size="18" font-weight="700" fill="#2B2520">${xmlEscape(spec.footerRight)}</text>
           </svg>`
         );
 
-        // Wrap slightly long bullets cleanly by shrinking font? Keep crisp! Check visually.
-        await sharp(bg)
+        await sharp(alabasterBg(W, H))
           .composite([
             { input: textOverlay, left: 0, top: 0 },
             { input: phone, left: 536, top: 274 },
@@ -651,7 +712,7 @@ async function generateAll() {
     }
 
     // =========================================================
-    // POST 3 — ZERO-RISK OFFER / HOW IT WORKS (1080x1350)
+    // POST 3: HOW IT WORKS & TRANSPARENT PRICING (3 slides, 1080x1350)
     // =========================================================
     {
       const W = 1080;
@@ -659,21 +720,23 @@ async function generateAll() {
 
       const s1 = Buffer.from(
         `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-          <rect x="76" y="250" width="52" height="4" rx="2" fill="#F09A5E"/>
-          <text x="76" y="294" font-family="${FONT}" font-size="18" font-weight="700" letter-spacing="2.8" fill="#B8AFA3">FOR PLUMBERS · ROOFERS · HVAC PROS</text>
+          <rect x="76" y="250" width="52" height="4" rx="2" fill="#E09158"/>
+          <text x="76" y="294" font-family="${FONT}" font-size="18" font-weight="700" letter-spacing="2.8" fill="#C8BEB3">FOR PLUMBERS · ROOFERS · HVAC SHOPS</text>
 
-          <text x="76" y="420" font-family="${FONT}" font-size="68" font-weight="800" fill="#F8F6F1">Stop paying</text>
-          <text x="76" y="502" font-family="${FONT}" font-size="68" font-weight="800" fill="#F8F6F1">agencies</text>
-          <text x="76" y="584" font-family="${FONT}" font-size="68" font-weight="800" fill="#F09A5E">$3,000+</text>
-          <text x="76" y="666" font-family="${FONT}" font-size="68" font-weight="800" fill="#F8F6F1">before seeing</text>
-          <text x="76" y="748" font-family="${FONT}" font-size="68" font-weight="800" fill="#F8F6F1">a single page.</text>
+          <text x="76" y="420" font-family="${FONT}" font-size="64" font-weight="800" fill="#FAF9F6">See your new</text>
+          <text x="76" y="498" font-family="${FONT}" font-size="64" font-weight="800" fill="#FAF9F6">mobile website</text>
+          <text x="76" y="576" font-family="${FONT}" font-size="64" font-weight="800" fill="#E09158">before paying</text>
+          <text x="76" y="654" font-family="${FONT}" font-size="64" font-weight="800" fill="#FAF9F6">a single dime.</text>
 
-          <rect x="76" y="838" width="440" height="72" rx="36" fill="#F8F6F1"/>
-          <text x="296" y="883" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="800" fill="#181715">See the zero-risk way  →</text>
+          <text x="76" y="742" font-family="${FONT}" font-size="27" fill="#DFD7CE">Why pay $3,000+ upfront to an agency</text>
+          <text x="76" y="782" font-family="${FONT}" font-size="27" fill="#DFD7CE">before you even know what you are getting?</text>
 
-          <line x1="76" y1="1244" x2="1004" y2="1244" stroke="#2E2B27" stroke-width="1.2"/>
-          <text x="76" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#F8F6F1">EMEKA OKOLI STUDIO</text>
-          <text x="1004" y="1288" text-anchor="end" font-family="${FONT}" font-size="18" fill="#B8AFA3">@okoli.emeka11</text>
+          <rect x="76" y="858" width="440" height="72" rx="36" fill="#FAF9F6"/>
+          <text x="296" y="903" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="800" fill="#2B2520">See how it works  &gt;</text>
+
+          <line x1="76" y1="1244" x2="1004" y2="1244" stroke="#3B332C" stroke-width="1.2"/>
+          <text x="76" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#FAF9F6">EMEKA OKOLI STUDIO</text>
+          <text x="1004" y="1288" text-anchor="end" font-family="${FONT}" font-size="18" fill="#C8BEB3">${HANDLE}</text>
         </svg>`
       );
 
@@ -684,33 +747,30 @@ async function generateAll() {
 
       const s2 = Buffer.from(
         `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-          <rect x="64" y="118" width="44" height="4" rx="2" fill="#181715"/>
-          <text x="64" y="152" font-family="${FONT}" font-size="16" font-weight="700" letter-spacing="2.4" fill="#6E665C">HOW IT WORKS  ·  ZERO CALLS NEEDED</text>
-          <text x="64" y="226" font-family="${FONT}" font-size="54" font-weight="800" fill="#181715">Simple, fast &amp; $0 risk.</text>
+          <rect x="64" y="118" width="44" height="4" rx="2" fill="#2B2520"/>
+          <text x="64" y="152" font-family="${FONT}" font-size="16" font-weight="700" letter-spacing="2.4" fill="#6E665C">HOW IT WORKS  ·  ALL OVER EMAIL</text>
+          <text x="64" y="226" font-family="${FONT}" font-size="54" font-weight="800" fill="#181715">3 simple steps.</text>
 
-          <!-- Step 1 -->
           <rect x="64" y="294" width="952" height="232" rx="26" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="1.5"/>
-          <text x="106" y="362" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2" fill="#177A52">STEP 01  ·  $0 UPFRONT</text>
-          <text x="106" y="422" font-family="${FONT}" font-size="38" font-weight="800" fill="#181715">Get a Free Live Preview</text>
-          <text x="106" y="472" font-family="${FONT}" font-size="24" fill="#5A534B">Open your custom mobile redesign right on your phone</text>
-          <text x="106" y="502" font-family="${FONT}" font-size="24" fill="#5A534B">before paying a single dime. Don’t love it? Walk away.</text>
+          <text x="106" y="362" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2" fill="#177A52">STEP 01  ·  PREVIEW FIRST</text>
+          <text x="106" y="422" font-family="${FONT}" font-size="38" font-weight="800" fill="#181715">Inspect a Live Mockup</text>
+          <text x="106" y="472" font-family="${FONT}" font-size="24" fill="#5A534B">Open a working mobile redesign on your own phone</text>
+          <text x="106" y="502" font-family="${FONT}" font-size="24" fill="#5A534B">before paying anything. Not for you? Walk away.</text>
 
-          <!-- Step 2 -->
           <rect x="64" y="556" width="952" height="232" rx="26" fill="#FFFFFF" stroke="#E4DFD5" stroke-width="1.5"/>
-          <text x="106" y="624" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2" fill="#C94B2A">STEP 02  ·  100% ASYNC</text>
-          <text x="106" y="684" font-family="${FONT}" font-size="38" font-weight="800" fill="#181715">Tweak Anything Over Email</text>
-          <text x="106" y="734" font-family="${FONT}" font-size="24" fill="#5A534B">No forced sales calls or Zoom meetings between jobs.</text>
-          <text x="106" y="764" font-family="${FONT}" font-size="24" fill="#5A534B">Reply with truck photos or wording and I update it fast.</text>
+          <text x="106" y="624" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2" fill="#B86B35">STEP 02  ·  NO PHONE CALLS</text>
+          <text x="106" y="684" font-family="${FONT}" font-size="38" font-weight="800" fill="#181715">Send Tweaks Over Email</text>
+          <text x="106" y="734" font-family="${FONT}" font-size="24" fill="#5A534B">No forced Zoom meetings between jobs. Reply with</text>
+          <text x="106" y="764" font-family="${FONT}" font-size="24" fill="#5A534B">new wording or truck photos and I update it fast.</text>
 
-          <!-- Step 3 -->
-          <rect x="64" y="818" width="952" height="232" rx="26" fill="#181715"/>
-          <text x="106" y="886" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2" fill="#F09A5E">STEP 03  ·  48 HOURS</text>
-          <text x="106" y="946" font-family="${FONT}" font-size="38" font-weight="800" fill="#F8F6F1">Launch on Your Domain</text>
-          <text x="106" y="996" font-family="${FONT}" font-size="24" fill="#CFC8BE">You keep 100% ownership of your domain. We point</text>
-          <text x="106" y="1026" font-family="${FONT}" font-size="24" fill="#CFC8BE">two DNS records and your new site goes live.</text>
+          <rect x="64" y="818" width="952" height="232" rx="26" fill="#2B2520"/>
+          <text x="106" y="886" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2" fill="#E09158">STEP 03  ·  48 HOURS</text>
+          <text x="106" y="946" font-family="${FONT}" font-size="38" font-weight="800" fill="#FAF9F6">Go Live on Your Domain</text>
+          <text x="106" y="996" font-family="${FONT}" font-size="24" fill="#DFD7CE">Your domain stays in your own registrar account.</text>
+          <text x="106" y="1026" font-family="${FONT}" font-size="24" fill="#DFD7CE">We point two DNS records and you are live.</text>
 
-          <text x="64" y="1282" font-family="${FONT}" font-size="19" font-weight="700" fill="#181715">EMEKA OKOLI STUDIO</text>
-          <text x="1016" y="1282" text-anchor="end" font-family="${FONT}" font-size="18" font-weight="700" fill="#6E665C">SWIPE FOR PRICING  →</text>
+          <text x="64" y="1282" font-family="${FONT}" font-size="19" font-weight="700" fill="#2B2520">EMEKA OKOLI STUDIO</text>
+          <text x="1016" y="1282" text-anchor="end" font-family="${FONT}" font-size="18" font-weight="700" fill="#6E665C">${HANDLE}</text>
         </svg>`
       );
 
@@ -721,30 +781,30 @@ async function generateAll() {
 
       const s3 = Buffer.from(
         `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-          <rect x="64" y="118" width="44" height="4" rx="2" fill="#F09A5E"/>
-          <text x="64" y="152" font-family="${FONT}" font-size="16" font-weight="700" letter-spacing="2.4" fill="#B8AFA3">TRANSPARENT PRICING  ·  NO HIDDEN FEES</text>
-          <text x="64" y="230" font-family="${FONT}" font-size="56" font-weight="800" fill="#F8F6F1">One clear price.</text>
+          <rect x="64" y="118" width="44" height="4" rx="2" fill="#E09158"/>
+          <text x="64" y="152" font-family="${FONT}" font-size="16" font-weight="700" letter-spacing="2.4" fill="#C8BEB3">PLAIN PRICING  ·  NO CATCH</text>
+          <text x="64" y="230" font-family="${FONT}" font-size="56" font-weight="800" fill="#FAF9F6">Why it is only $450.</text>
 
-          <!-- Pricing card -->
-          <rect x="64" y="294" width="952" height="624" rx="30" fill="#F8F6F1"/>
-          <text x="116" y="388" font-family="${FONT}" font-size="20" font-weight="800" letter-spacing="1.6" fill="#6E665C">COMPLETE MOBILE REDESIGN</text>
-          <text x="116" y="502" font-family="${FONT}" font-size="96" font-weight="800" fill="#181715">$450</text>
-          <text x="372" y="492" font-family="${FONT}" font-size="30" font-weight="700" fill="#6E665C">flat setup</text>
-          <text x="116" y="556" font-family="${FONT}" font-size="28" font-weight="700" fill="#177A52">+ $49 / month hosting &amp; unlimited edits</text>
-          <line x1="116" y1="598" x2="964" y2="598" stroke="#DFD9CE" stroke-width="1.5"/>
+          <rect x="64" y="294" width="952" height="634" rx="30" fill="#FAF9F6"/>
+          <text x="116" y="380" font-family="${FONT}" font-size="19" font-weight="800" letter-spacing="1.6" fill="#6E665C">COMPLETE MOBILE REDESIGN</text>
+          <text x="116" y="492" font-family="${FONT}" font-size="96" font-weight="800" fill="#2B2520">$450</text>
+          <text x="372" y="482" font-family="${FONT}" font-size="30" font-weight="700" fill="#6E665C">flat setup</text>
+          <text x="116" y="544" font-family="${FONT}" font-size="27" font-weight="700" fill="#177A52">+ $49 / month hosting &amp; small email edits</text>
+          <line x1="116" y1="584" x2="964" y2="584" stroke="#DFD9CE" stroke-width="1.5"/>
 
-          <text x="116" y="660" font-family="${FONT}" font-size="26" font-weight="600" fill="#181715">✓   Custom mobile-first design (no cheap template)</text>
-          <text x="116" y="718" font-family="${FONT}" font-size="26" font-weight="600" fill="#181715">✓   1-tap click-to-call bar &amp; live quote form</text>
-          <text x="116" y="776" font-family="${FONT}" font-size="26" font-weight="600" fill="#181715">✓   100% ownership of your domain — cancel anytime</text>
-          <text x="116" y="834" font-family="${FONT}" font-size="26" font-weight="600" fill="#181715">✓   Free preview first — only pay if you love it</text>
+          <text x="116" y="644" font-family="${FONT}" font-size="24" font-weight="600" fill="#181715">I work solo with no office rent or sales team, and earn</text>
+          <text x="116" y="680" font-family="${FONT}" font-size="24" font-weight="600" fill="#181715">steady income from the $49/mo plan once you are live.</text>
 
-          <!-- CTA pill -->
-          <rect x="64" y="968" width="952" height="148" rx="26" fill="#D96B27"/>
-          <text x="540" y="1032" text-anchor="middle" font-family="${FONT}" font-size="34" font-weight="800" fill="#FFFFFF">DM &quot;PREVIEW&quot; to get yours free</text>
-          <text x="540" y="1078" text-anchor="middle" font-family="${FONT}" font-size="23" font-weight="600" fill="#FFF3E9">Or tap the link in my bio: emeka-studio.vercel.app</text>
+          <text x="116" y="748" font-family="${FONT}" font-size="24" font-weight="700" fill="#2B2520">1. Custom mobile design built around your trade</text>
+          <text x="116" y="798" font-family="${FONT}" font-size="24" font-weight="700" fill="#2B2520">2. 1-tap call bar and quote form straight to email</text>
+          <text x="116" y="848" font-family="${FONT}" font-size="24" font-weight="700" fill="#2B2520">3. You keep your domain. Cancel hosting anytime.</text>
 
-          <text x="64" y="1282" font-family="${FONT}" font-size="19" font-weight="700" fill="#F8F6F1">EMEKA OKOLI STUDIO</text>
-          <text x="1016" y="1282" text-anchor="end" font-family="${FONT}" font-size="18" fill="#B8AFA3">@okoli.emeka11</text>
+          <rect x="64" y="968" width="952" height="148" rx="26" fill="#E09158"/>
+          <text x="540" y="1032" text-anchor="middle" font-family="${FONT}" font-size="34" font-weight="800" fill="#181715">Comment &quot;PREVIEW&quot; for yours</text>
+          <text x="540" y="1078" text-anchor="middle" font-family="${FONT}" font-size="23" font-weight="600" fill="#2B2520">Or visit emeka-studio.vercel.app</text>
+
+          <text x="64" y="1282" font-family="${FONT}" font-size="19" font-weight="700" fill="#FAF9F6">EMEKA OKOLI STUDIO</text>
+          <text x="1016" y="1282" text-anchor="end" font-family="${FONT}" font-size="18" fill="#C8BEB3">${HANDLE}</text>
         </svg>`
       );
 
@@ -755,7 +815,7 @@ async function generateAll() {
     }
 
     // =========================================================
-    // 5 STORY HIGHLIGHT SLIDES (1080x1920, bottom 280px clear for Link Sticker!)
+    // 5 STORY HIGHLIGHT SLIDES (1080x1920, bottom clear for Link Sticker)
     // =========================================================
     {
       const W = 1080;
@@ -768,7 +828,7 @@ async function generateAll() {
           eyebrow: "LIVE DEMO 01 / 03  ·  PLUMBING",
           headline: "Built for urgent",
           accent: "plumbing calls.",
-          sub: "1-tap call bar · Clear guarantees · Fast load",
+          sub: "1-tap call bar · Reviews up front · Fast load",
           bg: "obsidian",
         },
         {
@@ -777,7 +837,7 @@ async function generateAll() {
           eyebrow: "LIVE DEMO 02 / 03  ·  ROOFING",
           headline: "Built for storm",
           accent: "inspection leads.",
-          sub: "Interactive quote flow · Clean proof · Mobile-first",
+          sub: "Clear quote flow · Project proof · Mobile-first",
           bg: "alabaster",
         },
         {
@@ -786,7 +846,7 @@ async function generateAll() {
           eyebrow: "LIVE DEMO 03 / 03  ·  HVAC",
           headline: "Built for 24/7",
           accent: "AC dispatch.",
-          sub: "Thumb-zone buttons · Same-day booking · Zero clutter",
+          sub: "Thumb-zone buttons · Fast booking · Clean layout",
           bg: "obsidian",
         },
       ];
@@ -796,13 +856,11 @@ async function generateAll() {
         const phone = await roundedPhoneBuffer(sd.screen, 488, 1056, 11);
         const ov = Buffer.from(
           `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-            <text x="540" y="218" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2.8" fill="${dark ? "#F09A5E" : "#C94B2A"}">${xmlEscape(sd.eyebrow)}</text>
-            <text x="540" y="294" text-anchor="middle" font-family="${FONT}" font-size="56" font-weight="800" fill="${dark ? "#F8F6F1" : "#181715"}">${xmlEscape(sd.headline)}</text>
-            <text x="540" y="358" text-anchor="middle" font-family="${FONT}" font-size="56" font-weight="800" fill="${dark ? "#F09A5E" : "#144F54"}">${xmlEscape(sd.accent)}</text>
-            <text x="540" y="410" text-anchor="middle" font-family="${FONT}" font-size="22" font-weight="600" fill="${dark ? "#C9C2B8" : "#5A534B"}">${xmlEscape(sd.sub)}</text>
-
-            <!-- Subtle safe-zone cue for IG Link Sticker (bottom y=1600..1800 left clean) -->
-            <text x="540" y="1592" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="700" letter-spacing="2" fill="${dark ? "#9D958A" : "#7A736A"}">TAP BELOW TO TEST IT LIVE  ↓</text>
+            <text x="540" y="218" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2.8" fill="${dark ? "#E09158" : "#B86B35"}">${xmlEscape(sd.eyebrow)}</text>
+            <text x="540" y="294" text-anchor="middle" font-family="${FONT}" font-size="56" font-weight="800" fill="${dark ? "#FAF9F6" : "#181715"}">${xmlEscape(sd.headline)}</text>
+            <text x="540" y="358" text-anchor="middle" font-family="${FONT}" font-size="56" font-weight="800" fill="${dark ? "#E09158" : "#144F54"}">${xmlEscape(sd.accent)}</text>
+            <text x="540" y="410" text-anchor="middle" font-family="${FONT}" font-size="22" font-weight="600" fill="${dark ? "#DFD7CE" : "#5A534B"}">${xmlEscape(sd.sub)}</text>
+            <text x="540" y="1592" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="700" letter-spacing="2" fill="${dark ? "#C8BEB3" : "#7A736A"}">TAP BELOW TO TEST IT LIVE</text>
           </svg>`
         );
 
@@ -815,15 +873,15 @@ async function generateAll() {
           .toFile(path.join(DIRS.stories, sd.file));
       }
 
-      // Story 4 — Before/After (anonymized!)
+      // Story 4: Before/After (anonymized)
       {
         const pBefore = await roundedPhoneBuffer(screens.beforeAnon, 396, 856, 9);
         const pAfter = await roundedPhoneBuffer(screens.hvac, 396, 856, 9);
         const ov = Buffer.from(
           `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-            <text x="540" y="220" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2.8" fill="#C94B2A">BEFORE &amp; AFTER  ·  390×844</text>
+            <text x="540" y="220" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2.8" fill="#B86B35">BEFORE &amp; AFTER  ·  MOBILE</text>
             <text x="540" y="298" text-anchor="middle" font-family="${FONT}" font-size="54" font-weight="800" fill="#181715">Same trade.</text>
-            <text x="540" y="362" text-anchor="middle" font-family="${FONT}" font-size="54" font-weight="800" fill="#177A52">Way more calls.</text>
+            <text x="540" y="362" text-anchor="middle" font-family="${FONT}" font-size="54" font-weight="800" fill="#177A52">Way clearer on phones.</text>
 
             <rect x="136" y="424" width="260" height="44" rx="22" fill="#FDECEB" stroke="#EABCB8" stroke-width="1.2"/>
             <text x="266" y="453" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" fill="#9E2A1E">BEFORE</text>
@@ -831,11 +889,11 @@ async function generateAll() {
             <rect x="684" y="424" width="260" height="44" rx="22" fill="#E6F4EE" stroke="#A7D7C2" stroke-width="1.2"/>
             <text x="814" y="453" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" fill="#115C3E">AFTER</text>
 
-            <circle cx="540" cy="924" r="36" fill="#181715"/>
-            <path d="M527 924 L551 924 M543 914 L553 924 L543 934" fill="none" stroke="#F8F6F1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="540" cy="924" r="36" fill="#2B2520"/>
+            <path d="M527 924 L551 924 M543 914 L553 924 L543 934" fill="none" stroke="#FAF9F6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 
-            <text x="540" y="1462" text-anchor="middle" font-family="${FONT}" font-size="25" font-weight="700" fill="#181715">Free preview of YOUR site first — $0 risk</text>
-            <text x="540" y="1592" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="700" letter-spacing="2" fill="#7A736A">TAP BELOW OR DM &quot;PREVIEW&quot;  ↓</text>
+            <text x="540" y="1462" text-anchor="middle" font-family="${FONT}" font-size="25" font-weight="700" fill="#181715">See a live mockup of YOUR site first.</text>
+            <text x="540" y="1592" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="700" letter-spacing="2" fill="#7A736A">DM &quot;PREVIEW&quot; OR TAP BELOW</text>
           </svg>`
         );
         await sharp(alabasterBg(W, H))
@@ -848,35 +906,35 @@ async function generateAll() {
           .toFile(path.join(DIRS.stories, "story-4-before-after.png"));
       }
 
-      // Story 5 — Pricing / FAQ
+      // Story 5: Pricing / FAQ
       {
         const ov = Buffer.from(
           `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-            <text x="540" y="230" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2.8" fill="#F09A5E">PRICING &amp; FAQ</text>
-            <text x="540" y="310" text-anchor="middle" font-family="${FONT}" font-size="58" font-weight="800" fill="#F8F6F1">No surprises.</text>
+            <text x="540" y="230" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2.8" fill="#E09158">PRICING &amp; FAQ</text>
+            <text x="540" y="310" text-anchor="middle" font-family="${FONT}" font-size="58" font-weight="800" fill="#FAF9F6">No surprises.</text>
 
-            <rect x="76" y="378" width="928" height="250" rx="28" fill="#F8F6F1"/>
+            <rect x="76" y="378" width="928" height="250" rx="28" fill="#FAF9F6"/>
             <text x="128" y="458" font-family="${FONT}" font-size="22" font-weight="800" fill="#6E665C">FLAT SETUP</text>
-            <text x="128" y="556" font-family="${FONT}" font-size="88" font-weight="800" fill="#181715">$450</text>
+            <text x="128" y="556" font-family="${FONT}" font-size="88" font-weight="800" fill="#2B2520">$450</text>
             <text x="372" y="544" font-family="${FONT}" font-size="30" font-weight="700" fill="#177A52">+ $49/mo hosting &amp; edits</text>
             <text x="128" y="598" font-family="${FONT}" font-size="22" fill="#5A534B">Cancel anytime · No contracts · Live in 48 hours</text>
 
-            <rect x="76" y="666" width="928" height="224" rx="24" fill="#211F1C" stroke="#34302B" stroke-width="1.5"/>
-            <text x="122" y="732" font-family="${FONT}" font-size="26" font-weight="800" fill="#F09A5E">Do I pay anything upfront?</text>
-            <text x="122" y="786" font-family="${FONT}" font-size="24" fill="#E8E2D8">Nope — $0 to see your custom mobile preview first.</text>
-            <text x="122" y="824" font-family="${FONT}" font-size="24" fill="#E8E2D8">Only pay if you love it and want it launched.</text>
+            <rect x="76" y="666" width="928" height="224" rx="24" fill="#211C18" stroke="#3B332C" stroke-width="1.5"/>
+            <text x="122" y="732" font-family="${FONT}" font-size="26" font-weight="800" fill="#E09158">Do I pay before seeing it?</text>
+            <text x="122" y="786" font-family="${FONT}" font-size="24" fill="#DFD7CE">No. You open a live mockup on your phone first.</text>
+            <text x="122" y="824" font-family="${FONT}" font-size="24" fill="#DFD7CE">Only pay if you like it and want it launched.</text>
 
-            <rect x="76" y="920" width="928" height="224" rx="24" fill="#211F1C" stroke="#34302B" stroke-width="1.5"/>
-            <text x="122" y="986" font-family="${FONT}" font-size="26" font-weight="800" fill="#F09A5E">Do I keep owning my domain?</text>
-            <text x="122" y="1040" font-family="${FONT}" font-size="24" fill="#E8E2D8">100% yes. It stays in your GoDaddy / Namecheap</text>
-            <text x="122" y="1078" font-family="${FONT}" font-size="24" fill="#E8E2D8">account — we just point two DNS records to it.</text>
+            <rect x="76" y="920" width="928" height="224" rx="24" fill="#211C18" stroke="#3B332C" stroke-width="1.5"/>
+            <text x="122" y="986" font-family="${FONT}" font-size="26" font-weight="800" fill="#E09158">Do I keep owning my domain?</text>
+            <text x="122" y="1040" font-family="${FONT}" font-size="24" fill="#DFD7CE">Yes. It stays in your GoDaddy or Namecheap</text>
+            <text x="122" y="1078" font-family="${FONT}" font-size="24" fill="#DFD7CE">account. We just point two DNS records to it.</text>
 
-            <rect x="76" y="1174" width="928" height="224" rx="24" fill="#211F1C" stroke="#34302B" stroke-width="1.5"/>
-            <text x="122" y="1240" font-family="${FONT}" font-size="26" font-weight="800" fill="#F09A5E">Do we need a sales call?</text>
-            <text x="122" y="1294" font-family="${FONT}" font-size="24" fill="#E8E2D8">Never. Everything runs over email around your job</text>
-            <text x="122" y="1332" font-family="${FONT}" font-size="24" fill="#E8E2D8">schedule — keeps prices at $450 instead of $3k+.</text>
+            <rect x="76" y="1174" width="928" height="224" rx="24" fill="#211C18" stroke="#3B332C" stroke-width="1.5"/>
+            <text x="122" y="1240" font-family="${FONT}" font-size="26" font-weight="800" fill="#E09158">Do we need a sales call?</text>
+            <text x="122" y="1294" font-family="${FONT}" font-size="24" fill="#DFD7CE">No calls. Everything runs over email around your</text>
+            <text x="122" y="1332" font-family="${FONT}" font-size="24" fill="#DFD7CE">schedule. That is how setup stays at $450.</text>
 
-            <text x="540" y="1592" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="700" letter-spacing="2" fill="#9D958A">TAP BELOW FOR YOUR FREE PREVIEW  ↓</text>
+            <text x="540" y="1592" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="700" letter-spacing="2" fill="#C8BEB3">TAP BELOW FOR YOUR MOCKUP</text>
           </svg>`
         );
         await sharp(obsidianBg(W, H))
@@ -887,42 +945,46 @@ async function generateAll() {
     }
 
     // =========================================================
-    // 3 STORY HIGHLIGHT COVERS (1080x1080 centered obsidian circle)
+    // 4 ARCHITECTURAL STORY HIGHLIGHT COVERS (1080x1080 circle-safe)
     // =========================================================
     {
       const covers = [
         {
           file: "cover-live-demos.png",
-          label: "LIVE DEMOS",
-          // Clean phone frame vector icon
-          icon: `<rect x="468" y="346" width="144" height="248" rx="28" fill="none" stroke="#F8F6F1" stroke-width="16"/>
-                 <line x1="518" y1="546" x2="562" y2="546" stroke="#F09A5E" stroke-width="14" stroke-linecap="round"/>
-                 <circle cx="540" cy="400" r="14" fill="#F09A5E"/>`,
+          label: "DEMOS",
+          icon: `<rect x="468" y="346" width="144" height="248" rx="28" fill="none" stroke="#FAF9F6" stroke-width="16"/>
+                 <line x1="518" y1="546" x2="562" y2="546" stroke="#E09158" stroke-width="14" stroke-linecap="round"/>
+                 <circle cx="540" cy="400" r="14" fill="#E09158"/>`,
         },
         {
           file: "cover-before-after.png",
           label: "BEFORE / AFTER",
-          // Clean split comparison + arrow vector icon
-          icon: `<rect x="410" y="366" width="108" height="208" rx="18" fill="none" stroke="#B8AFA3" stroke-width="14"/>
-                 <rect x="562" y="366" width="108" height="208" rx="18" fill="none" stroke="#6CE0A9" stroke-width="14"/>
-                 <path d="M498 470 L582 470 M558 446 L584 470 L558 494" fill="none" stroke="#F8F6F1" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`,
+          icon: `<rect x="404" y="366" width="112" height="208" rx="18" fill="none" stroke="#C8BEB3" stroke-width="14"/>
+                 <rect x="564" y="366" width="112" height="208" rx="18" fill="none" stroke="#E09158" stroke-width="14"/>
+                 <path d="M494 470 L586 470 M562 444 L588 470 L562 496" fill="none" stroke="#FAF9F6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`,
         },
         {
-          file: "cover-pricing-faq.png",
+          file: "cover-pricing.png",
           label: "PRICING",
-          // Crisp price / dollar emblem
-          icon: `<circle cx="540" cy="470" r="118" fill="none" stroke="#F09A5E" stroke-width="14"/>
-                 <text x="540" y="516" text-anchor="middle" font-family="${FONT}" font-size="132" font-weight="800" fill="#F8F6F1">$</text>`,
+          icon: `<circle cx="540" cy="470" r="118" fill="none" stroke="#E09158" stroke-width="14"/>
+                 <text x="540" y="518" text-anchor="middle" font-family="${SERIF}" font-size="146" font-weight="400" fill="#FAF9F6">$</text>`,
+        },
+        {
+          file: "cover-how-it-works.png",
+          label: "HOW IT WORKS",
+          icon: `<line x1="428" y1="406" x2="652" y2="406" stroke="#FAF9F6" stroke-width="16" stroke-linecap="round"/>
+                 <line x1="428" y1="474" x2="612" y2="474" stroke="#E09158" stroke-width="16" stroke-linecap="round"/>
+                 <line x1="428" y1="542" x2="572" y2="542" stroke="#FAF9F6" stroke-width="16" stroke-linecap="round"/>`,
         },
       ];
 
       for (const c of covers) {
         const svg = Buffer.from(
           `<svg width="1080" height="1080" xmlns="http://www.w3.org/2000/svg">
-            <rect width="1080" height="1080" fill="#181715"/>
-            <circle cx="540" cy="480" r="300" fill="#23211E" stroke="#3B3732" stroke-width="4"/>
+            <rect width="1080" height="1080" fill="#2B2520"/>
+            <circle cx="540" cy="540" r="468" fill="none" stroke="#E09158" stroke-opacity="0.22" stroke-width="4"/>
             ${c.icon}
-            <text x="540" y="694" text-anchor="middle" font-family="${FONT}" font-size="38" font-weight="800" letter-spacing="4.2" fill="#F8F6F1">${xmlEscape(c.label)}</text>
+            <text x="540" y="716" text-anchor="middle" font-family="${FONT}" font-size="38" font-weight="700" letter-spacing="5" fill="#DFD7CE">${xmlEscape(c.label)}</text>
           </svg>`
         );
         await sharp(svg)
@@ -931,7 +993,7 @@ async function generateAll() {
       }
     }
 
-    console.log(`\nInstagram Visual Pack complete! Saved under: ${OUT_ROOT}\n`);
+    console.log(`\nInstagram & Brand Pack complete! Saved under: ${OUT_ROOT} and ${BRAND_DIR}\n`);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
