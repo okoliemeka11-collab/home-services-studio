@@ -2,20 +2,20 @@ import Link from "next/link";
 
 const CARDS = [
   {
-    title: "Emergency Service Trades",
-    body: "Built for plumbing and HVAC operators where panicked homeowners need a 1-tap Call button, clear arrival windows, and zero popup clutter on their phone.",
+    title: "Plumbing & Commercial Trades",
+    body: "Built for plumbing and mechanical crews where panicked homeowners and facility managers need a 1-tap Call button, clear service areas, and zero popup clutter on mobile.",
     image: "/ringbase/card-commercial-trades.jpg",
     alt: "Two US commercial plumbing and HVAC technicians working inside a mechanical room",
-    cta: "Explore Plumbing & HVAC",
+    cta: "Explore Plumbing Builds",
     href: "/preview/demo-plumbing",
   },
   {
-    title: "Roofing & Exterior Trades",
-    body: "Structured for storm-inspection leads, upfront license proof, real local project photos, and high-contrast quote forms easy to tap outdoors in bright daylight.",
+    title: "Residential HVAC & Service",
+    body: "Structured for residential comfort calls, upfront license proof, real local reviews, and fast quote forms easy to tap from a driveway or hallway when the AC quits.",
     image: "/ringbase/card-residential-trades.jpg",
     alt: "US residential HVAC technician reviewing a tablet beside an outdoor condenser",
-    cta: "Explore Roofing Builds",
-    href: "/preview/demo-roofing",
+    cta: "Explore HVAC Builds",
+    href: "/preview/demo-hvac",
   },
 ];
 

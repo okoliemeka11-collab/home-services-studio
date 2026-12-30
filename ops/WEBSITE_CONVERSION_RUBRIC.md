@@ -25,7 +25,7 @@ Mandatory standard for **Ringbase** and every client website we build. Synthesiz
 | **Scrolling** | Hijacked scroll timelines, forced horizontal scroll traps | Pure native browser scroll with crisp sticky header elevation |
 | **Headline** | Poetic/abstract slogan (*"Architectural Digital Elegance"*) | Plain outcome (*"Websites that make your phone ring."*) |
 | **Hero Proof** | Generic stock photo or abstract 3D blob | Interactive live product/site showcase directly at the fold |
-| **CTAs** | Competing ghost buttons with vague copy (*"Learn More"*, *"Explore"*) | 1 high-contrast `#EA580C` primary CTA with outcome copy (*"Get Free Preview"*) + explicit risk reversal |
+| **CTAs** | Competing ghost buttons with vague copy (*"Learn More"*, *"Explore"*) | 1 high-contrast `#D94E28` primary CTA with outcome copy (*"Get Free Preview"*) + explicit risk reversal |
 | **Pricing** | Hidden behind mandatory discovery calls | Clear `$450 flat + $49/mo` scope + self-serve checkout option for ready buyers |
 | **Motion** | Heavy WebGL shaders, distracting floating blobs | Subtle `150-250ms` tab crossfades, accordion glides, border highlights, 1-time metric count-up |
 

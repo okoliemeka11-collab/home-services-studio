@@ -9,6 +9,7 @@ const CASE_CARDS = [
       "Red River Plumbing puts click-to-call, upfront guarantees, and water-heater dispatch right inside the mobile thumb zone.",
     videoSrc: "/videos/plumbing-hero.mp4",
     poster: "/previews/demo-plumbing-hero.jpg",
+    fallbackImage: null,
     href: "/preview/demo-plumbing",
   },
   {
@@ -16,8 +17,9 @@ const CASE_CARDS = [
     quote: "“Same-day AC booking with zero popups”",
     summary:
       "Summit Air & Heating removes every distraction between an urgent Google Maps click and a booked repair call.",
-    videoSrc: "/videos/hvac-hero.mp4",
-    poster: "/previews/demo-hvac-hero.jpg",
+    videoSrc: null,
+    poster: "/ringbase/card-residential-trades.jpg",
+    fallbackImage: "/ringbase/card-residential-trades.jpg",
     href: "/preview/demo-hvac",
   },
   {
@@ -27,6 +29,7 @@ const CASE_CARDS = [
       "Front Range Roofing pairs high-contrast outdoor typography with local project proof and fast estimate requests.",
     videoSrc: "/videos/roofing-hero.mp4",
     poster: "/previews/demo-roofing-hero.jpg",
+    fallbackImage: null,
     href: "/preview/demo-roofing",
   },
 ];
@@ -47,18 +50,27 @@ export function RingbaseCaseCards() {
               href={card.href}
               className="group flex flex-col overflow-hidden rounded-[6px] border border-[#ECEEF0] bg-white shadow-[0_8px_28px_rgba(17,19,21,0.06)] transition-shadow duration-200 hover:shadow-[0_16px_42px_rgba(17,19,21,0.12)]"
             >
-              {/* Top 16:9 Live Looping Video + Centered Signature #1E56D9 Play Circle */}
+              {/* Top 16:9 Trade Media + Centered Signature #1E56D9 Play Circle */}
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1A1D21]">
-                <video
-                  src={card.videoSrc}
-                  poster={card.poster}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
+                {card.videoSrc ? (
+                  <video
+                    src={card.videoSrc}
+                    poster={card.poster}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <img
+                    src={card.fallbackImage ?? card.poster}
+                    alt={card.eyebrow}
+                    loading="eager"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                )}
                 <div className="absolute inset-0 bg-[#111315]/25" />
                 <span className="absolute left-1/2 top-1/2 inline-flex h-[74px] w-[74px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#1E56D9] text-white shadow-[0_8px_24px_rgba(30,86,217,0.45)] transition-transform duration-200 group-hover:scale-110">
                   <Play className="h-7 w-7 fill-white ml-1" />

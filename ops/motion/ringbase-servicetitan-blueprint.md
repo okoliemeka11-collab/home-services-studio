@@ -21,10 +21,10 @@
    - Bottom strip inside dark card: Infinite monochrome white horizontal marquee (`M2`).
 3. **`S3` Split Brand Video Band (White canvas, centered H2 + elevated 65/35 card):**
    - Centered bold H2 (`34px-36px`).
-   - Single elevated white card (`rounded-[8px]`): Left 65% **`VIDEO_SLOT_1`** (`/videos/studio-hero.mp4`, dark cinematic tint, centered white `Ringbase` mark, bottom-left `88x88px` `#1E56D9` circular play/inspect trigger); Right 35% editorial copy + direct preview link.
+   - Single elevated white card (`rounded-[8px]`): Left 65% **`VIDEO_SLOT_1`** (`/videos/roofing-hero.mp4`, aerial drone roof flyover with poster `/previews/demo-roofing-hero.jpg`, dark cinematic tint, centered white `Ringbase` mark, bottom-left `88x88px` `#1E56D9` circular play/inspect trigger); Right 35% editorial copy + direct preview link.
 4. **`S4` 2-Column Equal Trade Split (`Commercial` / `Residential` geometry):**
    - Centered bold H2 (`36px`).
-   - Equal 2-col white elevated cards (`gap-8 lg:gap-12`): full-bleed top trade photo (`card-commercial-trades.jpg` / `card-residential-trades.jpg`), bold `28px` H3, 3-line summary, full-width `h-[62px] rounded-[6px]` outline button.
+   - Equal 2-col white elevated cards (`gap-8 lg:gap-12`): full-bleed top trade photo (`card-commercial-trades.jpg` for **Plumbing & Commercial Trades** -> `/preview/demo-plumbing`, `card-residential-trades.jpg` for **Residential HVAC & Service** -> `/preview/demo-hvac`), bold `28px` H3, 3-line summary, full-width `h-[62px] rounded-[6px]` outline button.
 5. **`S5` 5-Slide Interactive `<video>` Carousel (active card + peeking next slide right):**
    - Centered bold H2 (`36px`).
    - Left `50%`: live looping HTML5 `<video>` (`VIDEO_SLOT_2..6` in `aspect-[16/10]` shadowed frame).
@@ -32,7 +32,7 @@
    - Bottom controls: `<` prev button + adjacent label | 5 pagination dots (active `#1E56D9`) | next label + `>` next button.
 6. **`S6` 3-Column Live Video Demo Cards:**
    - Centered bold H2 (`36px`).
-   - Equal 3-col white elevated cards (`Red River Plumbing`, `Summit Air & Heating`, `Front Range Roofing`): top 16:9 looping `<video>` (`VIDEO_SLOT_7..9`) + centered **`76x76px` `#1E56D9` circular play/inspect trigger**, slate eyebrow, bold `20px-22px` H4, 2-line trade summary, `"Open live demo"` link.
+   - Equal 3-col white elevated cards (`Red River Plumbing`, `Summit Air & Heating`, `Front Range Roofing`): top 16:9 trade media (real looping `<video>` on Plumbing `/videos/plumbing-hero.mp4` and Roofing `/videos/roofing-hero.mp4`; crisp trade photo `/ringbase/card-residential-trades.jpg` on HVAC while off-topic stairwell stock clips are excluded) + centered **`76x76px` `#1E56D9` circular play/inspect trigger**, slate eyebrow, bold `20px-22px` H4, 2-line trade summary, `"Open live demo"` link.
 7. **`S7` Asymmetric 50/50 Isometric Hub + Transparent Pricing:**
    - Centered bold H2 (`36px`).
    - Left 50%: Custom isometric 3D SVG hub-and-spoke diagram (central `#1E56D9` Ringbase cube linked to `GoDaddy / DNS`, `Stripe`, `Google Maps`, `Gmail Inbox`).

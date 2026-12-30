@@ -42,14 +42,14 @@ export function RingbaseBrandVideoBand() {
           <div className="relative lg:col-span-8 bg-[#0C0E10] aspect-[16/10] lg:aspect-auto lg:min-h-[430px] overflow-hidden">
             <video
               ref={videoRef}
-              src="/videos/studio-hero.mp4"
-              poster="/studio/hero-architectural-1.jpg"
+              src="/videos/roofing-hero.mp4"
+              poster="/previews/demo-roofing-hero.jpg"
               autoPlay
               muted
               loop
               playsInline
               preload="auto"
-              className="h-full w-full object-cover opacity-70"
+              className="h-full w-full object-cover opacity-80"
             />
             <div className="pointer-events-none absolute inset-0 bg-[#0C0E10]/45" />
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center">

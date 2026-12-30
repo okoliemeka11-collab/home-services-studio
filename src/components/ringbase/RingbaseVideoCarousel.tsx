@@ -11,7 +11,7 @@ interface CarouselSlide {
   stat: string;
   statLabel: string;
   footnote: string;
-  videoSrc: string;
+  videoSrc: string | null;
   poster: string;
 }
 
@@ -39,8 +39,8 @@ const SLIDES: CarouselSlide[] = [
     statLabel: "of mobile visitors leave pages slower than 3 seconds",
     footnote:
       "*Reported in Google mobile page-speed research across local consumer traffic.",
-    videoSrc: "/videos/hvac-hero.mp4",
-    poster: "/previews/demo-hvac-hero.jpg",
+    videoSrc: null,
+    poster: "/ringbase/card-residential-trades.jpg",
   },
   {
     id: "launch",
@@ -65,8 +65,8 @@ const SLIDES: CarouselSlide[] = [
     statLabel: "flat setup plus $49/mo hosting & email edits",
     footnote:
       "*Monthly hosting only begins after your new site is live and verified on your domain.",
-    videoSrc: "/videos/hvac-lineup.mp4",
-    poster: "/previews/hvac/lineup-zoning.jpg",
+    videoSrc: null,
+    poster: "/ringbase/card-commercial-trades.jpg",
   },
   {
     id: "ownership",
@@ -78,8 +78,8 @@ const SLIDES: CarouselSlide[] = [
     statLabel: "ownership retained inside your own account",
     footnote:
       "*We never ask for your registrar password or transfer your domain away from you.",
-    videoSrc: "/videos/studio-hero-2.mp4",
-    poster: "/studio/hero-architectural-2.jpg",
+    videoSrc: null,
+    poster: "/ringbase/hero-tech-van.jpg",
   },
 ];
 
@@ -124,19 +124,28 @@ export function RingbaseVideoCarousel() {
                 {/* Left 50% Video Frame (VIDEO_SLOT_2..6) */}
                 <div className="lg:col-span-6">
                   <div className="overflow-hidden rounded-[8px] border border-[#E5E7EB] bg-[#111315] shadow-[0_8px_24px_rgba(17,19,21,0.12)] aspect-[16/10]">
-                    <video
-                      ref={(el) => {
-                        videoRefs.current[idx] = el;
-                      }}
-                      src={slide.videoSrc}
-                      poster={slide.poster}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="auto"
-                      className="h-full w-full object-cover"
-                    />
+                    {slide.videoSrc ? (
+                      <video
+                        ref={(el) => {
+                          videoRefs.current[idx] = el;
+                        }}
+                        src={slide.videoSrc}
+                        poster={slide.poster}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="auto"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <img
+                        src={slide.poster}
+                        alt={slide.title}
+                        loading="eager"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    )}
                   </div>
                 </div>
 

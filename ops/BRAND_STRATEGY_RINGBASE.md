@@ -18,7 +18,7 @@ Synthesizing **Byron Sharp** (Distinctive Brand Assets + Mental/Physical Availab
 | :--- | :--- | :--- |
 | **Short, sticky compound word (2 syllables)** | *Stripe, Jobber, Linear, Ramp, Slack* | **Ringbase** (2 syllables, crisp consonant anchor `R-g-b`, passes the phone-spell test first try) |
 | **Concrete outcome metaphor** | *ServiceTitan, Hook Agency, CallRail* | **Ring** = incoming customer phone calls. **Base** = solid digital foundation & dispatch HQ |
-| **Distinctive Brand Assets (DBAs)** | *Stripe gradient, Ramp lime pill, Jobber green* | Deep Trade Slate `#0F172A` + Signal Ember `#EA580C` CTA + geometric **Ringbase** signal-ring mark |
+| **Distinctive Brand Assets (DBAs)** | *Stripe gradient, Ramp lime pill, Jobber green* | Deep Graphite `#1A1D21` + Obsidian `#111315` + Signal Vermilion `#D94E28` CTA + Industrial Blueprint `#1E56D9` + geometric **Ringbase** signal-ring mark |
 | **Category Zag (Anti-Agency Positioning)** | *Linear ("speed"), Ramp ("time & money")* | **Anti-Retainer, Preview-First:** Working mobile mockup before paying. \$450 flat setup + \$49/mo. Zero sales calls. |
 | **Risk reduction as brand equity** | *Salesforce, Jobber ("No credit card required")* | Domain stays in the contractor's own account. Cancel hosting anytime. Transparent flat pricing on screen 1. |
 | **Scale-ready platform umbrella** | *Jobber, Housecall Pro, Scorpion* | Starts with mobile websites; seamlessly expands into call tracking, missed-call text-back, review engines, and Local SEO without ever renaming |
@@ -50,4 +50,4 @@ Grounded in B2B color psychology (50ms first-impression research, blue-family st
 ### Typography & Geometric Mark
 - **Primary Sans:** `Plus Jakarta Sans` (tight `-0.03em` bold headlines, crisp regular body).
 - **Precision Mono:** `Geist Mono` (metrics, pricing breakdowns, latency figures, license tags).
-- **Mark:** Solid Deep Trade Slate `#0F172A` rounded square housing a Signal Ember `#EA580C` open ring with a crisp white center dot (suggesting an incoming call signal anchored inside a stable foundation). Readable down to `16px` favicons and `32px` social avatars.
+- **Mark:** Solid Obsidian `#111315` rounded square housing a Signal Vermilion `#D94E28` open ring with a crisp white center dot (suggesting an incoming call signal anchored inside a stable foundation). Readable down to `16px` favicons and `32px` social avatars.

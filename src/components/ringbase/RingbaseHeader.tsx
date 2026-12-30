@@ -51,7 +51,10 @@ export function RingbaseHeader() {
             <strong className="font-semibold text-[#111315]">
               Live in 48 Hours:
             </strong>{" "}
-            Inspect 3 working mobile trade websites today
+            <span className="hidden lg:inline">
+              Inspect 3 working mobile trade websites today
+            </span>
+            <span className="lg:hidden">3 live trade demos</span>
           </a>
           <div className="flex items-center gap-4 shrink-0">
             <span className="font-semibold text-[#111315]">
