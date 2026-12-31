@@ -80,23 +80,21 @@ Agent 5 audits **all 3 viewports**: Desktop (`1440x900`), Tablet (`768x1024`), a
 
 ---
 
-## v4 Self-Improving Growth Engine (Agents 7-11)
+## v5 Zero-Budget Automated Outreach & Dynamic Preview Engine (Agents 7-11)
 
-> **Mandatory Voice Rule (All 11 Agents):** Every agent MUST read and obey `ops/VOICE_AND_ANTI_AI_BIBLE.md` before writing ANY email, DM, caption, Reel script, or website copy (**0 prose em dashes**, **0 banned AI buzzwords/cliches**, honest solo-builder pricing explanation, varied human sentence rhythm).
+> **Mandatory Voice Rule (All 11 Agents):** Every agent MUST read and obey `ops/VOICE_AND_ANTI_AI_BIBLE.md` before writing ANY email, DM, caption, Reel script, or website copy (**0 prose em dashes**, **0 banned AI buzzwords/cliches**, **0 dev jargon** in cold outreach, varied human sentence rhythm).
 
-While **Agents 1-6** build, QA, and write websites, **Agents 7-11** run the **100% ban-proof, closed-loop client acquisition engine** with **zero cold-DM bots** and **~5 minutes/week** of owner input:
+While **Agents 1-6** build, QA, and polish bespoke flagship websites, **Agents 7-11** run the **£0/mo, 100% ban-proof client acquisition & instant dynamic-preview engine** with **zero cold-DM bots** and **`0-15 min/week`** of owner input:
 
-### Agent 7: Prospector & Hunter Sequence Exporter
-* **Tools:** `browser`, `search_web`, `scripts/export-hunter-csv.mjs` (`npm run export:hunter`)
-* **Cadence:** Weekly Cron **Phase 2** (`Sun 10:00 AM UK`).
-* **Job:** Audit **20-25 fresh independent US trade websites/week** at `390x844`, append clean rows to `ops/prospects.csv`, and export a ready-to-upload **`ops/outreach/hunter-batch-XX.csv`** tagged with **`experiment_variant` (`control` 70% / `challenger` 30%)** for unattended **Hunter.io Free Gmail OAuth** sending (Touches 1-4, 6/day cap, `7:30 AM` US local, auto-stop on reply).
+### Agent 7: Free-API Lead Scout & Queue Pipeline (`scripts/outreach-pipeline.mjs`)
+* **Tools:** `Serper Free` (2,500 Google Ads queries), `Apify Free` (`$5/mo` Maps), `Reoon Free` (20/day bounce verification), `Gemini 3.5 Flash-Lite`, `ops/outreach/ZERO_BUDGET_AUTOPILOT_SETUP.md`
+* **Cadence:** Weekly GitHub Action `.github/workflows/outreach-factory.yml` (`Sun 10:30 UTC`).
+* **Job:** Source independent US **Plumbing, HVAC, and Roofing** shops (20+ reviews, 4.3+ stars, active Google Ads spenders prioritized), audit mobile defects, verify emails (`<1%` bounce), lint all copy (0 em dashes, 0 clichés, 0 dev jargon, 0 truncated clauses, owner-vs-gatekeeper routing), and commit updated `src/data/generated-prospects.json`, `ops/outreach/drip-queue.json` (Slots 1/2/3), `ops/outreach/contact-form-queue.md` (Top-10 warmup bridge), and `ops/outreach/hunter-batch-02.csv`.
 
-### Agent 8: Stateless Stripe Reconciliation & Outbox Watcher (7-Pillar Hybrid Cloud Autopilot)
-* **Tools:** `stripe_stripe` MCP (`GetCheckoutSessions`), file tools (`ops/stripe-config.json`, `ops/inbox-state.json`, `ops/outbox.json`, `ops/prospects.csv`, `ops/experiments/growth-log.md`), **Agents 1-5** (on-demand previews)
-* **Cloud-First Zero-Block Architecture (7 Pillars):**
-  * **Layer 1 (Hunter.io Free):** Cold outbound sequences ONLY (Touches 1-4, `6/day` cap).
-  * **Layer 2 (Google Apps Script `ops/automation/studio-autopilot.gs` + `gemini-3.5-flash-lite` Hybrid):** Runs 24/7 inside Google's cloud every **60 seconds** + sends a 3-line **`09:00 UK` dead-man's-switch heartbeat**. Deterministic Pre-Shield, quarantined `gemini-3.5-flash-lite` (`<untrusted_email>` + strict JSON `responseSchema`), 3-Tier Confidence Gate, Outbound DLP + URL-allowlist + 0-em-dash validator, and 15-min Circuit Breaker fallback.
-  * **Layer 3 (Vercel API + GitHub Actions + Stateless Agent 8):** `POST /api/webhooks/stripe` and `POST /api/intake` fire instant `< 3-5s` emails via Apps Script; `GET /api/health` exposes live status. GitHub Actions runs `npm run test:autopilot` (`43/43`), `qa:preflight`, `typecheck`, and smoke checks. Agent 8 runs stateless (`--model=flash`).
+### Agent 8: Dual Cloud Autopilot & Instant Dynamic-Preview Closer
+* **Layer 1 (`ops/automation/outreach-drip.gs` across 3 free outreach Gmails):** Sends Touches 1-4 inside the same thread (`6 -> 12 -> 18/day` auto-ramp, Mon-Fri `7:00-10:30 AM` US local), auto-stops on any reply/opt-out/bounce, and replies to positive `"Sure!"` leads in **<5 minutes** with their live dynamic preview (`https://getfieldward.com/preview/<slug>`) + transparent Founding pricing + personalized Stripe Checkout link.
+* **Layer 2 (`ops/automation/studio-autopilot.gs` on `okoli.emeka11@gmail.com` + `gemini-3.5-flash-lite`):** Runs 24/7 every **60 seconds** + sends a **`09:00 UK` heartbeat** and fires a **`[Scale Trigger]`** reminder when Client #1 pays `$450`+ (unlocking optional `~£62/mo` Smartlead + Workspace scale).
+* **Layer 3 (Vercel Dynamic Preview Engine + GitHub Actions):** `/preview/[slug]` dynamically hydrates locked V2 Moen/Mill/Marvin layouts from `src/data/generated-prospects.json` (`dynamicParams = true`). Full bespoke customization happens after Stripe payment.
 
 ### Agent 9: Weekly IG & FB Content Factory
 * **Tools:** `sharp`, Chrome CDP, `ffmpeg-static`, `scripts/generate-weekly-content.mjs` (`npm run generate:weekly-content`)

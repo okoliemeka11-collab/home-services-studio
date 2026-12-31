@@ -6,53 +6,135 @@ import { ArrowLeft, ArrowRight, Home, Menu, Phone, X } from "lucide-react";
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { SmoothScrollEngine } from "@/components/motion/SmoothScrollEngine";
 import { demoRoofing } from "@/data/prospects/demo-roofing";
+import type { DynamicPreviewProfile } from "@/lib/dynamic-previews";
 
-const SYSTEMS = [
-  {
-    id: "class4",
-    title: "Class-4 Impact Shingles",
-    desc: "Built for Front Range hail, wind uplift, and snow load with lifetime manufacturer material coverage.",
-    specs: [
-      "UL 2218 Class-4 hail impact rating",
-      "Most Denver homes completed in 1 to 2 days",
-      "Triple magnetic nail sweep after tear-off",
-    ],
-    materials: "Architectural asphalt shingles, ice & water shield, synthetic underlayment",
-    img: "/fieldward/real-roofer-work.jpg",
-  },
-  {
-    id: "metal",
-    title: "Standing-Seam Metal",
-    desc: "Clean architectural lines and decades of weather resistance for modern Colorado homes and porches.",
-    specs: [
-      "Concealed fastener weatherproof panels",
-      "Clean snow shedding through winter freezes",
-      "Custom trim fabricated on site",
-    ],
-    materials: "24-gauge painted steel, matching flashings, custom ridge caps",
-    img: "/demos/roofing/roof-exterior-craft.jpg",
-  },
-  {
-    id: "repair",
-    title: "Leak & Flashing Repair",
-    desc: "Honest repair-first advice backed by high-resolution roof photos when you do not need a full replacement.",
-    specs: [
-      "Chimney flashing, skylights & ridge vents",
-      "24-hour digital photo inspection report",
-      "10-year workmanship warranty on installs",
-    ],
-    materials: "Step flashing, EPDM pipe boots, color-matched replacement shingles",
-    img: "/demos/roofing/roof-detail-modern.jpg",
-  },
-];
+export function RoofingFlagshipPage({
+  prospect,
+}: {
+  prospect?: DynamicPreviewProfile;
+} = {}) {
+  const isCustom = Boolean(prospect);
+  const businessName = prospect?.businessName ?? demoRoofing.businessName;
+  const shortBrand = prospect?.shortBrand ?? "Front Range";
+  const city = prospect?.city ?? demoRoofing.city;
+  const state = prospect?.state ?? demoRoofing.state;
+  const phone = prospect?.phone ?? demoRoofing.phone;
+  const phoneHref = prospect?.phoneHref ?? demoRoofing.phoneHref;
+  const licenseNumber = prospect?.licenseNumber ?? demoRoofing.licenseNumber;
+  const rating = prospect?.rating ?? "4.9";
+  const reviewCount = prospect?.reviewCount ?? "248";
+  const yearsLabel = prospect?.yearsLabel ?? "18 Years";
+  const regionLabel = isCustom ? `${city}, ${state}` : "Denver Metro";
+  const slug = prospect?.slug ?? demoRoofing.slug;
+  const systems = [
+    {
+      id: "class4",
+      title: "Class-4 Impact Shingles",
+      desc: isCustom
+        ? `Built for ${state} storms, high wind uplift, and heavy rain with lifetime manufacturer material coverage.`
+        : "Built for Front Range hail, wind uplift, and snow load with lifetime manufacturer material coverage.",
+      specs: [
+        "UL 2218 Class-4 hail impact rating",
+        `Most ${city} homes completed in 1 to 2 days`,
+        "Triple magnetic nail sweep after tear-off",
+      ],
+      materials: "Architectural asphalt shingles, ice & water shield, synthetic underlayment",
+      img: "/fieldward/real-roofer-work.jpg",
+    },
+    {
+      id: "metal",
+      title: "Standing-Seam Metal",
+      desc: `Clean architectural lines and decades of weather resistance for modern ${state} homes and porches.`,
+      specs: [
+        "Concealed fastener weatherproof panels",
+        isCustom
+          ? "High-wind rated standing-seam interlocks"
+          : "Clean snow shedding through winter freezes",
+        "Custom trim fabricated on site",
+      ],
+      materials: "24-gauge painted steel, matching flashings, custom ridge caps",
+      img: "/demos/roofing/roof-exterior-craft.jpg",
+    },
+    {
+      id: "repair",
+      title: "Leak & Flashing Repair",
+      desc: "Honest repair-first advice backed by high-resolution roof photos when you do not need a full replacement.",
+      specs: [
+        "Chimney flashing, skylights & ridge vents",
+        "24-hour digital photo inspection report",
+        "10-year workmanship warranty on installs",
+      ],
+      materials: "Step flashing, EPDM pipe boots, color-matched replacement shingles",
+      img: "/demos/roofing/roof-detail-modern.jpg",
+    },
+  ];
+  const showcaseProjects = isCustom
+    ? [
+        {
+          title: `${city} Roof Replacement`,
+          note: "Class-4 architectural shingles installed in 1 day",
+          img: "/fieldward/real-roofer-work.jpg",
+        },
+        {
+          title: `${city} Exterior & Gables`,
+          note: "Full tear-off, flashing rebuild & magnetic nail sweep",
+          img: "/demos/roofing/roof-exterior-craft.jpg",
+        },
+        {
+          title: `${state} Storm Assessment`,
+          note: "Drone & attic photo report ready in under 24 hours",
+          img: "/demos/roofing/roof-detail-modern.jpg",
+        },
+      ]
+    : [
+        {
+          title: "Wash Park Replacement",
+          note: "Class-4 architectural shingles installed in 1 day",
+          img: "/fieldward/real-roofer-work.jpg",
+        },
+        {
+          title: "Littleton Exterior & Gables",
+          note: "Full tear-off, flashing rebuild & magnetic nail sweep",
+          img: "/demos/roofing/roof-exterior-craft.jpg",
+        },
+        {
+          title: "Arvada Storm Assessment",
+          note: "Drone & attic photo report ready in under 24 hours",
+          img: "/demos/roofing/roof-detail-modern.jpg",
+        },
+      ];
+  const reviews = isCustom
+    ? [
+        {
+          author: "Greg P.",
+          location: city,
+          rating: 5,
+          service: "Storm Inspection",
+          text: `${businessName} sent clear roof photos within 24 hours and gave us straight repair advice instead of pushing a full tear-off.`,
+        },
+        {
+          author: "Laura K.",
+          location: city,
+          rating: 5,
+          service: "Full Roof Replacement",
+          text: `Crew arrived early, protected our landscaping, and left the driveway spotless after a magnetic nail sweep.`,
+        },
+        {
+          author: "Daniel W.",
+          location: city,
+          rating: 5,
+          service: "Flashing & Leak Repair",
+          text: `Tracked down a stubborn chimney leak two other roofers missed and fixed it permanently on the first visit.`,
+        },
+      ]
+    : demoRoofing.reviews;
 
-export function RoofingFlagshipPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [reviewIdx, setReviewIdx] = useState(0);
   const [name, setName] = useState("");
   const [address, setAddress] = useState("");
-  const [phone, setPhone] = useState("");
+  const [formPhone, setFormPhone] = useState("");
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
@@ -82,7 +164,7 @@ export function RoofingFlagshipPage() {
       setError("Please enter your name.");
       return;
     }
-    if (phone.replace(/\D/g, "").length < 10) {
+    if (formPhone.replace(/\D/g, "").length < 10) {
       setError("Please enter a valid 10-digit phone number.");
       return;
     }
@@ -98,9 +180,10 @@ export function RoofingFlagshipPage() {
     <SmoothScrollEngine>
       <div className="min-h-screen bg-[#FFFFFF] text-[#181A1E] overflow-x-clip">
         <PreviewBanner
-          businessName={demoRoofing.businessName}
-          isDemo
-          slug={demoRoofing.slug}
+          businessName={businessName}
+          isDemo={!isCustom}
+          slug={slug}
+          contactEmail={prospect?.contactEmail}
         />
 
         {/* Marvin-faithful Floating 58px White Header Bar inside hero frame */}
@@ -109,7 +192,7 @@ export function RoofingFlagshipPage() {
             <a href="#top" className="inline-flex items-center gap-2 text-[#181A1E]">
               <Home className="h-4.5 w-4.5 text-[#B45309]" />
               <span className="text-[16px] sm:text-[17px] font-bold uppercase tracking-[0.08em]">
-                Front Range
+                {shortBrand}
               </span>
             </a>
 
@@ -124,16 +207,16 @@ export function RoofingFlagshipPage() {
                 Reviews
               </a>
               <a href="#areas" className="hover:text-[#B45309] transition-colors">
-                Denver Metro
+                {regionLabel}
               </a>
             </nav>
 
             <div className="flex items-center gap-2.5">
               <a
-                href={`tel:${demoRoofing.phoneHref}`}
+                href={`tel:${phoneHref}`}
                 className="hidden lg:inline-flex text-[13.5px] font-medium text-[#2B2E33] hover:text-[#B45309]"
               >
-                {demoRoofing.phone}
+                {phone}
               </a>
               <a
                 href="#inspection"
@@ -159,7 +242,7 @@ export function RoofingFlagshipPage() {
               <div
                 role="dialog"
                 aria-modal="true"
-                aria-label="Front Range Roofing menu"
+                aria-label={`${businessName} menu`}
                 className="fixed inset-0 z-[200] flex justify-end bg-[#181A1E]/75 md:hidden"
                 onClick={() => setMenuOpen(false)}
               >
@@ -170,7 +253,7 @@ export function RoofingFlagshipPage() {
                   <div>
                     <div className="flex items-center justify-between border-b border-[#E2DFD7] pb-4">
                       <span className="text-[16px] font-bold uppercase tracking-[0.08em]">
-                        Front Range
+                        {shortBrand}
                       </span>
                       <button
                         type="button"
@@ -200,11 +283,11 @@ export function RoofingFlagshipPage() {
                     </nav>
                   </div>
                   <a
-                    href={`tel:${demoRoofing.phoneHref}`}
+                    href={`tel:${phoneHref}`}
                     className="flex min-h-[50px] items-center justify-center gap-2 rounded-[4px] bg-[#B45309] text-[15px] font-semibold text-white"
                   >
                     <Phone className="h-4 w-4" />
-                    Call {demoRoofing.phone}
+                    Call {phone}
                   </a>
                 </div>
               </div>,
@@ -229,10 +312,12 @@ export function RoofingFlagshipPage() {
             <div className="relative z-10 mx-auto flex h-full max-w-[1400px] items-end px-5 pb-12 sm:px-8 sm:pb-16">
               <div className="max-w-[680px]">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">
-                  18 Years in Denver · 4.9 ★ (248 Reviews) · Class-4 Impact Rated
+                  {yearsLabel} in {city} · {rating} ★ ({reviewCount} Reviews) · Class-4 Impact Rated
                 </p>
                 <h1 className="mt-3 font-serif text-[40px] sm:text-[54px] lg:text-[62px] font-normal leading-[1.08] tracking-[-0.015em] text-white">
-                  Architectural roofs engineered for Colorado storms.
+                  {isCustom
+                    ? `Architectural roofs engineered for ${state} storms.`
+                    : "Architectural roofs engineered for Colorado storms."}
                 </h1>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <a
@@ -258,9 +343,10 @@ export function RoofingFlagshipPage() {
               Zero-Pressure Roofing
             </p>
             <p className="mt-4 text-[18px] sm:text-[21px] leading-[1.58] text-[#2B2E33]">
-              After hail hits the Front Range, we send a full photo inspection
-              report straight to your inbox within 24 hours. No door-knocking,
-              no scare tactics, just honest repair-versus-replace guidance.
+              After severe weather hits {regionLabel}, we send a full photo
+              inspection report straight to your inbox within 24 hours. No
+              door-knocking, no scare tactics, just honest repair-versus-replace
+              guidance.
             </p>
           </section>
 
@@ -271,7 +357,7 @@ export function RoofingFlagshipPage() {
             </h2>
 
             <div className="mt-12 space-y-20">
-              {SYSTEMS.map((sys) => (
+              {systems.map((sys) => (
                 <article
                   key={sys.id}
                   className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16"
@@ -381,28 +467,14 @@ export function RoofingFlagshipPage() {
                   Local Work
                 </p>
                 <h2 className="mt-2 text-[32px] sm:text-[42px] font-medium leading-[1.1] tracking-[-0.02em]">
-                  Built for Colorado hail, wind &amp; snow.
+                  {isCustom
+                    ? `Built for ${state} wind, hail & storms.`
+                    : "Built for Colorado hail, wind & snow."}
                 </h2>
               </div>
 
               <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-                {[
-                  {
-                    title: "Wash Park Replacement",
-                    note: "Class-4 architectural shingles installed in 1 day",
-                    img: "/fieldward/real-roofer-work.jpg",
-                  },
-                  {
-                    title: "Littleton Exterior & Gables",
-                    note: "Full tear-off, flashing rebuild & magnetic nail sweep",
-                    img: "/demos/roofing/roof-exterior-craft.jpg",
-                  },
-                  {
-                    title: "Arvada Storm Assessment",
-                    note: "Drone & attic photo report ready in under 24 hours",
-                    img: "/demos/roofing/roof-detail-modern.jpg",
-                  },
-                ].map((proj) => (
+                {showcaseProjects.map((proj) => (
                   <article key={proj.title}>
                     <div className="aspect-[4/3] w-full overflow-hidden bg-black/40">
                       <img
@@ -433,11 +505,7 @@ export function RoofingFlagshipPage() {
                   type="button"
                   aria-label="Previous review"
                   onClick={() =>
-                    setReviewIdx(
-                      (i) =>
-                        (i - 1 + demoRoofing.reviews.length) %
-                        demoRoofing.reviews.length
-                    )
+                    setReviewIdx((i) => (i - 1 + reviews.length) % reviews.length)
                   }
                   className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-[4px] border border-[#D8D3C7] hover:border-[#181A1E] cursor-pointer"
                 >
@@ -446,9 +514,7 @@ export function RoofingFlagshipPage() {
                 <button
                   type="button"
                   aria-label="Next review"
-                  onClick={() =>
-                    setReviewIdx((i) => (i + 1) % demoRoofing.reviews.length)
-                  }
+                  onClick={() => setReviewIdx((i) => (i + 1) % reviews.length)}
                   className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-[4px] border border-[#D8D3C7] hover:border-[#181A1E] cursor-pointer"
                 >
                   <ArrowRight className="h-4 w-4" />
@@ -457,7 +523,7 @@ export function RoofingFlagshipPage() {
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {demoRoofing.reviews.map((rev, idx) => (
+              {reviews.map((rev, idx) => (
                 <article
                   key={rev.author}
                   className={`border-t-2 pt-5 transition-colors ${
@@ -535,14 +601,14 @@ export function RoofingFlagshipPage() {
                     Inspection request saved for {address}.
                   </p>
                   <p className="mt-1 text-[13.5px] text-[#4A4E55]">
-                    Demo preview: {name} would receive a call at {phone}.
+                    Demo preview: {name} would receive a call at {formPhone}.
                   </p>
                   <button
                     type="button"
                     onClick={() => {
                       setSubmitted(false);
                       setName("");
-                      setPhone("");
+                      setFormPhone("");
                       setAddress("");
                     }}
                     className="mt-3 text-[13px] font-semibold underline underline-offset-4 cursor-pointer"
@@ -566,9 +632,9 @@ export function RoofingFlagshipPage() {
                     <input
                       type="tel"
                       placeholder="Phone number"
-                      value={phone}
+                      value={formPhone}
                       onChange={(e) => {
-                        setPhone(e.target.value);
+                        setFormPhone(e.target.value);
                         if (error) setError("");
                       }}
                       className="h-[46px] w-full rounded-[4px] border border-[#D8D3C7] bg-white px-3.5 text-[14px] focus:border-[#181A1E] focus:outline-none"
@@ -616,20 +682,25 @@ export function RoofingFlagshipPage() {
 
             <div id="areas" className="lg:col-span-4">
               <h4 className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666]">
-                Denver Metro Service Areas
+                {regionLabel} Service Areas
               </h4>
               <p className="mt-3 text-[14px] leading-[1.7] text-[#4A4E55]">
-                {demoRoofing.serviceAreas.join(" · ")}
+                {isCustom
+                  ? `${city} · Surrounding ${state} Communities`
+                  : demoRoofing.serviceAreas.join(" · ")}
               </p>
               <p className="mt-4 font-mono text-[11.5px] whitespace-nowrap text-[#666666]">
-                {demoRoofing.licenseNumber}
+                {licenseNumber}
               </p>
             </div>
           </div>
 
           <div className="border-t border-[#E2DFD7] px-4 py-5 sm:px-8">
             <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 text-[12.5px] text-[#666666]">
-              <p>© 2026 {demoRoofing.businessName} · Sample Demo Site</p>
+              <p>
+                © 2026 {businessName} ·{" "}
+                {isCustom ? "Concept Preview by Fieldward" : "Sample Demo Site"}
+              </p>
               <a href="#top" className="hover:text-[#181A1E]">
                 Back to top ↑
               </a>

@@ -31,16 +31,20 @@ jobs:
         run: |
           set -e
           URLS=(
-            "https://emeka-studio.vercel.app/"
-            "https://emeka-studio.vercel.app/thank-you?plan=setup"
-            "https://emeka-studio.vercel.app/terms"
-            "https://emeka-studio.vercel.app/privacy"
-            "https://emeka-studio.vercel.app/api/health"
-            "https://emeka-studio.vercel.app/api/webhooks/stripe"
-            "https://emeka-studio.vercel.app/api/intake"
-            "https://emeka-studio.vercel.app/stripe/studio-mark.png"
-            "https://emeka-studio.vercel.app/stripe/product-setup-450.png"
-            "https://emeka-studio.vercel.app/stripe/product-hosting-49.png"
+            "https://getfieldward.com/"
+            "https://getfieldward.com/thank-you?plan=setup"
+            "https://getfieldward.com/terms"
+            "https://getfieldward.com/privacy"
+            "https://getfieldward.com/api/health"
+            "https://getfieldward.com/api/webhooks/stripe"
+            "https://getfieldward.com/api/intake"
+            "https://getfieldward.com/preview/demo-plumbing"
+            "https://getfieldward.com/preview/demo-hvac"
+            "https://getfieldward.com/preview/demo-roofing"
+            "https://getfieldward.com/preview/patriot-ac-and-heating"
+            "https://getfieldward.com/stripe/studio-mark.png"
+            "https://getfieldward.com/stripe/product-setup-450.png"
+            "https://getfieldward.com/stripe/product-hosting-49.png"
           )
           for u in "${URLS[@]}"; do
             code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$u")

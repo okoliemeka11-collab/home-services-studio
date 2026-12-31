@@ -1213,10 +1213,14 @@ function handleWebhookEvent(payload, stateStore, stripeCfg, sendEmailFn, openIss
     var checkSetup = validateOutboundEmail(payload.customer_email, payload.customer_email, bodySetup, "");
     if (!checkSetup.ok) return { ok: false, error: "validation_failed", reasons: checkSetup.reasons };
     sendEmailFn(payload.customer_email, "Got your payment - next step for " + dom, bodySetup);
+    var isTestSlug = /^test[-_]/i.test(String(payload.slug || ""));
+    var reinvestNote = isTestSlug
+      ? ""
+      : "\n\n[Scale Trigger] Real setup payment landed! Reinvesting ~£62/mo into Smartlead Base ($39) + 6 Google Workspace mailboxes ($27) + 2 secondary .com domains unlocks 5 to 15 clients/month.";
     sendEmailFn(
       AUTOPILOT_CONFIG.STUDIO_EMAIL,
       "PAID SETUP (" + planInfo.label + " " + planInfo.tier + "): " + biz + " (" + dom + ")",
-      "Session: " + (payload.session_id || "") + "\nCustomer: " + payload.customer_email + "\nSlug: " + (payload.slug || "") + "\nInstant Email #4 sent automatically."
+      "Session: " + (payload.session_id || "") + "\nCustomer: " + payload.customer_email + "\nSlug: " + (payload.slug || "") + "\nInstant Email #4 sent automatically." + reinvestNote
     );
     stateStore.markProcessedEvents(dedupeKeys);
     return { ok: true, duplicate: false, handled: evt };

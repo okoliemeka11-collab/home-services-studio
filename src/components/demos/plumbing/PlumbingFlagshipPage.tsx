@@ -15,106 +15,155 @@ import {
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { SmoothScrollEngine } from "@/components/motion/SmoothScrollEngine";
 import { demoPlumbing } from "@/data/prospects/demo-plumbing";
+import type { DynamicPreviewProfile } from "@/lib/dynamic-previews";
 
-const CATEGORIES = [
-  {
-    id: "leaks",
-    title: "Emergency Leaks",
-    sub: "60-min Austin dispatch",
-    img: "/demos/plumbing/plumb-water-heater.jpg",
-  },
-  {
-    id: "heaters",
-    title: "Water Heaters",
-    sub: "Same-day tankless install",
-    img: "/fieldward/fw-clean-plumbing-editorial.jpg",
-  },
-  {
-    id: "drains",
-    title: "Drain Cleaning",
-    sub: "Camera-checked clearing",
-    img: "/demos/plumbing/plumb-kitchen-sink.jpg",
-  },
-  {
-    id: "fixtures",
-    title: "Kitchen & Bath",
-    sub: "Clean drop-cloth guarantee",
-    img: "/demos/plumbing/plumb-bath-remodel.jpg",
-  },
-];
+export function PlumbingFlagshipPage({
+  prospect,
+}: {
+  prospect?: DynamicPreviewProfile;
+} = {}) {
+  const isCustom = Boolean(prospect);
+  const businessName = prospect?.businessName ?? demoPlumbing.businessName;
+  const shortBrand = prospect?.shortBrand ?? "Red River";
+  const city = prospect?.city ?? demoPlumbing.city;
+  const state = prospect?.state ?? demoPlumbing.state;
+  const phone = prospect?.phone ?? demoPlumbing.phone;
+  const phoneHref = prospect?.phoneHref ?? demoPlumbing.phoneHref;
+  const licenseNumber = prospect?.licenseNumber ?? demoPlumbing.licenseNumber;
+  const rating = prospect?.rating ?? "4.9";
+  const reviewCount = prospect?.reviewCount ?? "312";
+  const yearsLabel = prospect?.yearsLabel ?? "14 Years";
+  const regionLabel = isCustom ? `${city}, ${state}` : "Greater Austin";
+  const slug = prospect?.slug ?? demoPlumbing.slug;
+  const categories = [
+    {
+      id: "leaks",
+      title: "Emergency Leaks",
+      sub: `60-min ${city} dispatch`,
+      img: "/demos/plumbing/plumb-water-heater.jpg",
+    },
+    {
+      id: "heaters",
+      title: "Water Heaters",
+      sub: "Same-day tankless install",
+      img: "/fieldward/fw-clean-plumbing-editorial.jpg",
+    },
+    {
+      id: "drains",
+      title: "Drain Cleaning",
+      sub: "Camera-checked clearing",
+      img: "/demos/plumbing/plumb-kitchen-sink.jpg",
+    },
+    {
+      id: "fixtures",
+      title: "Kitchen & Bath",
+      sub: "Clean drop-cloth guarantee",
+      img: "/demos/plumbing/plumb-bath-remodel.jpg",
+    },
+  ];
+  const differenceCards = [
+    {
+      title: `${yearsLabel} in ${city}`,
+      text: isCustom
+        ? `Serving homeowners across ${city} and surrounding ${state} neighborhoods with licensed local plumbing crews.`
+        : "Serving South Congress, Round Rock, Cedar Park, Lakeway, and Georgetown since 2012 with licensed local crews.",
+    },
+    {
+      title: `${rating} Stars · ${reviewCount} Reviews`,
+      text: "Homeowners rate us consistently for arriving inside our promised window and leaving kitchens spotless.",
+    },
+    {
+      title: "No Surprise Hourly Billing",
+      text: "You review and approve the exact written flat-rate price before we ever turn a wrench.",
+    },
+    {
+      title: "Shoe Covers & Cleanup",
+      text: "Every tech lays drop cloths and wears shoe covers so your utility room stays cleaner than we found it.",
+    },
+    {
+      title: "Local Master Plumbers",
+      text: `Background-checked ${licenseNumber} employees. Never mystery subcontractors.`,
+    },
+    {
+      title: "2-Year Warranty",
+      text: "Every qualifying repair and fixture install is backed in writing for two full years on parts and labor.",
+    },
+  ];
+  const serviceTiers = [
+    {
+      id: "emergency",
+      name: "Emergency Leak & Pipe Repair",
+      price: "From $189 diagnostic",
+      note: `60-minute target response across ${regionLabel}`,
+      img: "/demos/plumbing/plumb-water-heater.jpg",
+      swatches: ["#0E2439", "#C87A19"],
+      detail: "Burst pipes, slab leaks, shutoff valves, copper and PEX repipes.",
+    },
+    {
+      id: "tankless",
+      name: "Tankless Water Heater Install",
+      price: "Upfront flat quote",
+      note: "Rheem, Navien & Rinnai same-day replacement",
+      img: "/fieldward/fw-clean-plumbing-editorial.jpg",
+      swatches: ["#C87A19", "#64748B"],
+      detail: "Old unit hauled away, permits handled, hot water running same day.",
+    },
+    {
+      id: "drain",
+      name: "Main Drain & Hydro-Jetting",
+      price: "Free camera check",
+      note: "Root removal with zero unnecessary yard digging",
+      img: "/demos/plumbing/plumb-kitchen-sink.jpg",
+      swatches: ["#0E2439", "#475569"],
+      detail: "See live camera footage of your line before approving any repair.",
+    },
+    {
+      id: "remodel",
+      name: "Faucet, Shower & Bath Upgrades",
+      price: "Written quote first",
+      note: "Fixtures, disposals, toilets & whole-home filtration",
+      img: "/demos/plumbing/plumb-bath-remodel.jpg",
+      swatches: ["#B8860B", "#1F2937"],
+      detail: "Modern brass, matte-black, and brushed nickel fixtures installed right.",
+    },
+  ];
+  const reviews = isCustom
+    ? [
+        {
+          author: "Marcus T.",
+          location: city,
+          rating: 5,
+          service: "Emergency Pipe Repair",
+          text: `Showed up fast, explained the exact flat-rate quote up front, and cleaned up thoroughly before leaving.`,
+        },
+        {
+          author: "Hannah R.",
+          location: city,
+          rating: 5,
+          service: "Water Heater Replacement",
+          text: `${businessName} replaced our failed water heater the same day with zero surprise fees on the invoice.`,
+        },
+        {
+          author: "David L.",
+          location: city,
+          rating: 5,
+          service: "Drain Camera & Clearing",
+          text: `Walked us through the live camera footage first and cleared the main line cleanly without tearing up the yard.`,
+        },
+      ]
+    : demoPlumbing.reviews;
+  const serviceAreasText = isCustom
+    ? `${city} · Surrounding ${state} Communities`
+    : demoPlumbing.serviceAreas.join(" · ");
+  const footerTagline = isCustom
+    ? `Honest flat-rate plumbing across ${city}, ${state}.`
+    : demoPlumbing.tagline;
 
-const DIFFERENCE_CARDS = [
-  {
-    title: "14 Years in Austin",
-    text: "Serving South Congress, Round Rock, Cedar Park, Lakeway, and Georgetown since 2012 with licensed local crews.",
-  },
-  {
-    title: "4.9 Stars · 312 Reviews",
-    text: "Homeowners rate us consistently for arriving inside our promised window and leaving kitchens spotless.",
-  },
-  {
-    title: "No Surprise Hourly Billing",
-    text: "You review and approve the exact written flat-rate price before we ever turn a wrench.",
-  },
-  {
-    title: "Shoe Covers & Cleanup",
-    text: "Every tech lays drop cloths and wears shoe covers so your utility room stays cleaner than we found it.",
-  },
-  {
-    title: "Local Master Plumbers",
-    text: "Background-checked TX Master Plumber #M-41892 employees. Never mystery subcontractors.",
-  },
-  {
-    title: "2-Year Warranty",
-    text: "Every qualifying repair and fixture install is backed in writing for two full years on parts and labor.",
-  },
-];
-
-const SERVICE_TIERS = [
-  {
-    id: "emergency",
-    name: "Emergency Leak & Pipe Repair",
-    price: "From $189 diagnostic",
-    note: "60-minute target response across Greater Austin",
-    img: "/demos/plumbing/plumb-water-heater.jpg",
-    swatches: ["#0E2439", "#C87A19"],
-    detail: "Burst pipes, slab leaks, shutoff valves, copper and PEX repipes.",
-  },
-  {
-    id: "tankless",
-    name: "Tankless Water Heater Install",
-    price: "Upfront flat quote",
-    note: "Rheem, Navien & Rinnai same-day replacement",
-    img: "/fieldward/fw-clean-plumbing-editorial.jpg",
-    swatches: ["#C87A19", "#64748B"],
-    detail: "Old unit hauled away, permits handled, hot water running same day.",
-  },
-  {
-    id: "drain",
-    name: "Main Drain & Hydro-Jetting",
-    price: "Free camera check",
-    note: "Root removal with zero unnecessary yard digging",
-    img: "/demos/plumbing/plumb-kitchen-sink.jpg",
-    swatches: ["#0E2439", "#475569"],
-    detail: "See live camera footage of your line before approving any repair.",
-  },
-  {
-    id: "remodel",
-    name: "Faucet, Shower & Bath Upgrades",
-    price: "Written quote first",
-    note: "Fixtures, disposals, toilets & whole-home filtration",
-    img: "/demos/plumbing/plumb-bath-remodel.jpg",
-    swatches: ["#B8860B", "#1F2937"],
-    detail: "Modern brass, matte-black, and brushed nickel fixtures installed right.",
-  },
-];
-
-export function PlumbingFlagshipPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [activeTier, setActiveTier] = useState(0);
   const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [formPhone, setFormPhone] = useState("");
   const [zip, setZip] = useState("");
   const [issue, setIssue] = useState("Emergency Leak");
   const [error, setError] = useState("");
@@ -146,13 +195,13 @@ export function PlumbingFlagshipPage() {
       setError("Please enter your name.");
       return;
     }
-    const digits = phone.replace(/\D/g, "");
+    const digits = formPhone.replace(/\D/g, "");
     if (digits.length < 10) {
       setError("Please enter a valid 10-digit phone number.");
       return;
     }
     if (!/^\d{5}$/.test(zip.trim())) {
-      setError("Please enter a 5-digit Austin ZIP code.");
+      setError(`Please enter a 5-digit ${city} ZIP code.`);
       return;
     }
     setError("");
@@ -163,9 +212,10 @@ export function PlumbingFlagshipPage() {
     <SmoothScrollEngine>
       <div className="min-h-screen bg-[#FAF8F5] text-[#0E2439] overflow-x-clip">
         <PreviewBanner
-          businessName={demoPlumbing.businessName}
-          isDemo
-          slug={demoPlumbing.slug}
+          businessName={businessName}
+          isDemo={!isCustom}
+          slug={slug}
+          contactEmail={prospect?.contactEmail}
         />
 
         {/* Moen-faithful Dual-Tier Sticky White Header */}
@@ -175,14 +225,14 @@ export function PlumbingFlagshipPage() {
             <div className="flex items-center gap-5">
               <span>24/7 Emergency Dispatch</span>
               <span className="whitespace-nowrap font-mono text-[11px]">
-                {demoPlumbing.licenseNumber}
+                {licenseNumber}
               </span>
             </div>
             <a
-              href={`tel:${demoPlumbing.phoneHref}`}
+              href={`tel:${phoneHref}`}
               className="font-semibold text-[#0E2439] hover:text-[#C87A19] transition-colors"
             >
-              Call {demoPlumbing.phone}
+              Call {phone}
             </a>
           </div>
 
@@ -194,7 +244,7 @@ export function PlumbingFlagshipPage() {
             >
               <Droplets className="h-5 w-5 text-[#C87A19]" />
               <span className="text-[20px] font-bold uppercase tracking-[0.06em]">
-                Red River
+                {shortBrand}
               </span>
             </a>
 
@@ -215,7 +265,7 @@ export function PlumbingFlagshipPage() {
 
             <div className="flex items-center gap-2.5">
               <a
-                href={`tel:${demoPlumbing.phoneHref}`}
+                href={`tel:${phoneHref}`}
                 className="inline-flex md:hidden h-[44px] items-center gap-1.5 rounded-full border border-[#0E2439]/20 px-3.5 text-[13px] font-semibold text-[#0E2439]"
               >
                 <Phone className="h-3.5 w-3.5" />
@@ -245,7 +295,7 @@ export function PlumbingFlagshipPage() {
               <div
                 role="dialog"
                 aria-modal="true"
-                aria-label="Red River Plumbing menu"
+                aria-label={`${businessName} menu`}
                 className="fixed inset-0 z-[200] flex justify-end bg-[#0E2439]/70 md:hidden"
                 onClick={() => setMenuOpen(false)}
               >
@@ -256,7 +306,7 @@ export function PlumbingFlagshipPage() {
                   <div>
                     <div className="flex items-center justify-between border-b border-[#E5DDD0] pb-4">
                       <span className="text-[18px] font-bold uppercase tracking-[0.06em]">
-                        Red River
+                        {shortBrand}
                       </span>
                       <button
                         type="button"
@@ -287,11 +337,11 @@ export function PlumbingFlagshipPage() {
                     </nav>
                   </div>
                   <a
-                    href={`tel:${demoPlumbing.phoneHref}`}
+                    href={`tel:${phoneHref}`}
                     className="flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#0E2439] text-[15px] font-semibold text-white"
                   >
                     <Phone className="h-4 w-4" />
-                    Call {demoPlumbing.phone}
+                    Call {phone}
                   </a>
                 </div>
               </div>,
@@ -304,7 +354,7 @@ export function PlumbingFlagshipPage() {
           <section className="relative h-[580px] sm:h-[640px] lg:h-[680px] w-full overflow-hidden bg-[#0E2439]">
             <img
               src="/demos/plumbing/plumb-hero.jpg"
-              alt="Luxury Austin kitchen remodel with matte-black faucet and marble island"
+              alt={`Modern ${city} kitchen remodel with matte-black faucet and marble island`}
               loading="eager"
               className="absolute inset-0 h-full w-full object-cover object-center"
             />
@@ -315,13 +365,13 @@ export function PlumbingFlagshipPage() {
 
             <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-end px-5 pb-10 sm:px-8 sm:pb-14 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
               <h1 className="max-w-[700px] font-serif text-[40px] sm:text-[56px] lg:text-[68px] font-normal leading-[1.04] tracking-[-0.02em] text-white">
-                Honest Austin plumbing built to last.
+                Honest {city} plumbing built to last.
               </h1>
 
               <div className="mt-5 max-w-[400px] lg:mt-0 lg:pb-1">
                 <p className="text-[15px] sm:text-[16px] leading-[1.55] text-white/90">
                   Upfront flat-rate pricing before we turn a wrench. Backed by a
-                  2-year workmanship warranty across Greater Austin.
+                  2-year workmanship warranty across {regionLabel}.
                 </p>
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                   <a
@@ -347,7 +397,7 @@ export function PlumbingFlagshipPage() {
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {CATEGORIES.map((cat) => (
+              {categories.map((cat) => (
                 <a
                   key={cat.id}
                   href="#estimate"
@@ -405,7 +455,7 @@ export function PlumbingFlagshipPage() {
               <div className="relative min-h-[380px] sm:min-h-[480px] bg-[#0E2439]">
                 <img
                   src="/demos/plumbing/plumb-bath-remodel.jpg"
-                  alt="Clean Austin bathroom remodel with freestanding soaking tub"
+                  alt={`Clean ${city} bathroom remodel with freestanding soaking tub`}
                   loading="eager"
                   className="h-full w-full object-cover object-center"
                 />
@@ -416,10 +466,10 @@ export function PlumbingFlagshipPage() {
                     ))}
                   </div>
                   <p className="mt-2 text-[22px] font-bold text-[#0E2439]">
-                    4.9 / 5.0
+                    {rating} / 5.0
                   </p>
                   <p className="text-[12px] text-[#52606D]">
-                    312 verified Austin reviews
+                    {reviewCount} verified {city} reviews
                   </p>
                 </div>
               </div>
@@ -430,15 +480,17 @@ export function PlumbingFlagshipPage() {
           <section id="reviews" className="mx-auto max-w-[1400px] px-4 pb-16 sm:px-8 sm:pb-24 scroll-mt-24">
             <div className="text-center">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#52606D]">
-                Greater Austin Homeowners
+                {regionLabel} Homeowners
               </p>
               <h2 className="mt-2 font-serif text-[32px] sm:text-[42px] leading-[1.1] text-[#0E2439]">
-                Trusted across South Congress, Cedar Park &amp; Round Rock.
+                {isCustom
+                  ? `Trusted across ${city} & surrounding ${state} neighborhoods.`
+                  : "Trusted across South Congress, Cedar Park & Round Rock."}
               </h2>
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-              {demoPlumbing.reviews.map((rev, idx) => {
+              {reviews.map((rev, idx) => {
                 const imgs = [
                   "/fieldward/fw-clean-plumbing-editorial.jpg",
                   "/demos/plumbing/plumb-water-heater.jpg",
@@ -494,14 +546,14 @@ export function PlumbingFlagshipPage() {
 
             <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-8">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5D3A2]">
-                The Red River Difference
+                The {shortBrand} Difference
               </p>
               <h2 className="mt-3 max-w-[680px] font-serif text-[36px] sm:text-[50px] leading-[1.06] text-white">
-                For anyone who relies on running water. Choose Red River.
+                For anyone who relies on running water. Choose {shortBrand}.
               </h2>
 
               <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {DIFFERENCE_CARDS.map((card) => (
+                {differenceCards.map((card) => (
                   <div
                     key={card.title}
                     className="rounded-[12px] bg-[#FAF8F5]/95 p-6 shadow-md"
@@ -532,7 +584,7 @@ export function PlumbingFlagshipPage() {
                 </h2>
 
                 <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {SERVICE_TIERS.map((tier, idx) => {
+                  {serviceTiers.map((tier, idx) => {
                     const active = idx === activeTier;
                     return (
                       <button
@@ -597,8 +649,8 @@ export function PlumbingFlagshipPage() {
                       Request received.
                     </h3>
                     <p className="mt-2 text-[14.5px] leading-[1.6] text-[#3F4E5C]">
-                      Thanks, {name}. Our Austin dispatcher would text or call{" "}
-                      <strong>{phone}</strong> within 15 minutes regarding{" "}
+                      Thanks, {name}. Our {city} dispatcher would text or call{" "}
+                      <strong>{formPhone}</strong> within 15 minutes regarding{" "}
                       <strong>{issue}</strong> in {zip}.
                     </p>
                     <p className="mt-3 rounded-[8px] bg-[#FAF8F5] border border-[#E5DDD0] px-3 py-2 text-[12px] font-mono text-[#52606D]">
@@ -609,7 +661,7 @@ export function PlumbingFlagshipPage() {
                       onClick={() => {
                         setSubmitted(false);
                         setName("");
-                        setPhone("");
+                        setFormPhone("");
                         setZip("");
                       }}
                       className="mt-5 inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#0E2439] px-6 text-[14px] font-semibold text-[#0E2439] cursor-pointer"
@@ -654,12 +706,12 @@ export function PlumbingFlagshipPage() {
                           <input
                             id="plumb-phone"
                             type="tel"
-                            value={phone}
+                            value={formPhone}
                             onChange={(e) => {
-                              setPhone(e.target.value);
+                              setFormPhone(e.target.value);
                               if (error) setError("");
                             }}
-                            placeholder="(512) 555-0194"
+                            placeholder={phone}
                             className="w-full h-[46px] rounded-[8px] border border-[#D8CFC2] px-3.5 text-[14px] focus:border-[#0E2439] focus:outline-none"
                           />
                         </div>
@@ -692,7 +744,7 @@ export function PlumbingFlagshipPage() {
                           className="w-full h-[46px] rounded-[8px] border border-[#D8CFC2] bg-white px-3.5 text-[14px] focus:border-[#0E2439] focus:outline-none"
                         >
                           <option>Emergency Leak</option>
-                          {SERVICE_TIERS.map((t) => (
+                          {serviceTiers.map((t) => (
                             <option key={t.id}>{t.name}</option>
                           ))}
                         </select>
@@ -725,17 +777,17 @@ export function PlumbingFlagshipPage() {
             <div className="lg:col-span-6">
               <p className="inline-flex items-center gap-2 text-[20px] font-bold uppercase tracking-[0.06em]">
                 <Droplets className="h-5 w-5 text-[#C87A19]" />
-                Red River Plumbing
+                {isCustom ? businessName : "Red River Plumbing"}
               </p>
               <p className="mt-3 max-w-[420px] text-[14.5px] leading-[1.6] text-[#3F4E5C]">
-                {demoPlumbing.tagline} Licensed, bonded, and ready 24/7.
+                {footerTagline} Licensed, bonded, and ready 24/7.
               </p>
               <a
-                href={`tel:${demoPlumbing.phoneHref}`}
+                href={`tel:${phoneHref}`}
                 className="mt-5 inline-flex min-h-[45px] items-center justify-center gap-2 rounded-full bg-[#0E2439] px-6 text-[14px] font-semibold text-white"
               >
                 <Phone className="h-4 w-4" />
-                {demoPlumbing.phone}
+                {phone}
               </a>
             </div>
 
@@ -756,19 +808,22 @@ export function PlumbingFlagshipPage() {
 
             <div className="lg:col-span-3">
               <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#52606D]">
-                Greater Austin
+                {regionLabel}
               </h3>
               <p className="mt-3 text-[14px] leading-[1.7] text-[#3F4E5C]">
-                {demoPlumbing.serviceAreas.join(" · ")}
+                {serviceAreasText}
               </p>
               <p className="mt-4 font-mono text-[11.5px] whitespace-nowrap text-[#52606D]">
-                {demoPlumbing.licenseNumber}
+                {licenseNumber}
               </p>
             </div>
           </div>
           <div className="border-t border-[#D8CFC2] px-4 py-5 sm:px-8">
             <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 text-[12.5px] text-[#52606D]">
-              <p>© 2026 {demoPlumbing.businessName} · Sample Demo Site</p>
+              <p>
+                © 2026 {businessName} ·{" "}
+                {isCustom ? "Concept Preview by Fieldward" : "Sample Demo Site"}
+              </p>
               <a href="#top" className="hover:text-[#0E2439]">
                 Back to top ↑
               </a>

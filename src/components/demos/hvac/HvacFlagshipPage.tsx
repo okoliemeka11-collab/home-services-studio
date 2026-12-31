@@ -14,53 +14,96 @@ import {
 import { PreviewBanner } from "@/components/PreviewBanner";
 import { SmoothScrollEngine } from "@/components/motion/SmoothScrollEngine";
 import { demoHvac } from "@/data/prospects/demo-hvac";
+import type { DynamicPreviewProfile } from "@/lib/dynamic-previews";
 
-const STEPS = [
-  {
-    num: "01",
-    title: "2-Hour Arrival Window",
-    text: "Text alerts when your tech is 20 minutes away so you never wait around the house.",
-    img: "/fieldward/real-hvac-tech.jpg",
-  },
-  {
-    num: "02",
-    title: "Honest Diagnostics",
-    text: "Zero sales commissions. We show the failed part first and repair before replacing.",
-    img: "/demos/hvac/hvac-thermostat-interior.jpg",
-  },
-  {
-    num: "03",
-    title: "Upfront Flat Price",
-    text: "Approve your exact repair or SEER2 heat pump quote before we begin any work.",
-    img: "/demos/hvac/hvac-hero.jpg",
-  },
-  {
-    num: "04",
-    title: "Balanced Comfort",
-    text: "Every room load-calculated and airflow-tested so July bills stay noticeably lower.",
-    img: "/demos/hvac/hvac-home-exterior.jpg",
-  },
-];
+export function HvacFlagshipPage({
+  prospect,
+}: {
+  prospect?: DynamicPreviewProfile;
+} = {}) {
+  const isCustom = Boolean(prospect);
+  const businessName = prospect?.businessName ?? demoHvac.businessName;
+  const shortBrand = prospect?.shortBrand ?? "summit air";
+  const city = prospect?.city ?? demoHvac.city;
+  const state = prospect?.state ?? demoHvac.state;
+  const phone = prospect?.phone ?? demoHvac.phone;
+  const phoneHref = prospect?.phoneHref ?? demoHvac.phoneHref;
+  const licenseNumber = prospect?.licenseNumber ?? demoHvac.licenseNumber;
+  const rating = prospect?.rating ?? "4.9";
+  const reviewCount = prospect?.reviewCount ?? "418";
+  const regionLabel = isCustom ? `${city}, ${state}` : "Phoenix Valley";
+  const slug = prospect?.slug ?? demoHvac.slug;
+  const steps = [
+    {
+      num: "01",
+      title: "2-Hour Arrival Window",
+      text: "Text alerts when your tech is 20 minutes away so you never wait around the house.",
+      img: "/fieldward/real-hvac-tech.jpg",
+    },
+    {
+      num: "02",
+      title: "Honest Diagnostics",
+      text: "Zero sales commissions. We show the failed part first and repair before replacing.",
+      img: "/demos/hvac/hvac-thermostat-interior.jpg",
+    },
+    {
+      num: "03",
+      title: "Upfront Flat Price",
+      text: "Approve your exact repair or SEER2 heat pump quote before we begin any work.",
+      img: "/demos/hvac/hvac-hero.jpg",
+    },
+    {
+      num: "04",
+      title: "Balanced Comfort",
+      text: "Every room load-calculated and airflow-tested so summer bills stay noticeably lower.",
+      img: "/demos/hvac/hvac-home-exterior.jpg",
+    },
+  ];
+  const useCases = [
+    {
+      title: "Same-Day AC Repair",
+      sub: "Capacitors, coils & warm vents fixed today",
+      img: "/fieldward/real-hvac-tech.jpg",
+    },
+    {
+      title: "Heat Pumps & SEER2",
+      sub: isCustom
+        ? `Variable-speed upgrades for lower ${state} bills`
+        : "Variable-speed upgrades for lower SRP bills",
+      img: "/demos/hvac/hvac-thermostat-interior.jpg",
+    },
+    {
+      title: "Ductless Mini-Splits",
+      sub: "Quiet cooling for garages & additions in 1 day",
+      img: "/demos/hvac/hvac-hero.jpg",
+    },
+  ];
+  const reviews = isCustom
+    ? [
+        {
+          author: "Carlos M.",
+          location: city,
+          rating: 5,
+          service: "Same-Day AC Repair",
+          text: `Our AC went out in the afternoon and ${businessName} had us cool again before dinner with honest flat-rate pricing.`,
+        },
+        {
+          author: "Rachel B.",
+          location: city,
+          rating: 5,
+          service: "Heat Pump Upgrade",
+          text: `Zero high-pressure sales pitch. They showed us the exact issue, laid out clean options, and wrapped up right on time.`,
+        },
+        {
+          author: "Trevor S.",
+          location: city,
+          rating: 5,
+          service: "Seasonal Tune-Up",
+          text: `Arrived right inside the text window, walked through airflow readings, and left everything spotless.`,
+        },
+      ]
+    : demoHvac.reviews;
 
-const USE_CASES = [
-  {
-    title: "Same-Day AC Repair",
-    sub: "Capacitors, coils & warm vents fixed today",
-    img: "/fieldward/real-hvac-tech.jpg",
-  },
-  {
-    title: "Heat Pumps & SEER2",
-    sub: "Variable-speed upgrades for lower SRP bills",
-    img: "/demos/hvac/hvac-thermostat-interior.jpg",
-  },
-  {
-    title: "Ductless Mini-Splits",
-    sub: "Quiet cooling for garages & casitas in 1 day",
-    img: "/demos/hvac/hvac-hero.jpg",
-  },
-];
-
-export function HvacFlagshipPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -100,7 +143,7 @@ export function HvacFlagshipPage() {
       return;
     }
     if (!/^\d{5}$/.test(zip.trim())) {
-      setError("Enter a valid 5-digit Phoenix ZIP code.");
+      setError(`Enter a valid 5-digit ${city} ZIP code.`);
       return;
     }
     setError("");
@@ -111,19 +154,22 @@ export function HvacFlagshipPage() {
     <SmoothScrollEngine>
       <div className="min-h-screen bg-[#FFFFFF] text-[#1E1713] overflow-x-clip">
         <PreviewBanner
-          businessName={demoHvac.businessName}
-          isDemo
-          slug={demoHvac.slug}
+          businessName={businessName}
+          isDemo={!isCustom}
+          slug={slug}
+          contactEmail={prospect?.contactEmail}
         />
 
         {/* Mill-faithful Terracotta Announcement Bar */}
         <div className="bg-[#C85A2B] px-4 py-3 text-center text-[13px] font-medium text-white">
-          Same-day AC repair across Phoenix, Scottsdale &amp; Tempe ·{" "}
+          {isCustom
+            ? `Same-day AC repair across ${city}, ${state} · `
+            : "Same-day AC repair across Phoenix, Scottsdale & Tempe · "}
           <a
-            href={`tel:${demoHvac.phoneHref}`}
+            href={`tel:${phoneHref}`}
             className="font-semibold underline underline-offset-2"
           >
-            Call {demoHvac.phone}
+            Call {phone}
           </a>
         </div>
 
@@ -133,7 +179,7 @@ export function HvacFlagshipPage() {
             <a href="#top" className="inline-flex items-center gap-2 text-[#0F2D27]">
               <ThermometerSun className="h-5 w-5 text-[#C85A2B]" />
               <span className="font-quilt text-[22px] font-semibold tracking-[-0.02em]">
-                summit air
+                {shortBrand}
               </span>
             </a>
 
@@ -174,7 +220,7 @@ export function HvacFlagshipPage() {
               <div
                 role="dialog"
                 aria-modal="true"
-                aria-label="Summit Air menu"
+                aria-label={`${businessName} menu`}
                 className="fixed inset-0 z-[200] flex justify-end bg-[#0F2D27]/75 md:hidden"
                 onClick={() => setMenuOpen(false)}
               >
@@ -185,7 +231,7 @@ export function HvacFlagshipPage() {
                   <div>
                     <div className="flex items-center justify-between border-b border-[#E4DDD2] pb-4">
                       <span className="font-quilt text-[22px] font-semibold text-[#0F2D27]">
-                        summit air
+                        {shortBrand}
                       </span>
                       <button
                         type="button"
@@ -215,11 +261,11 @@ export function HvacFlagshipPage() {
                     </nav>
                   </div>
                   <a
-                    href={`tel:${demoHvac.phoneHref}`}
+                    href={`tel:${phoneHref}`}
                     className="flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#0F2D27] text-[15px] font-semibold text-white"
                   >
                     <Phone className="h-4 w-4" />
-                    Call {demoHvac.phone}
+                    Call {phone}
                   </a>
                 </div>
               </div>,
@@ -233,7 +279,7 @@ export function HvacFlagshipPage() {
             <div className="grid h-full w-full grid-cols-1 lg:grid-cols-3">
               <img
                 src="/demos/hvac/hvac-hero.jpg"
-                alt="Bright sunlit Phoenix living room staying cool"
+                alt={`Bright sunlit ${city} living room staying cool`}
                 loading="eager"
                 className="h-full w-full object-cover object-center"
               />
@@ -258,13 +304,23 @@ export function HvacFlagshipPage() {
 
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-5 text-center">
               <h1 className="max-w-[820px] font-quilt text-[42px] sm:text-[62px] lg:text-[74px] font-normal leading-[1.03] tracking-[-0.02em] text-white">
-                Beat 112° heat.
-                <br />
-                Skip the sales pitch.
+                {isCustom ? (
+                  <>
+                    Fast {city} cooling.
+                    <br />
+                    Skip the sales pitch.
+                  </>
+                ) : (
+                  <>
+                    Beat 112° heat.
+                    <br />
+                    Skip the sales pitch.
+                  </>
+                )}
               </h1>
               <p className="mt-5 max-w-[540px] text-[15.5px] sm:text-[17.5px] leading-[1.55] text-white/90">
                 Honest, no-commission AC repair and quiet heat pump upgrades
-                across the Phoenix Valley.
+                across {regionLabel}.
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                 <a
@@ -286,11 +342,11 @@ export function HvacFlagshipPage() {
           {/* S2: Minimal Trust Strip */}
           <section className="border-b border-[#EAE3D8] bg-[#F8F6F1] py-6">
             <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-x-10 gap-y-3 px-4 font-mono text-[12px] font-semibold uppercase tracking-[0.12em] text-[#5C524C]">
-              <span className="whitespace-nowrap">AZ ROC #319842</span>
+              <span className="whitespace-nowrap">{licenseNumber}</span>
               <span>NATE Certified</span>
               <span>No-Commission Techs</span>
               <span>0% APR Financing</span>
-              <span>4.9 ★ Google Rating</span>
+              <span>{rating} ★ Google Rating</span>
             </div>
           </section>
 
@@ -320,7 +376,7 @@ export function HvacFlagshipPage() {
                 ref={trackRef}
                 className="mt-10 flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
-                {STEPS.map((st) => (
+                {steps.map((st) => (
                   <article
                     key={st.num}
                     className="w-[290px] sm:w-[330px] shrink-0 snap-start overflow-hidden rounded-[22px] border border-[#EAE3D8] bg-[#F8F6F1]"
@@ -354,11 +410,15 @@ export function HvacFlagshipPage() {
           <section className="mx-auto max-w-[1400px] px-4 pb-16 sm:px-8 sm:pb-24">
             <div className="mx-auto max-w-[780px] text-center">
               <p className="font-quilt text-[38px] sm:text-[56px] leading-[1.06] tracking-[-0.02em]">
-                <span className="text-[#0F2D27]">418+ Valley homes</span>{" "}
+                <span className="text-[#0F2D27]">
+                  {isCustom ? `${reviewCount}+ ${city} homes` : "418+ Valley homes"}
+                </span>{" "}
                 <span className="text-[#1E1713]">kept cool every summer</span>
               </p>
               <p className="mt-3 text-[16px] text-[#5C524C]">
-                Licensed Arizona cooling specialists serving Phoenix, Scottsdale, Mesa, and Gilbert.
+                {isCustom
+                  ? `Licensed ${state} cooling specialists serving ${city} and nearby neighborhoods.`
+                  : "Licensed Arizona cooling specialists serving Phoenix, Scottsdale, Mesa, and Gilbert."}
               </p>
             </div>
 
@@ -366,7 +426,7 @@ export function HvacFlagshipPage() {
               <div className="overflow-hidden rounded-[24px] bg-[#F8F6F1] aspect-[16/9] max-h-[560px]">
                 <img
                   src="/demos/hvac/hvac-hero.jpg"
-                  alt="Calm sunlit Phoenix living room"
+                  alt={`Calm sunlit ${city} living room`}
                   loading="eager"
                   className="h-full w-full object-cover object-center"
                 />
@@ -411,7 +471,7 @@ export function HvacFlagshipPage() {
           <section className="relative h-[480px] sm:h-[580px] w-full overflow-hidden bg-[#0F2D27]">
             <img
               src="/demos/hvac/hvac-home-exterior.jpg"
-              alt="Modern white stucco Phoenix home exterior under blue sky"
+              alt={`Modern white stucco ${city} home exterior under blue sky`}
               loading="eager"
               className="h-full w-full object-cover object-center"
             />
@@ -446,10 +506,10 @@ export function HvacFlagshipPage() {
           {/* S6: 3-Column Equal Vertical Use-Case Cards */}
           <section id="services" className="mx-auto max-w-[1400px] px-4 py-16 sm:px-8 sm:py-24 scroll-mt-20">
             <h2 className="text-center text-[32px] sm:text-[46px] font-semibold tracking-[-0.025em] text-[#1E1713]">
-              Built for Phoenix homes
+              Built for {city} homes
             </h2>
             <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-              {USE_CASES.map((u) => (
+              {useCases.map((u) => (
                 <a
                   key={u.title}
                   href="#quote"
@@ -481,10 +541,12 @@ export function HvacFlagshipPage() {
             <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
               <div className="mx-auto max-w-[600px] text-center">
                 <h2 className="text-[32px] sm:text-[44px] font-semibold tracking-[-0.025em] text-[#1E1713]">
-                  What Valley homeowners say
+                  What {isCustom ? city : "Valley"} homeowners say
                 </h2>
                 <p className="mt-2 text-[15.5px] text-[#5C524C]">
-                  Real repairs from Arcadia, Scottsdale, and Tempe.
+                  {isCustom
+                    ? `Real heating and cooling repairs across ${regionLabel}.`
+                    : "Real repairs from Arcadia, Scottsdale, and Tempe."}
                 </p>
               </div>
 
@@ -496,7 +558,7 @@ export function HvacFlagshipPage() {
                   </p>
                   <div className="my-6">
                     <p className="text-[54px] font-semibold leading-none tracking-[-0.03em]">
-                      4.9
+                      {rating}
                     </p>
                     <div className="mt-2 flex items-center gap-1 text-[#C85A2B]">
                       {[...Array(5)].map((_, i) => (
@@ -504,15 +566,15 @@ export function HvacFlagshipPage() {
                       ))}
                     </div>
                     <p className="mt-2 text-[14px] text-white/75">
-                      418 reviews across Phoenix Valley
+                      {reviewCount} reviews across {regionLabel}
                     </p>
                   </div>
                   <p className="font-mono text-[11px] text-white/60">
-                    AZ ROC #319842
+                    {licenseNumber}
                   </p>
                 </div>
 
-                {demoHvac.reviews.map((rev) => (
+                {reviews.map((rev) => (
                   <article
                     key={rev.author}
                     className="flex flex-col justify-between rounded-[22px] border border-[#E4DDD2] bg-white p-7"
@@ -639,14 +701,18 @@ export function HvacFlagshipPage() {
             </div>
             <div>
               <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5C524C]">
-                Phoenix Valley
+                {regionLabel}
               </h3>
               <p className="mt-3 text-[14px] leading-[1.7] text-[#5C524C]">
-                {demoHvac.serviceAreas.slice(0, 4).join(" · ")}
+                {isCustom
+                  ? `${city} & Surrounding ${state} Areas`
+                  : demoHvac.serviceAreas.slice(0, 4).join(" · ")}
               </p>
-              <p className="mt-1 text-[14px] leading-[1.7] text-[#5C524C]">
-                {demoHvac.serviceAreas.slice(4).join(" · ")}
-              </p>
+              {!isCustom && (
+                <p className="mt-1 text-[14px] leading-[1.7] text-[#5C524C]">
+                  {demoHvac.serviceAreas.slice(4).join(" · ")}
+                </p>
+              )}
             </div>
             <div>
               <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5C524C]">
@@ -659,19 +725,22 @@ export function HvacFlagshipPage() {
                 Dispatch
               </h3>
               <a
-                href={`tel:${demoHvac.phoneHref}`}
+                href={`tel:${phoneHref}`}
                 className="mt-3 inline-block text-[16px] font-semibold text-[#0F2D27]"
               >
-                {demoHvac.phone}
+                {phone}
               </a>
               <p className="mt-2 font-mono text-[11.5px] whitespace-nowrap text-[#5C524C]">
-                {demoHvac.licenseNumber}
+                {licenseNumber}
               </p>
             </div>
           </div>
           <div className="border-t border-[#E4DDD2] px-4 py-5 sm:px-8">
             <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 text-[12.5px] text-[#5C524C]">
-              <p>© 2026 {demoHvac.businessName} · Sample Demo Site</p>
+              <p>
+                © 2026 {businessName} ·{" "}
+                {isCustom ? "Concept Preview by Fieldward" : "Sample Demo Site"}
+              </p>
               <a href="#top" className="hover:text-[#0F2D27]">
                 Back to top ↑
               </a>

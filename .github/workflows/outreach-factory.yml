@@ -1,0 +1,59 @@
+name: Fieldward Zero-Budget Outreach Factory
+
+on:
+  schedule:
+    - cron: "30 10 * * 0" # Sundays 10:30 UTC
+  workflow_dispatch:
+    inputs:
+      city:
+        description: 'Target US metro (e.g. "Tampa, FL")'
+        required: false
+        default: "Tampa, FL"
+      trade:
+        description: "Trade: plumbing, hvac, or roofing"
+        required: false
+        default: "plumbing"
+      max_leads:
+        description: "Max Apify Maps leads per run (keep <=25 for $5/mo free tier)"
+        required: false
+        default: "20"
+
+permissions:
+  contents: write
+
+jobs:
+  build-outreach-queues:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - name: Run £0/mo Outreach & Dynamic Preview Pipeline
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          REOON_API_KEY: ${{ secrets.REOON_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$APIFY_TOKEN" ] && [ -z "$SERPER_API_KEY" ] && [ -z "$REOON_API_KEY" ] && [ -z "$GEMINI_API_KEY" ]; then
+            echo "No optional free API secrets configured yet; running safe --offline rebuild."
+            npm run outreach:pipeline -- --offline
+          else
+            npm run outreach:pipeline -- --city "${{ github.event.inputs.city || 'Tampa, FL' }}" --trade "${{ github.event.inputs.trade || 'plumbing' }}" --max-leads "${{ github.event.inputs.max_leads || '20' }}"
+          fi
+      - name: Verify autopilot + queue lint tests
+        run: npm run test:autopilot
+      - name: Commit updated queues & dynamic preview profiles
+        run: |
+          git config user.name "fieldward-ops-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ops/prospects.csv ops/outreach/drip-queue.json ops/outreach/contact-form-queue.md ops/outreach/verified-cache.json ops/outreach/hunter-batch-02.csv src/data/generated-prospects.json
+          if git diff --cached --quiet; then
+            echo "No queue changes to commit."
+          else
+            git commit -m "chore(outreach): weekly zero-budget queue and dynamic previews update"
+            git push
+          fi
