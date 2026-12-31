@@ -8,7 +8,7 @@ import sharp from "sharp";
 
 const ROOT = process.cwd();
 const FB_DIR = path.join(ROOT, "ops", "marketing", "facebook-pack");
-const HANDLE = "@emekaokolistudio";
+const HANDLE = "@getfieldward";
 const BEFORE_SRC = path.join(
   ROOT,
   "ops",

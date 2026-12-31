@@ -142,7 +142,7 @@ export function FieldwardFooter() {
 
           <div className="flex items-center gap-2.5">
             <a
-              href="https://www.instagram.com/emekaokolistudio/"
+              href="https://www.instagram.com/getfieldward/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
