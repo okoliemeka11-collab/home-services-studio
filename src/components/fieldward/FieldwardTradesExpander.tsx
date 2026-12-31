@@ -61,12 +61,13 @@ export function FieldwardTradesExpander() {
       className="bg-[#0E1116] pt-20 sm:pt-28 pb-16 sm:pb-24 text-white scroll-mt-16"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="mx-auto max-w-[680px] text-center">
+        <div className="mx-auto max-w-[900px] text-center">
           <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#C8F31D]">
             Built For Every Trade
           </p>
           <h2 className="mt-3 text-[34px] sm:text-[48px] font-semibold leading-[1.08] tracking-[-0.032em] text-white">
-            Keep your trucks booked year-round
+            Keep your trucks booked{" "}
+            <span className="whitespace-nowrap">year-round</span>
           </h2>
         </div>
 
@@ -101,7 +102,9 @@ export function FieldwardTradesExpander() {
                   src={panel.imageSrc}
                   alt={`${panel.label} contractors at work`}
                   loading="eager"
-                  className={`h-full w-full object-cover object-center transition-transform duration-700 ${
+                  className={`h-full w-full object-cover ${
+                    panel.id === "commercial" ? "object-[78%_20%]" : "object-center"
+                  } transition-transform duration-700 ${
                     isActive
                       ? "scale-[1.01]"
                       : "scale-[1.05] brightness-[0.55] group-hover:brightness-[0.7]"

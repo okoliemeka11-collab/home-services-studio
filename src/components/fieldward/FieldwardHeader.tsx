@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { FieldwardLogo } from "./FieldwardLogo";
@@ -17,17 +18,25 @@ const NAV_LINKS = [
 export function FieldwardHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const triggerBtnRef = useRef<HTMLButtonElement>(null);
   const setupUrl = buildStripePaymentUrl("setup", { slug: "fieldward-direct" });
 
   useEffect(() => {
-    const onScroll = () => {
+    setMounted(true);
+    const updateScroll = () => {
       setScrolled(window.scrollY >= 520);
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("resize", updateScroll, { passive: true });
+    const interval = window.setInterval(updateScroll, 250);
+    return () => {
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
+      window.clearInterval(interval);
+    };
   }, []);
 
   useEffect(() => {
@@ -52,10 +61,10 @@ export function FieldwardHeader() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 h-[72px] transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 h-[72px] ${
           scrolled
-            ? "bg-white/95 backdrop-blur-md border-b border-[#E4E2DC] shadow-[0_6px_24px_rgba(14,17,22,0.06)]"
-            : "bg-gradient-to-b from-[#0E1116]/65 via-[#0E1116]/25 to-transparent border-b border-transparent"
+            ? "bg-white border-b border-[#E4E2DC] shadow-[0_6px_24px_rgba(14,17,22,0.06)]"
+            : "bg-gradient-to-b from-[#0E1116]/70 via-[#0E1116]/30 to-transparent border-b border-transparent"
         }`}
       >
         <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-8">
@@ -151,77 +160,80 @@ export function FieldwardHeader() {
         </div>
       </header>
 
-      {/* Accessible Mobile Drawer */}
-      {menuOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Fieldward mobile navigation"
-          className="fixed inset-0 z-[110] bg-[#0E1116]/65 backdrop-blur-xs lg:hidden"
-          onClick={() => setMenuOpen(false)}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="ml-auto flex h-full w-full max-w-[340px] flex-col justify-between bg-[#0E1116] p-6 text-white shadow-2xl"
-          >
-            <div>
-              <div className="flex items-center justify-between">
-                <FieldwardLogo variant="light" />
-                <button
-                  ref={closeBtnRef}
-                  type="button"
-                  onClick={() => setMenuOpen(false)}
-                  aria-label="Close navigation menu"
-                  className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 cursor-pointer"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
+      {/* Accessible Mobile Drawer rendered in a document.body portal to avoid compositing/clip issues over video */}
+      {mounted && menuOpen
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Fieldward mobile navigation"
+              className="fixed inset-0 z-[200] flex justify-end bg-[#0E1116]/80 lg:hidden"
+              onClick={() => setMenuOpen(false)}
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="flex h-full w-full max-w-[340px] flex-col justify-between bg-[#0E1116] p-6 text-white shadow-2xl border-l border-white/10"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <FieldwardLogo variant="light" />
+                    <button
+                      ref={closeBtnRef}
+                      type="button"
+                      onClick={() => setMenuOpen(false)}
+                      aria-label="Close navigation menu"
+                      className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10 cursor-pointer"
+                    >
+                      <X className="h-5 w-5" />
+                    </button>
+                  </div>
 
-              <nav aria-label="Mobile links" className="mt-8 flex flex-col">
-                {NAV_LINKS.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="border-b border-white/10 py-4 text-[18px] font-semibold text-white/95 hover:text-[#C8F31D] transition-colors"
+                  <nav aria-label="Mobile links" className="mt-8 flex flex-col">
+                    {NAV_LINKS.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setMenuOpen(false)}
+                        className="border-b border-white/10 py-4 text-[18px] font-semibold text-white/95 hover:text-[#C8F31D] transition-colors"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                    <a
+                      href="mailto:okoli.emeka11@gmail.com"
+                      onClick={() => setMenuOpen(false)}
+                      className="border-b border-white/10 py-4 text-[16px] font-medium text-white/75 hover:text-white transition-colors"
+                    >
+                      okoli.emeka11@gmail.com
+                    </a>
+                  </nav>
+                </div>
+
+                <div className="space-y-3 pt-6">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      openPreviewRequestModal();
+                    }}
+                    className="flex min-h-[50px] w-full items-center justify-center rounded-full bg-[#2546F0] px-6 text-[15px] font-semibold text-white hover:bg-[#1B35C9] transition-colors cursor-pointer"
                   >
-                    {link.label}
+                    Get Free Preview
+                  </button>
+                  <a
+                    href={setupUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[50px] w-full items-center justify-center rounded-full border border-white/25 bg-white/5 px-6 text-[15px] font-semibold text-white hover:bg-white/10 transition-colors"
+                  >
+                    Ready? Pay $450
                   </a>
-                ))}
-                <a
-                  href="mailto:okoli.emeka11@gmail.com"
-                  onClick={() => setMenuOpen(false)}
-                  className="border-b border-white/10 py-4 text-[16px] font-medium text-white/75 hover:text-white transition-colors"
-                >
-                  okoli.emeka11@gmail.com
-                </a>
-              </nav>
-            </div>
-
-            <div className="space-y-3 pt-6">
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  openPreviewRequestModal();
-                }}
-                className="flex min-h-[50px] w-full items-center justify-center rounded-full bg-[#2546F0] px-6 text-[15px] font-semibold text-white hover:bg-[#1B35C9] transition-colors cursor-pointer"
-              >
-                Get Free Preview
-              </button>
-              <a
-                href={setupUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[50px] w-full items-center justify-center rounded-full border border-white/25 bg-white/5 px-6 text-[15px] font-semibold text-white hover:bg-white/10 transition-colors"
-              >
-                Ready? Pay $450
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
     </>
   );
 }
