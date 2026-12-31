@@ -32,11 +32,11 @@ var AUTOPILOT_CONFIG = {
   STRIPE_CONFIG_RAW_URL:
     "https://raw.githubusercontent.com/okoliemeka11-collab/home-services-studio/main/ops/stripe-config.json",
   GITHUB_REPO: "okoliemeka11-collab/home-services-studio",
-  DEFAULT_SETUP_LINK: "https://buy.stripe.com/test_eVqaEXgEQ9MX0pJ6hDcEw00",
-  DEFAULT_HOSTING_LINK: "https://buy.stripe.com/test_8x2cN54W8gbl5K3axTcEw01",
-  DEFAULT_PORTAL_URL: "https://billing.stripe.com/p/login/test_eVqaEXgEQ9MX0pJ6hDcEw00",
-  DEFAULT_GROWTH_SETUP_LINK: "https://buy.stripe.com/test_bJe28r2O06ALa0jfSdcEw02",
-  DEFAULT_FLEET_SETUP_LINK: "https://buy.stripe.com/test_6oU9AT88kcZ97Sb5dzcEw05",
+  DEFAULT_SETUP_LINK: "https://buy.stripe.com/14A4gzbgN0pU65xa6C4wM00",
+  DEFAULT_HOSTING_LINK: "https://buy.stripe.com/aFa3cvacJ4GadxZ1A64wM01",
+  DEFAULT_PORTAL_URL: "https://billing.stripe.com/p/login/14A4gzbgN0pU65xa6C4wM00",
+  DEFAULT_GROWTH_SETUP_LINK: "https://buy.stripe.com/fZudR94Sp0pU1PhemS4wM02",
+  DEFAULT_FLEET_SETUP_LINK: "https://buy.stripe.com/eVq14n98FegK3Xp0w24wM05",
 };
 
 var LABELS = {
