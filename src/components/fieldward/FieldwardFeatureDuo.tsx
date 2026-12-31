@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { PhoneCall, Play, Star } from "lucide-react";
+import { Play, Star } from "lucide-react";
 import { openPreviewRequestModal } from "@/components/studio/PreviewRequestModal";
 
 export function FieldwardFeatureDuo() {
@@ -58,15 +58,21 @@ export function FieldwardFeatureDuo() {
                 </p>
               </div>
 
-              {/* Center Real Van Photo Card */}
-              <div className="w-[180px] sm:w-[196px] overflow-hidden rounded-[18px] border-2 border-white bg-[#0E1116] shadow-[0_24px_48px_rgba(14,17,22,0.22)]">
-                <img
-                  src="/fieldward/real-van-dispatch.jpg"
-                  alt="Field technician holding a red toolbox beside an open service van"
-                  loading="eager"
-                  className="h-[220px] sm:h-[240px] w-full object-cover object-[36%_25%]"
-                />
-              </div>
+              {/* Center Live Mobile Demo Screenshot Frame */}
+              <Link
+                href="/preview/demo-plumbing"
+                aria-label="Preview Red River Plumbing mobile site"
+                className="block w-[152px] sm:w-[166px] shrink-0 overflow-hidden rounded-[26px] border-[5px] border-[#0E1116] bg-[#0E1116] p-1 shadow-[0_24px_48px_rgba(14,17,22,0.24)] transition-transform duration-300 hover:-translate-y-1"
+              >
+                <div className="overflow-hidden rounded-[20px] bg-white">
+                  <img
+                    src="/fieldward/demos/plumbing-mobile.jpg"
+                    alt="Live mobile screenshot of the Red River Plumbing website built by Fieldward"
+                    loading="eager"
+                    className="h-[268px] sm:h-[296px] w-full object-cover object-top"
+                  />
+                </div>
+              </Link>
 
               {/* Right Live Preview Badge Card */}
               <div className="w-[162px] sm:w-[172px] -translate-y-3 rounded-[16px] border border-[#E4E2DC] bg-white p-4 shadow-[0_18px_40px_rgba(14,17,22,0.12)]">
@@ -119,38 +125,19 @@ export function FieldwardFeatureDuo() {
 
           {/* Centered Mobile Device Frame Showcase */}
           <div className="relative mt-8 flex justify-center">
-            <div className="relative w-[240px] sm:w-[270px] rounded-[34px] border-[7px] border-[#0E1116] bg-[#0E1116] p-1.5 shadow-[0_32px_64px_rgba(14,17,22,0.22)]">
-              <div className="overflow-hidden rounded-[26px] bg-white">
-                {/* Mobile Trade Hero */}
-                <div className="relative h-[220px] sm:h-[250px] overflow-hidden bg-[#0E1116]">
-                  <img
-                    src="/fieldward/real-hvac-tech.jpg"
-                    alt="Real HVAC technician inspecting an outdoor residential AC condenser"
-                    loading="eager"
-                    className="h-full w-full object-cover object-center"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0E1116]/85 via-[#0E1116]/15 to-transparent" />
-                  <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
-                    <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-[#C8F31D]">
-                      Same-Day Dispatch
-                    </p>
-                    <p className="mt-0.5 text-[16px] font-bold leading-tight">
-                      Summit Air &amp; Heating
-                    </p>
-                  </div>
-                </div>
-                {/* 1-Tap Thumb-Zone Call Bar */}
-                <div className="p-3.5">
-                  <div className="flex items-center justify-center gap-2 rounded-full bg-[#2546F0] py-2.5 text-[12px] font-semibold text-white">
-                    <PhoneCall className="h-3.5 w-3.5" />
-                    Tap to Call Dispatch
-                  </div>
-                </div>
+            <div className="relative w-[228px] sm:w-[248px] rounded-[36px] border-[7px] border-[#0E1116] bg-[#0E1116] p-1.5 shadow-[0_32px_64px_rgba(14,17,22,0.24)]">
+              <div className="overflow-hidden rounded-[28px] bg-white">
+                <img
+                  src="/fieldward/demos/hvac-mobile.jpg"
+                  alt="Live mobile screenshot of the Summit Air & Heating website built by Fieldward"
+                  loading="eager"
+                  className="h-[350px] sm:h-[388px] w-full object-cover object-top"
+                />
               </div>
 
               {/* M3 Floating Pill Trigger mirroring "Watch the film" */}
               <Link
-                href="/preview/demo-plumbing"
+                href="/preview/demo-hvac"
                 className="absolute -bottom-4 left-1/2 -translate-x-1/2 inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 text-[13px] font-semibold text-[#0E1116] shadow-[0_12px_30px_rgba(14,17,22,0.18)] border border-[#E4E2DC] transition-transform hover:scale-[1.03] hover:text-[#2546F0]"
               >
                 <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#2546F0] text-white">

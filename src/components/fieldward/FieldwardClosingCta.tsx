@@ -8,8 +8,8 @@ export function FieldwardClosingCta() {
       {/* S7: Centered dark-scrimmed real workshop closer card (Square mechanic mirror) */}
       <div className="relative mx-auto flex min-h-[460px] sm:min-h-[540px] max-w-[580px] flex-col items-center justify-center overflow-hidden rounded-[24px] border border-white/10 bg-[#0E1116] p-8 text-center shadow-[0_32px_80px_rgba(0,0,0,0.55)]">
         <img
-          src="/fieldward/real-trades-closer.jpg"
-          alt="Real metalworker carefully measuring sheet metal in a dimly lit workshop"
+          src="/fieldward/fw-clean-closer-twilight.jpg"
+          alt="Modern American home exterior glowing at twilight"
           loading="eager"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />

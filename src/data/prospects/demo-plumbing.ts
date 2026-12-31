@@ -16,8 +16,8 @@ export const demoPlumbing: ProspectSiteConfig = {
   heroEyebrow: "AUSTIN, TX · LICENSED & INSURED MASTER PLUMBERS",
   heroHeadline: "On-time Austin plumbers who fix it right the first visit.",
   heroSubheadline:
-    "Burst pipe, cold shower, or backed-up drain? Get upfront flat-rate pricing before we turn a wrench—backed by a 2-year workmanship warranty.",
-  heroImage: "/previews/demo-plumbing-hero.jpg",
+    "Burst pipe, cold shower, or backed-up drain? Get upfront flat-rate pricing before we turn a wrench, backed by a 2-year workmanship warranty.",
+  heroImage: "/demos/plumbing/plumb-hero.jpg",
   yearsInBusiness: 14,
   googleRating: 4.9,
   reviewCount: 312,
@@ -99,7 +99,7 @@ export const demoPlumbing: ProspectSiteConfig = {
     },
     {
       title: "Local Master Technicians",
-      detail: "Background-checked Austin employees—never mystery subcontractors.",
+      detail: "Background-checked Austin employees, never mystery subcontractors.",
     },
   ],
 };

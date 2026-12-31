@@ -12,12 +12,12 @@ export const demoRoofing: ProspectSiteConfig = {
   phoneHref: "+13035550148",
   hours: "Mon–Sat 7:00 AM – 7:00 PM · Free 24-Hr Storm Inspections",
   licenseNumber: "CO Roofing Contractor #RC-88241 · GAF Certified",
-  tagline: "Built for Colorado hail, wind, and snow—backed by a 10-year workmanship warranty.",
+  tagline: "Built for Colorado hail, wind, and snow, backed by a 10-year workmanship warranty.",
   heroEyebrow: "DENVER METRO · GAF CERTIFIED ROOFING SPECIALISTS",
   heroHeadline: "Architectural roofs engineered for Colorado storms.",
   heroSubheadline:
-    "Photo-documented free roof inspections, honest repair-vs-replace advice, and seamless hail claim support—installed by dedicated local crews in 1–2 days.",
-  heroImage: "/previews/demo-roofing-hero.jpg",
+    "Photo-documented free roof inspections, honest repair-vs-replace advice, and direct hail claim support, installed by dedicated local crews in 1 to 2 days.",
+  heroImage: "/demos/roofing/roof-hero.jpg",
   yearsInBusiness: 18,
   googleRating: 4.9,
   reviewCount: 248,
@@ -39,7 +39,7 @@ export const demoRoofing: ProspectSiteConfig = {
     {
       title: "Free Photo Storm Inspections",
       description:
-        "High-resolution roof & attic inspection report delivered to your inbox—never high-pressure door-knocking.",
+        "High-resolution roof and attic inspection report delivered to your inbox. Never high-pressure door-knocking.",
       highlight: "24-hour digital photo report",
     },
     {
@@ -49,9 +49,9 @@ export const demoRoofing: ProspectSiteConfig = {
       highlight: "Repair-first honesty",
     },
     {
-      title: "Seamless Gutters & Downspouts",
+      title: "Custom Aluminum Gutters & Downspouts",
       description:
-        "Heavy-gauge 5\" and 6\" seamless aluminum gutters, leaf guards, and fascia protection matched to your trim.",
+        "Heavy-gauge 5\" and 6\" continuous aluminum gutters, leaf guards, and fascia protection matched to your trim.",
       highlight: "Custom-formed on site",
     },
   ],
@@ -98,7 +98,7 @@ export const demoRoofing: ProspectSiteConfig = {
       detail: "Landscaping tarped during tear-off and triple-swept for stray nails.",
     },
     {
-      title: "10-Year Craftsmanship Warranty",
+      title: "10-Year Workmanship Warranty",
       detail: "Backed in writing alongside manufacturer lifetime material coverage.",
     },
   ],

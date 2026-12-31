@@ -19,7 +19,7 @@ const PANELS: TradePanel[] = [
     label: "Plumbing",
     stat: "+8.4%",
     caption: "conversion lift per 0.1s faster mobile load on emergency leaks",
-    imageSrc: "/fieldward/real-plumber-pipes.jpg",
+    imageSrc: "/fieldward/fw-clean-plumbing-editorial.jpg",
     href: "/preview/demo-plumbing",
     linkLabel: "Open plumbing demo",
   },
@@ -46,7 +46,7 @@ const PANELS: TradePanel[] = [
     label: "Commercial",
     stat: "100%",
     caption: "domain ownership stays permanently inside your own account",
-    imageSrc: "/fieldward/real-van-dispatch.jpg",
+    imageSrc: "/fieldward/fw-clean-van-craftsman.jpg",
     href: "#pricing",
     linkLabel: "See flat pricing",
   },
@@ -103,7 +103,7 @@ export function FieldwardTradesExpander() {
                   alt={`${panel.label} contractors at work`}
                   loading="eager"
                   className={`h-full w-full object-cover ${
-                    panel.id === "commercial" ? "object-[36%_25%]" : "object-center"
+                    panel.id === "commercial" ? "object-[58%_60%]" : "object-center"
                   } transition-transform duration-700 ${
                     isActive
                       ? "scale-[1.01]"

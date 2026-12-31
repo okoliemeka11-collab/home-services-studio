@@ -14,10 +14,10 @@ export const demoHvac: ProspectSiteConfig = {
   licenseNumber: "AZ ROC #319842 · NATE Certified",
   tagline: "Whisper-quiet cooling, honest diagnostics, and fast Phoenix AC service.",
   heroEyebrow: "PHOENIX VALLEY · LICENSED HVAC & HEAT PUMP SPECIALISTS",
-  heroHeadline: "Reliable Valley cooling—diagnosed honestly, fixed today.",
+  heroHeadline: "Reliable Valley cooling, diagnosed honestly and fixed today.",
   heroSubheadline:
     "When it's 112° outside, you shouldn't wait until tomorrow. Get same-day AC repair, high-efficiency heat pump quotes, and upfront pricing with zero commission-driven upsells.",
-  heroImage: "/previews/demo-hvac-hero.jpg",
+  heroImage: "/demos/hvac/hvac-hero.jpg",
   yearsInBusiness: 16,
   googleRating: 4.9,
   reviewCount: 418,
@@ -91,7 +91,7 @@ export const demoHvac: ProspectSiteConfig = {
   guarantees: [
     {
       title: "Repair-First Honesty",
-      detail: "Our techs aren't paid sales commissions—we only recommend replacement when it truly saves you money.",
+      detail: "Our techs aren't paid sales commissions. We only recommend replacement when it truly saves you money.",
     },
     {
       title: "2-Hour Arrival Windows",

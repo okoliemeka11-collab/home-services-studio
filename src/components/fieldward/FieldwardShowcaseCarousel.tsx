@@ -9,8 +9,8 @@ interface ShowcaseCard {
   id: string;
   title: string;
   subtitle: string;
-  videoSrc?: string;
   imageSrc: string;
+  imageClassName?: string;
   href?: string;
   prefillTrade?: string;
 }
@@ -20,37 +20,40 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
     id: "plumbing",
     title: "Red River Plumbing",
     subtitle: "Emergency leak calls & 1-tap mobile bar",
-    videoSrc: "/videos/plumbing-hero.mp4",
-    imageSrc: "/fieldward/real-plumber-pipes.jpg",
+    imageSrc: "/fieldward/demos/plumbing-desktop.jpg",
+    imageClassName: "object-top",
     href: "/preview/demo-plumbing",
   },
   {
     id: "hvac",
     title: "Summit Air & Heating",
     subtitle: "Same-day AC repair with zero popups",
-    imageSrc: "/fieldward/real-hvac-tech.jpg",
+    imageSrc: "/fieldward/demos/hvac-desktop.jpg",
+    imageClassName: "object-top",
     href: "/preview/demo-hvac",
   },
   {
     id: "roofing",
     title: "Front Range Roofing",
-    subtitle: "Aerial roof hero & fast quote intake",
-    videoSrc: "/videos/roofing-hero.mp4",
-    imageSrc: "/fieldward/real-roofer-work.jpg",
+    subtitle: "Architectural roof hero & fast quote intake",
+    imageSrc: "/fieldward/demos/roofing-desktop.jpg",
+    imageClassName: "object-top",
     href: "/preview/demo-roofing",
   },
   {
     id: "commercial",
     title: "Commercial Mechanical",
     subtitle: "Facility maintenance & bid requests",
-    imageSrc: "/fieldward/real-plumber-pipes.jpg",
+    imageSrc: "/fieldward/fw-clean-plumbing-editorial.jpg",
+    imageClassName: "object-center",
     prefillTrade: "Commercial Mechanical",
   },
   {
     id: "dispatch",
     title: "24/7 Emergency Dispatch",
     subtitle: "Thumb-zone call buttons built for vans",
-    imageSrc: "/fieldward/real-van-dispatch.jpg",
+    imageSrc: "/fieldward/fw-clean-van-craftsman.jpg",
+    imageClassName: "object-[58%_60%]",
     prefillTrade: "Emergency Dispatch",
   },
   {
@@ -58,6 +61,7 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
     title: "Storm Roof Inspections",
     subtitle: "Insurance-ready photo proof galleries",
     imageSrc: "/fieldward/real-roofer-work.jpg",
+    imageClassName: "object-center",
     href: "/preview/demo-roofing",
   },
 ];
@@ -130,29 +134,18 @@ export function FieldwardShowcaseCarousel() {
         className="mt-6 flex gap-5 overflow-x-auto px-4 sm:px-8 pb-4 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:pl-[max(2rem,calc((100vw-1400px)/2+2rem))]"
       >
         {SHOWCASE_CARDS.map((card) => {
-          const media = card.videoSrc ? (
-            <video
-              src={card.videoSrc}
-              poster={card.imageSrc}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-          ) : (
+          const media = (
             <img
               src={card.imageSrc}
               alt={card.title}
               loading="eager"
-              className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+              className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${card.imageClassName ?? "object-center"}`}
             />
           );
 
           const inner = (
-            <div className="group flex h-full w-[300px] sm:w-[375px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[22px] border border-[#E4E2DC] bg-[#F7F6F2] p-5 transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(14,17,22,0.08)]">
-              <div className="aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-[#0E1116]">
+            <div className="group flex h-full w-[310px] sm:w-[390px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[22px] border border-[#E4E2DC] bg-[#F7F6F2] p-5 transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(14,17,22,0.08)]">
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-[#E4E2DC]/80 bg-[#0E1116]">
                 {media}
               </div>
               <div className="mt-6">

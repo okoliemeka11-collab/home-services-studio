@@ -57,7 +57,12 @@ export function FieldwardHero() {
           Make it big on your block.
         </h1>
 
-        <div className="mt-8 flex w-full max-w-[440px] flex-col items-center justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:gap-3.5">
+        <p className="mt-5 max-w-[620px] text-[16px] sm:text-[19px] font-medium leading-[1.45] text-white/90 drop-shadow-[0_2px_12px_rgba(14,17,22,0.45)]">
+          Fast mobile websites for US plumbers, roofers, and HVAC crews.
+          Preview yours free in 48 hours.
+        </p>
+
+        <div className="mt-7 flex w-full max-w-[440px] flex-col items-center justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:gap-3.5">
           <button
             type="button"
             onClick={() => openPreviewRequestModal()}

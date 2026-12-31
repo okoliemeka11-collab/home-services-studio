@@ -1,12 +1,12 @@
 # Website Conversion Rubric (100-Point Gate for Agents 2, 3, 4 & 5)
 
-Mandatory standard for **Ringbase** and every client website we build. Grounded in empirical research from **Deloitte / Google (*Milliseconds Make Millions*)**, **Portent**, **Nielsen Norman Group (NN/g)**, **Baymard Institute**, **CXL Institute**, and the **Stanford Web Credibility Project**.
+Mandatory standard for **Fieldward** and every client website we build. Grounded in empirical research from **Deloitte / Google (*Milliseconds Make Millions*)**, **Portent**, **Nielsen Norman Group (NN/g)**, **Tuch / Bargas-Avila (Google UX Research, 2012)**, **Baymard Institute**, **CXL Institute**, and the **Stanford Web Credibility Project**.
 
-This rubric enforces **performance and clarity, not rigid technology bans**. Bold visual design, HD video, smooth non-trapping scroll, lightweight WebGL shaders, and purposeful 3D visuals are all welcome whenever they load fast on mobile, strengthen credibility, and keep the offer and CTA unmistakable.
+This rubric enforces **performance, clarity, aesthetic congruence, and real photographic trust, not rigid technology bans**. Bold visual design, HD video, smooth non-trapping scroll, lightweight WebGL shaders, and purposeful 3D visuals are all welcome whenever they load fast on mobile, strengthen credibility, and keep the offer and CTA unmistakable.
 
 ---
 
-## 0. Gold-Standard Taste Benchmarks & The 0.5-Second Rule
+## 0. Gold-Standard Taste Benchmarks & Permanent Rules
 
 Before checking any rubric score, Agent 2 calibrates every candidate reference against Emeka's **5 Gold-Standard Taste Benchmarks**:
 
@@ -18,61 +18,51 @@ Before checking any rubric score, Agent 2 calibrates every candidate reference a
 | **`stripe.com`** | Lightweight GPU WebGL mesh gradient + interactive product UI + instant clarity |
 | **`quilt.com`** | Warm architectural photography/video + buttery smooth scroll pacing |
 
-**4 Permanent Taste Rules (Mandatory for Agent 2):**
-1. **0.5-Second First-Impression Rule:** The hero must feel like a `$100k+` consumer-grade flagship the instant it opens. Reject safe corporate B2B templates (e.g., `servicetitan.com`-style boxed hero + generic rep + stacked white cards).
-2. **Kinetic Scroll & Tactile Motion:** Smooth scroll feel + purposeful scroll-triggered choreography (docking cards, parallax depth, crisp interactive transitions), never static stacked boxes.
-3. **Warm / Vibrant Authority:** Confident light, color, and human energy over sterile corporate grey or cold dark developer minimalism (e.g., `linear.app`-style dark voids, unless explicitly requested).
-4. **Conversion-Sharp Underneath:** Zero blocking preloaders, 3-second plain-English clarity, real proof, fast mobile fallback, and one unmistakable primary CTA.
+**7 Permanent Rules Locked Into Fieldward (Mandatory for All Agents):**
+1. **Zero AI-Generated Photos on Websites:** Never ship AI-generated human portraits or AI trade imagery. Use only real, licensed editorial DSLR photography (Unsplash free editorial first, then curated Pexels) or real live product/website screenshots.
+2. **"Attract-Not-Repel" Commercial Editorial Photography Gate:** Every stock photo must make a homeowner or contractor feel proud and confident. Prioritize bright, crisp, high-production US residential and commercial photography. **Strictly ban:** dingy/cluttered workshops, camo jackets, neon European hi-vis vests, foreign license plates or text (`CVR:`, Cyrillic, etc.), dim/gross close-up undersides, and cheesy white-studio grins. Shortlist 3 candidates per slot; Agent 5 holds full visual veto power.
+3. **Zero Hero-Video Scoring Bias (Agent 2):** Never penalize an elite reference just for using a crisp static photo or interactive UI instead of a background `<video>`. Clone `<video>` 1:1 when the chosen reference uses video; clone static editorial photography or interactive UI 1:1 when it does not.
+4. **Aesthetic Congruence & Visual Prototypicality (Tuch / Google 2012):** Match the buyer's industry trust model (low-to-medium visual complexity + right industry tone). Reject boutique fashion/salon magazine styles (`squarespace.com`-style) for blue-collar trades, safe corporate B2B templates (`servicetitan.com`-style boxed hero + stock rep), and cold dark-void dev minimalism (`linear.app`-style, unless explicitly requested).
+5. **Strict Reference CTA & Pricing Restraint:** Mirror the chosen reference's clean CTA hierarchy and pricing structure. Never clutter headers, heroes, or closing cards with aggressive repeated `"Ready? Pay $450"` buttons.
+6. **NN/g Real Screenshot Proof Rule:** Use crisp real Desktop and Mobile screenshots of actual live builds (zero `PreviewBanner` chrome) inside portfolio/demo showcase slots, paired with real commercial editorial photography in human and trade sections.
+7. **0.5-Second First-Impression Rule + Fieldward Palette:** Every build must look like a `$100k+` flagship immediately on load. Fieldward's locked identity is **Editorial Obsidian & Signal Cobalt** (`#F7F6F2` Warm Alabaster, `#FFFFFF` White, `#0E1116` Carbon Ink, `#525866` Slate Body, `#E4E2DC` Hairline, `#2546F0` Electric Cobalt hover `#1B35C9`, `#C8F31D` Signal Lime dark-surface pulse).
 
 ---
 
-## 1. Empirical Research Backing (Performance & Clarity, Not Tech Bans)
+## 1. Empirical Research Backing
 
-| Research Authority | Key Finding | Direct Rule for Every Ringbase Build |
+| Research Authority | Key Finding | Direct Rule for Every Fieldward Build |
 | :--- | :--- | :--- |
-| **Deloitte / Google (*Milliseconds Make Millions*, 30M+ mobile sessions)** | A **0.1s (100ms)** mobile speed improvement lifts conversions by **+8.4%** (retail) to **+10.1%** (travel). **53%** of mobile visitors abandon pages taking **> 3s** to load. | **Ban blocking preloaders and splash curtains** (`0ms` artificial delay before content is visible). Non-blocking hero entrance animations are fine. Target **`< 1.5s–2.0s` mobile LCP**. |
-| **Portent (100M+ pageviews)** | Sites loading in **1 second** convert roughly **3x higher** than sites loading in **5 seconds**. | Keep JS payloads lean and optimize media so heavy effects never stall first paint on mid-range phones. |
-| **Stanford Web Credibility Project** | **46.1%** of users judge a company's credibility primarily on visual design polish. | **Welcome lightweight WebGL (e.g., GPU-offloaded shader gradients like Stripe), purposeful 3D visuals, HD video, smooth non-trapping scroll (`prefers-reduced-motion` safe), and bold interactive motion** when they load fast on mobile (or fall back cleanly to a crisp poster/video on phones) and never obscure the headline or CTA. |
-| **Nielsen Norman Group (NN/g)** | Users do not read B2B sites word-for-word; they **scan**. Cryptic, vague headlines cause instant exits when visitors cannot tell what you sell in seconds. | Hero H1 must pass the **5-second clarity test** in plain English (what it is, who it is for, main outcome). |
-| **CXL Institute** | B2B buyers fear **financial/reputation risk** and **"sales trap" forms** that trigger pushy phone calls. Generic buzzwords erode trust. | Pair every primary CTA on our finished builds with explicit **risk reversal** (*"Inspect a live mockup before paying · No sales calls"*). |
-| **Baymard Institute** | Hiding pricing behind mandatory "Contact Sales" walls creates friction on our own small-business offer. Clear scope comparisons reduce hesitation. | Show **transparent pricing or clear starting scope** on **our finished builds**. **Important Agent 2 distinction:** do NOT disqualify an elite `\$50k–\$100k+` reference site just because that enterprise brand uses "Book a Demo" instead of public pricing. Judge references on architecture, visual authority, speed, and proof layout, then inject transparent pricing and zero-friction CTAs when Agents 3 and 4 build our version. |
+| **Deloitte / Google (*Milliseconds Make Millions*, 30M+ sessions)** | A **0.1s (100ms)** mobile speed improvement lifts conversions by **+8.4%** to **+10.1%**. **53%** of mobile visitors leave after **> 3s**. | **Ban blocking preloaders and splash curtains** (`0ms` artificial delay). Target **`< 1.5s–2.0s` mobile LCP**. |
+| **Portent (100M+ pageviews)** | **1s** load converts roughly **3x higher** than **5s** load. | Keep JS lean and compress real editorial JPEGs (`< 320 KB`, `max-width: 1600px`). |
+| **Tuch, Bargas-Avila / Google (2012)** | Visitors judge aesthetics and trust in **17–50ms** via **low visual complexity** and **high aesthetic congruence**. | Match the industry's trust feel without cluttering the first fold. |
+| **Nielsen Norman Group (NN/g)** | Users scan for 3-second clarity, ignore generic stock ("banner blindness"), and lock onto **real people and real UI screenshots**. | Plain-English hero headline + crisp 1-line subhead. Put real live build screenshots in portfolio slots and clean editorial photos in human sections. |
+| **CXL & Wyzowl** | Passive hero background videos often break even or lose to crisp static heroes; active click-to-play demos perform strongly. | Judge hero video neutrally; clone 1:1 whatever the winning reference actually uses. |
+| **Stanford Web Credibility Project** | **46.1%** judge credibility primarily on visual design polish. | Lightweight GPU WebGL, purposeful 3D, crisp typography, and smooth non-trapping scroll are welcome whenever fast on mobile. |
+| **Baymard Institute** | Hidden pricing creates friction on SMB offers. | Show transparent pricing on **our finished builds** without disqualifying enterprise "Book a Demo" references during scouting. |
 
 ---
 
-## 2. What We Ban vs. What We Welcome
+## 2. 100-Point Gate (Minimum `90/100` to Ship)
 
-| Dimension | BANNED (Blocking / Empty-Shell Anti-Patterns) | WELCOME (High-Craft, High-Converting Websites) |
-| :--- | :--- | :--- |
-| **First Load** | 1.5–3s fake preloaders, logo curtains, or loading percentages holding back content | Instant first paint (`0ms` artificial delay) with crisp headline and CTA visible immediately; non-blocking entrance motion is fine |
-| **WebGL & 3D** | Bloated, lagging multi-megabyte 3D scenes on 4G phones or meaningless floating blobs | Lightweight GPU-offloaded WebGL shaders, purposeful 3D product visuals, and crisp mobile poster/video fallbacks |
-| **Scrolling** | Scroll traps that hijack reading, stall scanning, or break accessibility | Smooth, non-trapping scroll (`prefers-reduced-motion` safe) and subtle scroll-linked reveals that reward scanning |
-| **Headline & Offer** | Cryptic art-site slogans with no clear offer or proof (*"Architectural Digital Elegance"*) | Bold, memorable copy that still passes the 5-second clarity test (*"Mobile websites for plumbing, roofing & HVAC"*) |
-| **Hero Proof** | Generic unrelated stock photos or empty dark filler screens | Interactive product demos, live looping trade video, or striking product visuals right at the fold |
-| **CTAs & Pricing** | Competing weak ghost buttons or hidden pricing on **our own** contractor builds | 1 dominant high-contrast `#D94E28` primary CTA with clear risk reversal, plus transparent pricing (`$450 flat setup + $49/month`) on our finished sites |
+### Part A: Conversion, Clarity & Speed (50 Points)
+1. **3-Second Value Prop Clarity (10 pts):** Headline + concise subhead immediately answer what you sell, who it serves, and the outcome.
+2. **Instant Paint & Mobile Speed (10 pts):** Zero blocking preloaders or popups, compressed real imagery, lean bundles.
+3. **Real Screenshot & Trade Proof (10 pts):** Crisp live website screenshots (banner-free) or interactive product UI right near the fold.
+4. **Clean CTA Hierarchy & Restraint (10 pts):** Follow the reference's calm dual-CTA pattern with zero cluttered `"Ready? Pay $450"` spam.
+5. **Pricing Clarity & Objection Removal (10 pts):** Transparent flat pricing/scope, honest ownership guarantees, and working legal/contact links on our finished builds.
 
----
+### Part B: Visual Craft, Authenticity & Zero-Defect QA (50 Points)
+6. **0.5-Second Flagship Polish & Congruence (10 pts):** Distinct category-matched design language, clean hierarchy, strong whitespace.
+7. **Attract-Not-Repel Real Photography (10 pts):** Zero AI photos, zero dingy/camo/hi-vis/foreign-text shots, sharp framing where faces are never blocked.
+8. **Responsive Excellence & Motion (10 pts):** `0px` overflow across `1440x900`, `768x1024`, and `390x844`; smooth non-trapping scroll and crisp interactive states (`prefers-reduced-motion` safe).
+9. **Accessibility & Form Rigor (10 pts):** WCAG AA+ contrast, `Escape` modal/drawer dismissal with scroll lock + focus restore, inline `role="alert"` validation with reset state, `>= 44px` mobile touch targets.
+10. **Anti-AI Voice & Zero Errors (10 pts):** Zero prose em dashes, zero banned buzzwords, zero fake reviews, zero console errors, and zero failed HTTP requests (`>= 400`).
 
-## 3. Updated 100-Point Gate (Minimum `90/100` to Ship)
-
-Agent 2 uses this rubric to filter reference sites (judging structural craft, speed, and proof slots without disqualifying enterprise "Book a Demo" sites). Agent 5 scores every finished Ringbase/client build before launch (**minimum `90/100` required**, zero automatic disqualifiers).
-
-### Part A: Conversion & Speed (50 Points)
-1. **5-Second Value Prop Clarity (10 pts):** Plain-English H1 and subhead immediately state what you sell, who it serves, and the outcome.
-2. **Instant Paint & Mobile Speed (10 pts):** Zero blocking preloaders or entry popups, fast LCP (`< 1.5s–2.0s` target), lean media and bundles.
-3. **Visual / Interactive Product or Trade Proof (10 pts):** Real live demos, HD video, interactive UI, or sharp product visuals visible at or near the fold.
-4. **CTA Hierarchy & Risk Reversal (10 pts):** Dominant high-contrast primary CTA above the fold and pre-footer, paired with clear risk reversal on our builds (or clean demo/trial CTA structure on references).
-5. **Pricing Clarity & Objection Removal (10 pts):** Applied to our finished builds (transparent pricing, clear comparison, honest FAQ, legal/contact links). On references, evaluate whether the layout provides strong proof/pricing/FAQ slots we can adapt.
-
-### Part B: Visual Craft, Motion & Zero-Defect Execution (50 Points)
-6. **Architectural Hierarchy & High-Impact Polish (10 pts):** Strong whitespace, cohesive color palette, sharp typography scale, and unmistakable category authority.
-7. **Responsive Excellence (10 pts):** Clean layout with `0px` horizontal overflow across Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`).
-8. **Purposeful Motion, Video & Lightweight WebGL Discipline (10 pts):** Smooth micro-interactions, live looping video, non-trapping scroll, or fast GPU WebGL/3D with clean mobile fallbacks and `prefers-reduced-motion` support.
-9. **Accessibility & Form Rigor (10 pts):** WCAG AA+ contrast, visible focus rings, `Escape` modal dismissal with scroll lock, inline `role="alert"` validation and reset state.
-10. **Anti-AI Voice & Zero Console/Network Errors (10 pts):** Zero em dashes (`—`), zero banned buzzwords, zero fake testimonials/metrics, zero console errors, and zero failed HTTP requests.
-
-### Automatic Disqualifiers (5 Only)
+### Automatic Disqualifiers (6 Only)
 1. **Blocking preloader / splash curtain** delaying hero paint
-2. **Empty-shell art site** with no clear offer/proof, or a **scroll trap** that blocks normal reading
-3. **Laggy, unoptimized heavy 3D or media** that breaks mobile speed or responsiveness
-4. **Broken buttons, bare `mailto:` primary CTAs, or horizontal overflow on mobile**
-5. **Safe / generic corporate B2B template** lacking an impressive 0.5-second first impression (such as a boxed hero + stock rep + static card grid)
+2. **Empty-shell art site** with no clear offer/proof, or a **scroll trap** blocking normal reading
+3. **AI-generated photos** or repelling stock imagery (dingy workshops, camo, neon European vests, foreign plates/text)
+4. **Laggy, unoptimized heavy 3D/media** breaking mobile speed
+5. **Broken buttons, bare `mailto:` primary CTAs, cluttered payment-spam buttons, or horizontal overflow on mobile**
+6. **Safe corporate B2B template** (`servicetitan.com`-style) or wrong-industry aesthetic (`squarespace.com`-style for blue-collar trades)

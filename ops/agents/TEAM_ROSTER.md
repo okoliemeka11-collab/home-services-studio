@@ -1,18 +1,26 @@
-# 11-Agent 100%-Fidelity Reference-to-Polish AI Team Roster (Ringbase)
+# 11-Agent 100%-Fidelity Reference-to-Polish AI Team Roster (Fieldward)
 
-**Ringbase** runs on Emeka's **Golden 100%-Fidelity Clone + Motion & Video Parity Workflow** inside Antigravity Ultra. **Blending multiple sites into generic Tailwind boxes, inventing layouts from memory, and replacing reference `<video>` slots with still photos are permanently banned.**
+**Fieldward** (`#F7F6F2` Warm Alabaster, `#FFFFFF` White, `#0E1116` Carbon Ink, `#525866` Slate Body, `#E4E2DC` Hairline, `#2546F0` Electric Cobalt hover `#1B35C9`, `#C8F31D` Signal Lime dark pulse) runs on Emeka's **Golden 100%-Fidelity Clone + Real Editorial Proof Workflow** inside Antigravity Ultra. **Blending multiple sites into generic Tailwind boxes, inventing layouts from memory, using AI-generated website photos, and shipping repelling stock images are permanently banned.**
 
 ---
 
-## The Permanent Golden Workflow Contract
+## The Permanent Golden Workflow Contract (7 Locked Rules)
 
-1. **ONE Single Conversion-Filtered Reference (Agent 2 — Phase 1):** Agent 2 uses `ops/WEBSITE_CONVERSION_RUBRIC.md` strictly as the **selection filter** to scout **2-3 real `$50k-$100k+` consumer-grade flagship websites** calibrated to Emeka's **5 Gold-Standard Taste Benchmarks (`shopify.com`, `revolut.com`, `whop.com`, `stripe.com`, `quilt.com`)** and the **0.5-Second First-Impression Rule**. Bold, flashy, vibrant, kinetic, or interactive design is welcome whenever it makes the site stronger and helps convert; reject safe corporate B2B templates (`servicetitan.com`-style boxed hero + stock rep + static cards), cold dark developer minimalism (`linear.app`-style, unless explicitly requested), empty-shell art sites, and generic templates. Picks **ONE single winner**.
-2. **Complete `0% -> 100%` Forensics (Agent 2 — Phase 2):** Agent 2 slowly wheel-scrolls that **ONE chosen reference** from `0%` to `100%`, captures screenshots of **every section**, records exact layout/column/typography/button measurements (`S1..Sn`), documents every motion/interaction (`M1..Mn`), and tags **every `<video>` / player (`VIDEO_SLOT_1..N`)** into `ops/motion/<slug>-blueprint.md`.
-3. **100% Exact Clone — Only Brand, Colors & Product Change (Agent 3 & Agent 4):**
-   - Copy the **ONE chosen reference 100%**: exact section order, exact column ratios, exact typography scale/weights, exact card geometry, exact button sizing, exact scroll/motion behavior (`M1..Mn`), and real self-hosted HD `.mp4` `<video>` loops (`< 6.5 MB` in `public/videos/`, `autoPlay muted loop playsInline preload="auto" poster="..."`) inside **every `VIDEO_SLOT`**.
-   - Change **ONLY**: brand name/logo, custom non-generic brand color palette, product/audience copy (`ops/VOICE_AND_ANTI_AI_BIBLE.md`: `0` em dashes, `0` banned AI clichés), and trade-authentic photos/videos.
-4. **Side-by-Side 100% Fidelity + Live Video + Zero-Defect QA (Agent 5):** Agent 5 inspects our live build side-by-side against the ONE chosen reference's `0% -> 100%` screenshots across Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`). Programmatically verifies **every `<video>`** (`readyState >= 2`, `!paused`, `videoWidth > 0`, advancing `currentTime`), checks `>= 44px` mobile touch targets, `0` console/network errors, `0px` horizontal overflow, and fails any generic Tailwind drift!
-5. **1-at-a-Time Sequence:** Build and verify each flagship independently before moving to the next.
+1. **ONE Single Conversion-Filtered Reference (Agent 2, Phase 1):** Agent 2 uses `ops/WEBSITE_CONVERSION_RUBRIC.md` strictly as the **selection filter** to scout **2-3 real `$50k-$100k+` consumer-grade flagship websites** calibrated to Emeka's **5 Gold-Standard Taste Benchmarks (`shopify.com`, `revolut.com`, `whop.com`, `stripe.com`, `quilt.com`)** and **Tuch / Google (2012) aesthetic congruence**.
+   - **Zero Hero-Video Bias:** Never penalize an elite reference just for using a clean static photo or interactive UI instead of a background `<video>`. Clone `<video>` 1:1 when the reference uses video; clone static photography or interactive UI 1:1 when it does not.
+   - Reject safe corporate B2B templates (`servicetitan.com`-style), boutique creative/salon sites (`squarespace.com`-style for trades), cold dark-void dev minimalism (`linear.app`-style, unless requested), empty-shell art sites, and generic templates.
+2. **Complete `0% -> 100%` Forensics (Agent 2, Phase 2):** Wheel-scroll the **ONE chosen reference** from `0%` to `100%`, capture screenshots of **every section**, record exact layout/column/typography/button/CTA measurements (`S1..Sn`), document every motion/interaction (`M1..Mn`), and tag any `<video>` slots (`VIDEO_SLOT_1..N`) into `ops/motion/<slug>-blueprint.md`.
+3. **100% Real "Attract-Not-Repel" Editorial Photography + Real Screenshots (Agent 3):**
+   - **Zero AI-generated photos on websites.** Ever.
+   - **Editorial Source Priority:** Free commercial **Unsplash editorial** first (strictly skipping locked `Unsplash+` assets), then top clean **Pexels** photography.
+   - **Hard Visual Rejections:** Ban dingy/cluttered workshops, camo jackets, neon European hi-vis vests, foreign license plates or text (`CVR:`, Cyrillic, etc.), dim/gross close-up undersides, and cheesy white-studio grins.
+   - Shortlist **3 candidates per slot**, compress cleanly (`max-width: 1600px`, JPEG quality `82`, `< 320 KB`), and visually inspect every image via `read_file` before placing it.
+   - **NN/g Screenshot Proof Rule:** Portfolio/demo showcase slots display crisp **banner-free real Desktop & Mobile screenshots** of actual live builds (never generic stock photos pretending to be builds).
+4. **100% Exact Clone with Clean CTA Restraint (Agent 4):**
+   - Copy the **ONE chosen reference 100%**: exact section order, exact column ratios, exact typography scale/weights, exact card geometry, exact clean CTA/pricing hierarchy (zero cluttered `"Ready? Pay $450"` button spam), exact scroll/motion behavior (`M1..Mn`), and real media matching the reference's actual slots.
+   - Change **ONLY**: brand name/logo, distinct non-generic brand color palette, plain-English 3-second-clarity copy (`ops/VOICE_AND_ANTI_AI_BIBLE.md`: `0` prose em dashes, `0` banned AI cliches), real editorial photos, and real live demo screenshots.
+5. **Brutal Side-by-Side Fidelity + Attract-Not-Repel Visual Veto (Agent 5):** Inspect the live build across Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`). Verify `>= 44px` mobile touch targets, `0` console/network errors, `0px` horizontal overflow, working drawers/modals/forms, and **veto any AI, dingy, foreign, or awkward photo crop** immediately.
+6. **1-at-a-Time Sequence:** Build and verify each flagship independently before moving to the next.
 
 ---
 
@@ -22,86 +30,82 @@
 * **Tools:** `browser`, `search_web`
 * **Job:** Audit the prospect's current website + Google reviews and output a **Conversion Brief** (primary CTA, top 2 real mobile flaws, services, areas, license numbers, rating/reviews, authentic review quotes).
 
-### Agent 2: Reference Scout (Conversion Filter + `0% -> 100%` Forensics)
+### Agent 2: Reference Scout (Zero-Bias Filter + `0% -> 100%` Forensics)
 * **Tools:** `search_web`, `browser`
 * **Job:**
-  * **Phase 1:** Scout 2-3 elite `$50k-$100k+` real-world flagship websites filtered by `ops/WEBSITE_CONVERSION_RUBRIC.md`, calibrated against the **5 Gold-Standard Taste Benchmarks (`shopify.com`, `revolut.com`, `whop.com`, `stripe.com`, `quilt.com`)** and the **0.5-Second First-Impression Rule**, and select **ONE single winner**. Bold motion, HD video, smooth non-trapping scroll, and lightweight WebGL/3D are welcome whenever fast and conversion-focused; reject safe corporate B2B templates (`servicetitan.com`-style), cold dark developer minimalism (`linear.app`-style, unless requested), blocking preloaders, empty-shell art sites, and generic templates. Do NOT disqualify enterprise references just because they use "Book a Demo" instead of public pricing (we add transparent pricing on our builds).
-  * **Phase 2:** Wheel-scroll that ONE winner `0% -> 100%`, documenting every section (`S1..Sn`), typography spec, button geometry, animation (`M1..Mn`), and `<video>` (`VIDEO_SLOT_1..N`) into `ops/motion/<slug>-blueprint.md`.
+  * **Phase 1:** Scout 2-3 elite `$50k-$100k+` flagship websites filtered by `ops/WEBSITE_CONVERSION_RUBRIC.md`, Emeka's **5 Gold-Standard Benchmarks (`shopify.com`, `revolut.com`, `whop.com`, `stripe.com`, `quilt.com`)**, and **Tuch aesthetic congruence**. Zero hero-video bias. Do NOT disqualify enterprise references for "Book a Demo" pricing. Pick **ONE single winner**.
+  * **Phase 2:** Wheel-scroll that ONE winner `0% -> 100%`, documenting every section (`S1..Sn`), typography spec, clean CTA hierarchy, animation (`M1..Mn`), and `<video>` (if present) into `ops/motion/<slug>-blueprint.md`.
 
-### Agent 3: Brand & Visual Director (Bespoke Colors + Photos + HD Videos)
-* **Tools:** `image-generator`, `browser`, `search_web`
-* **Job:** Swap ONLY the reference's brand identity into the target brand's bespoke non-generic palette, trade copy (`ops/VOICE_AND_ANTI_AI_BIBLE.md`), photorealistic trade images (`image-generator`), and real commercial-safe HD `.mp4` loops (`< 6.5 MB` in `public/videos/`) for every `VIDEO_SLOT`.
+### Agent 3: Brand & Visual Director (Real Editorial Photos + Real Screenshots + Brand Palette)
+* **Tools:** `browser`, `search_web`, `sharp`
+* **Job:** Swap the reference's brand identity into the target brand's palette and copy (`ops/VOICE_AND_ANTI_AI_BIBLE.md`). Curate **100% real, bright, US-congruent commercial editorial photography** (Unsplash editorial first, Pexels second; 3 candidates shortlisted per slot; ZERO AI photos, ZERO camo/dingy/hi-vis/foreign text). Place crisp banner-free live screenshots of real builds into showcase/portfolio slots. Self-host commercial-safe HD `.mp4` loops (`< 6.5 MB`) ONLY when the chosen reference uses video.
 
 ### Agent 4: Lead Frontend Builder (100% Faithful Implementation)
 * **Tools:** Terminal, Files, `gh` CLI
-* **Job:** Clone the ONE chosen reference **100% faithfully** in clean modular Next.js components — exact section order, proportions, typography, hover/motion physics, and live `<video>` playback in every `VIDEO_SLOT`. Pass `npm run qa:preflight`, `npx tsc --noEmit`, and a cold `npm run build` with zero errors before handing off to Agent 5.
+* **Job:** Clone the ONE chosen reference **100% faithfully** in clean modular Next.js components: exact section order, proportions, typography, clean CTA/pricing restraint (no `"Ready? Pay $450"` spam), smooth hover/scroll motion, and real editorial media. Pass `npm run qa:preflight`, `npx tsc --noEmit`, and a cold `npm run build` with zero errors before handing off to Agent 5.
 
-### Agent 5: Brutal Side-by-Side Fidelity, Video & Zero-Defect QA
+### Agent 5: Brutal Side-by-Side Fidelity, Photo Veto & Zero-Defect QA
 * **Tools:** `browser`, `read_file`
-* **Job:** Compare our live build **section-by-section against the reference screenshots** across Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`), programmatically verify live `<video>` playback on every `VIDEO_SLOT`, verify all interactive controls & `>= 44px` mobile touch targets, `0` console/network errors, `0px` horizontal overflow, and block launch on any generic SaaS drift.
+* **Job:** Compare our live build **section-by-section against the reference screenshots** across Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`). Enforce the **Attract-Not-Repel Photo Veto** (reject any AI, dingy, camo, neon-vest, foreign-text, or face-cropped image), test all interactive controls, verify `>= 44px` mobile targets, `0` console/network errors, `0px` horizontal overflow, and block launch on any generic SaaS drift.
 
 ### Agent 6: Prospector & Async Outreach Closer
 * **Tools:** `search_web`, `gmail` CLI
-* **Job:** Shortlist US trade businesses with **20+ Google reviews** and weak mobile sites into `ops/prospects.csv`. Stage **Permission-First, zero-link** Email #1 drafts (<55 words) in `okoli.emeka11@gmail.com` Drafts (max 5–8/day, never auto-send), FB/IG DM variants, Day-3 bumps, and Email #2 preview delivery once they reply *"Sure!"*.
+* **Job:** Shortlist US trade businesses with **20+ Google reviews** and weak mobile sites into `ops/prospects.csv`. Stage **Permission-First, zero-link** Email #1 drafts (<55 words) in `okoli.emeka11@gmail.com` Drafts (max 5-8/day, never auto-send), FB/IG DM variants, Day-3 bumps, and Email #2 preview delivery once they reply *"Sure!"*.
 
 ---
 
 ## Permanent Strict 2-Layer Zero-Defect Gate
 
-Every website (studio or client) must pass BOTH layers before shipping. No exceptions.
+Every website (Fieldward or client) must pass BOTH layers before shipping. No exceptions.
 
-### Layer 1 — Agent 4 First-Build Engineering Contract (10 Mandatory Rules)
-1. **Proportional Hover & Animation Geometry:** All text-scaled animations (e.g., `.arrow-button`, sliding labels, icon swaps) MUST use font-relative `em` units or flex-flow layout — **never** fixed `rem`/`px` offsets that collide when reused at larger heading sizes.
+### Layer 1: Agent 4 First-Build Engineering Contract (10 Mandatory Rules)
+1. **Proportional Hover & Animation Geometry:** All text-scaled animations (e.g., `.arrow-button`, sliding labels, icon swaps) MUST use font-relative `em` units or flex-flow layout, never fixed `rem`/`px` offsets that collide at larger sizes.
 2. **Static `PreviewBanner` Above Header:** Render `<PreviewBanner />` outside sticky/fixed `<header>` elements so it scrolls cleanly out of view and never bloats mobile chrome or clips anchor targets.
-3. **Continuous Responsive Breakpoints:** Guarantee zero navigation dead zones across Desktop (`1440px`), Tablet (`768px`), and Mobile (`390px`), with concise `<lg` dispatch bars that never truncate with ellipses.
-4. **Full Modal & Drawer Accessibility:** Every `role="dialog"` modal and mobile navigation overlay MUST dismiss on `Escape`, restore focus on close, lock `document.body.style.overflow`, and pause/resume `window.__lenis`.
+3. **Continuous Responsive Breakpoints:** Guarantee zero navigation dead zones across Desktop (`1440px`), Tablet (`768px`), and Mobile (`390px`), with concise `<lg` headers that never truncate with ellipses.
+4. **Full Modal & Drawer Accessibility:** Render mobile drawers in a `document.body` portal (no `backdrop-blur` compositing traps over video), dismiss every `role="dialog"` on `Escape`, restore focus, lock `document.body.style.overflow`, and pause/resume `window.__lenis`.
 5. **Real Input Validation & Reset States:** Validate empty AND malformed inputs (5-digit ZIP, 10-digit phone, email format) with inline `role="alert"` messages and a reset button on every confirmation view.
-6. **No Bare `mailto:` Lead CTAs:** Primary lead buttons must provide real submission delivery + an in-browser Gmail compose link (`https://mail.google.com/mail/?view=cm&fs=1...`) + 1-click clipboard copy.
+6. **No Bare `mailto:` Lead CTAs:** Primary lead buttons must provide real submission delivery + an in-browser Gmail compose link + 1-click clipboard copy.
 7. **Clickable Positive-Z Footers:** Interactive footers use positive `z-index` and non-negative reveal offsets (`y >= 0`) so footer buttons are never shifted underneath `<main>`.
-8. **Layout Polish Primitives:** Use `loading="eager"` on bento/switcher slides, `whitespace-nowrap` on license numbers, CSS Grid (`grid-rows-[1fr]`) for accordions (never clipped fixed `max-h-*`), and `select-none` on range sliders.
+8. **Layout Polish Primitives:** Use `loading="eager"` on switcher slides, `whitespace-nowrap` on license numbers, CSS Grid (`grid-rows-[1fr]`) for accordions (never clipped fixed `max-h-*`), and `select-none` on range sliders.
 9. **Automated Preflight + Cold Build:** Always run `npm run qa:preflight` + a **100% cold build (deleting `.next` first)** before handing off to Agent 5.
 10. **Variable Google Fonts:** Never pass static `weight` arrays to variable Google Fonts (`Cormorant_Garamond`, `Fraunces`, `Plus_Jakarta_Sans`, `Space_Grotesk`, `Geist_Mono`) in `next/font/google`.
 
-### Layer 2 — Agent 5 Exhaustive Interactive State Matrix (Mandatory Before Shipping)
-Agent 5 audits **all 3 viewports**: Desktop (`1440×900`), Tablet (`768×1024`), and Mobile (`390×844`).
-1. **Hover-State Geometry Sweep:** Hover **every** animated button, link, nav pill, dual-arrow CTA, and hover-zoom card at its actual rendered font size — verify visually and via bounding boxes that hovered arrows/icons never collide with label text (`arrowIn.right < label.left`) or clip against container edges.
-2. **Full Interactive Click Matrix:** Click every single CTA, header/footer link, tab switcher, accordion (including re-click collapse), map pin, modal open/close/`Escape`, and `"Back to top ↑"`.
-3. **Edge, Error & Motion Verification:** Test empty/malformed form submits, gentle upward scroll header reveal, `0` console/network errors, `0px` horizontal overflow, and live `<video>` motion across frames.
+### Layer 2: Agent 5 Exhaustive Interactive State Matrix (Mandatory Before Shipping)
+Agent 5 audits **all 3 viewports**: Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`).
+1. **Hover-State & Photo Quality Sweep:** Inspect **every** animated button, link, card, AND photograph. Reject any AI sheen, dingy/foreign/camo/hi-vis stock photo, or blocked face.
+2. **Full Interactive Click Matrix:** Click every CTA, header/footer link, carousel arrow, tab switcher, accordion (including re-click collapse), modal/drawer open/close/`Escape`, and `"Back to top"`.
+3. **Edge, Error & Motion Verification:** Test empty/malformed form submits, sticky header color sync across light & dark bands, `0` console/network errors, `0px` horizontal overflow, and live video motion (when present).
 
 ---
 
-## v4 Self-Improving Growth Engine (Agents 7–11)
+## v4 Self-Improving Growth Engine (Agents 7-11)
 
-> **Mandatory Voice Rule (All 11 Agents):** Every agent MUST read and obey `ops/VOICE_AND_ANTI_AI_BIBLE.md` before writing ANY email, DM, caption, Reel script, or website copy (**0 em dashes `—`**, **0 banned AI buzzwords/clichés**, honest solo-builder pricing explanation, varied human sentence rhythm).
+> **Mandatory Voice Rule (All 11 Agents):** Every agent MUST read and obey `ops/VOICE_AND_ANTI_AI_BIBLE.md` before writing ANY email, DM, caption, Reel script, or website copy (**0 prose em dashes**, **0 banned AI buzzwords/cliches**, honest solo-builder pricing explanation, varied human sentence rhythm).
 
-While **Agents 1–6** build, QA, and write websites, **Agents 7–11** run the **100% ban-proof, closed-loop client acquisition engine** with **zero cold-DM bots** and **~5 minutes/week** of owner input:
+While **Agents 1-6** build, QA, and write websites, **Agents 7-11** run the **100% ban-proof, closed-loop client acquisition engine** with **zero cold-DM bots** and **~5 minutes/week** of owner input:
 
 ### Agent 7: Prospector & Hunter Sequence Exporter
 * **Tools:** `browser`, `search_web`, `scripts/export-hunter-csv.mjs` (`npm run export:hunter`)
 * **Cadence:** Weekly Cron **Phase 2** (`Sun 10:00 AM UK`).
-* **Job:** Audit **20–25 fresh independent US trade websites/week** at `390×844` (rotating US Eastern/Central metros: Atlanta, Jacksonville, Houston, Indianapolis, Columbus, Kansas City), append clean rows to `ops/prospects.csv`, and export a ready-to-upload **`ops/outreach/hunter-batch-XX.csv`** tagged with **`experiment_variant` (`control` 70% / `challenger` 30%)** for unattended **Hunter.io Free Gmail OAuth** sending (Touches 1–4, 6/day cap, `7:30 AM` US local, auto-stop on reply).
+* **Job:** Audit **20-25 fresh independent US trade websites/week** at `390x844`, append clean rows to `ops/prospects.csv`, and export a ready-to-upload **`ops/outreach/hunter-batch-XX.csv`** tagged with **`experiment_variant` (`control` 70% / `challenger` 30%)** for unattended **Hunter.io Free Gmail OAuth** sending (Touches 1-4, 6/day cap, `7:30 AM` US local, auto-stop on reply).
 
 ### Agent 8: Stateless Stripe Reconciliation & Outbox Watcher (7-Pillar Hybrid Cloud Autopilot)
-* **Tools:** `stripe_stripe` MCP (`GetCheckoutSessions`), file tools (`ops/stripe-config.json`, `ops/inbox-state.json`, `ops/outbox.json`, `ops/prospects.csv`, `ops/experiments/growth-log.md`), **Agents 1–5** (on-demand bespoke previews)
+* **Tools:** `stripe_stripe` MCP (`GetCheckoutSessions`), file tools (`ops/stripe-config.json`, `ops/inbox-state.json`, `ops/outbox.json`, `ops/prospects.csv`, `ops/experiments/growth-log.md`), **Agents 1-5** (on-demand previews)
 * **Cloud-First Zero-Block Architecture (7 Pillars):**
-  * **Layer 1 (Hunter.io Free):** Cold outbound sequences ONLY (Touches 1–4, `6/day` cap).
-  * **Layer 2 (Google Apps Script `ops/automation/studio-autopilot.gs` + gemini-3.5-flash-lite Hybrid):** Runs 24/7 inside Google's cloud every **60 seconds** + sends a 3-line **`09:00 UK` dead-man's-switch heartbeat**. Features Deterministic Pre-Shield, Quarantined `gemini-3.5-flash-lite` (`<untrusted_email>` + strict JSON `responseSchema`), 3-Tier Confidence Gate (`>=0.90` auto-send trusted template / `0.75–0.89` or custom/revision → 2-line ack + Gmail Draft `Studio/Needs-Review` / `<0.75` or injection → `Studio/DLQ-Review`), Outbound DLP + URL-allowlist + 0-em-dash validator, and 15-min Circuit Breaker fallback.
-  * **Layer 3 (Vercel API + GitHub Actions + Stateless Agent 8):**
-    * `POST /api/webhooks/stripe` (HMAC verified + event dedupe) and `POST /api/intake` fire instant `< 3–5s` emails via Apps Script; `GET /api/health` exposes live status.
-    * **GitHub Actions (`.github/workflows/ci-and-health.yml` & `sunday-ops.yml`)** runs `npm run test:autopilot` (38+ adversarial & regression checks), `qa:preflight`, `typecheck`, live HTTP 200 smoke tests, and Sunday ops validation on Linux cloud.
-    * **Agent 8** runs **stateless** (`--model=flash`, no `--reuse-conversation` token bloat, zero Windows shell denials!) using only Stripe MCP + file tools to reconcile paid sessions and queue Email #5. Bespoke `/preview/<slug>` sites are built on-demand with Agents 1–5 and dropped into `ops/outbox.json` for `< 60s` automatic delivery.
+  * **Layer 1 (Hunter.io Free):** Cold outbound sequences ONLY (Touches 1-4, `6/day` cap).
+  * **Layer 2 (Google Apps Script `ops/automation/studio-autopilot.gs` + `gemini-3.5-flash-lite` Hybrid):** Runs 24/7 inside Google's cloud every **60 seconds** + sends a 3-line **`09:00 UK` dead-man's-switch heartbeat**. Deterministic Pre-Shield, quarantined `gemini-3.5-flash-lite` (`<untrusted_email>` + strict JSON `responseSchema`), 3-Tier Confidence Gate, Outbound DLP + URL-allowlist + 0-em-dash validator, and 15-min Circuit Breaker fallback.
+  * **Layer 3 (Vercel API + GitHub Actions + Stateless Agent 8):** `POST /api/webhooks/stripe` and `POST /api/intake` fire instant `< 3-5s` emails via Apps Script; `GET /api/health` exposes live status. GitHub Actions runs `npm run test:autopilot` (`43/43`), `qa:preflight`, `typecheck`, and smoke checks. Agent 8 runs stateless (`--model=flash`).
 
 ### Agent 9: Weekly IG & FB Content Factory
 * **Tools:** `sharp`, Chrome CDP, `ffmpeg-static`, `scripts/generate-weekly-content.mjs` (`npm run generate:weekly-content`)
 * **Cadence:** Weekly Cron **Phase 3** (`Sun 10:00 AM UK`).
-* **Job:** Generate **2 real `1080×1920` H.264 `.mp4` No-Face Mobile Makeover Reels** (**Reel #1 = proven Control hook**, **Reel #2 = Agent 11's weekly Challenger hook**), **1 `4:5` Before/After Carousel**, and `SCHEDULE.md` captions/hashtags ready for Tue/Thu/Sat cross-posting via **Meta Business Suite**.
-* **Mandatory Anonymization Rule:** Public social content must **NEVER** expose a real prospect's business name, logo, city, or phone number (always blur/redact headers, cities, and copy).
+* **Job:** Generate **2 real `1080x1920` H.264 `.mp4` 60fps audio-backed Mobile Makeover Reels** (Control + Challenger), **1 `4:5` Before/After Carousel**, and `SCHEDULE.md` captions ready for Tue/Thu/Sat cross-posting via **Meta Business Suite**. Always anonymize real prospects.
 
 ### Agent 10: Official Inbound DM & Social Funnel Architect
-* **Tools:** `ops/marketing/META_AND_MANYCHAT_SETUP.md`, `ops/outreach/HUNTER_SETUP.md`, `ops/marketing/facebook-pack/fb-cover-1640x624.png`
-* **Job:** Maintain the **100% official Meta stack**: dedicated **`Emeka Okoli Studio` Facebook Business Page** linked to `@emekaokolistudio` in **Meta Business Suite**, and the **3-node ManyChat Free `"PREVIEW"` Comment-to-DM flow** routing captured URLs + emails straight into `okoli.emeka11@gmail.com`. **Unofficial cold-DM browser bots are permanently banned.**
+* **Tools:** `ops/marketing/META_AND_MANYCHAT_SETUP.md`, `ops/outreach/HUNTER_SETUP.md`
+* **Job:** Maintain the **100% official Meta stack** (currently live at `@emekaokolistudio` + Facebook Page + ManyChat Free `"PREVIEW"` Comment-to-DM flow; ready to rename to **Fieldward** once approved). **Unofficial cold-DM browser bots are permanently banned.**
 
 ### Agent 11: Growth R&D & Optimization Lead
 * **Tools:** `search_web`, `gmail readonly`, `ops/experiments/growth-log.md`
-* **Cadence:** Weekly Cron **Phase 1** (`Sun 10:00 AM UK`, runs *before* Agents 7 & 9).
-* **Job:** Research top-performing IG/FB contractor & web-design marketers (hooks, visual pacing, CTA phrasing) and latest cold-email deliverability/reply trends. Score last week's real Gmail reply/bounce rates + ManyChat inbound lead counts in `ops/experiments/growth-log.md`, run a **Controlled 70/30 Weekly A/B Split** (70% proven Control / 30% Challenger email angle + 1 Control Reel / 1 Challenger Reel), and promote Challengers to Control only when beating baseline by **≥ +3pp** with **0%** bounce/spam spike. Zero risky Meta logins.
+* **Cadence:** Weekly Cron **Phase 1** (`Sun 10:00 AM UK`).
+* **Job:** Research top-performing IG/FB contractor marketers and cold-email reply trends. Score weekly reply/bounce rates + ManyChat inbound leads in `ops/experiments/growth-log.md` and run a controlled **70/30 Weekly A/B Split**.
