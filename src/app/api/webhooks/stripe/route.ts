@@ -95,6 +95,7 @@ export async function POST(req: Request) {
         customer_details?: {
           email?: string | null;
           name?: string | null;
+          individual_name?: string | null;
           business_name?: string | null;
         } | null;
         custom_fields?: Array<{
@@ -151,7 +152,10 @@ export async function POST(req: Request) {
         session_id: session.id ?? "",
         slug: session.client_reference_id ?? "",
         customer_email: session.customer_details?.email ?? "",
-        customer_name: session.customer_details?.name ?? "",
+        customer_name:
+          session.customer_details?.individual_name ||
+          session.customer_details?.name ||
+          "",
         business_name: session.customer_details?.business_name ?? "",
         website_domain: websiteDomain,
         amount_total: session.amount_total ?? 0,
