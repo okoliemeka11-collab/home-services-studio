@@ -208,7 +208,7 @@ async function hidePreviewBanner(cdp) {
         Array.from(document.querySelectorAll('div')).forEach(el => {
           const cls = el.className ? String(el.className) : '';
           const txt = el.textContent || '';
-          if (cls.includes('bg-[#2B2520]') && (txt.includes('Demo Makeover') || txt.includes('Live Preview'))) {
+          if (cls.includes('bg-[#0E1116]') && (txt.includes('Demo Makeover') || txt.includes('Live Preview'))) {
             el.style.display = 'none';
           }
         });
@@ -458,7 +458,7 @@ function alabasterBg(W, H) {
     `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FAF9F6"/>
+          <stop offset="0%" stop-color="#F7F6F2"/>
           <stop offset="100%" stop-color="#EFEAE0"/>
         </linearGradient>
       </defs>
@@ -473,11 +473,11 @@ function obsidianBg(W, H) {
     `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="ob" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#2B2520"/>
+          <stop offset="0%" stop-color="#0E1116"/>
           <stop offset="100%" stop-color="#14110F"/>
         </linearGradient>
         <radialGradient id="glow" cx="85%" cy="15%" r="55%">
-          <stop offset="0%" stop-color="#E09158" stop-opacity="0.18"/>
+          <stop offset="0%" stop-color="#2546F0" stop-opacity="0.18"/>
           <stop offset="100%" stop-color="#14110F" stop-opacity="0"/>
         </radialGradient>
       </defs>
@@ -813,11 +813,11 @@ async function generateFacebookCover(screens) {
     `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="fbBg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#2B2520"/>
+          <stop offset="0%" stop-color="#0E1116"/>
           <stop offset="100%" stop-color="#14110F"/>
         </linearGradient>
         <radialGradient id="fbGlow" cx="76%" cy="50%" r="45%">
-          <stop offset="0%" stop-color="#E09158" stop-opacity="0.22"/>
+          <stop offset="0%" stop-color="#2546F0" stop-opacity="0.22"/>
           <stop offset="100%" stop-color="#14110F" stop-opacity="0"/>
         </radialGradient>
       </defs>
@@ -825,14 +825,14 @@ async function generateFacebookCover(screens) {
       <rect width="${W}" height="${H}" fill="url(#fbGlow)"/>
       <rect x="20" y="20" width="${W - 40}" height="${H - 40}" rx="20" fill="none" stroke="#3B332C" stroke-width="1.5"/>
 
-      <rect x="180" y="136" width="46" height="4" rx="2" fill="#E09158"/>
-      <text x="180" y="170" font-family="${FONT}" font-size="15" font-weight="800" letter-spacing="2.8" fill="#C8BEB3">EMEKA OKOLI STUDIO  ·  PLUMBING · ROOFING · HVAC</text>
-      <text x="180" y="246" font-family="${FONT}" font-size="56" font-weight="800" fill="#FAF9F6">Mobile-First Websites</text>
-      <text x="180" y="312" font-family="${FONT}" font-size="56" font-weight="800" fill="#E09158">Built to Ring Your Phone.</text>
+      <rect x="180" y="136" width="46" height="4" rx="2" fill="#2546F0"/>
+      <text x="180" y="170" font-family="${FONT}" font-size="15" font-weight="800" letter-spacing="2.8" fill="#C8BEB3">FIELDWARD  ·  PLUMBING · ROOFING · HVAC</text>
+      <text x="180" y="246" font-family="${FONT}" font-size="56" font-weight="800" fill="#F7F6F2">Mobile-First Websites</text>
+      <text x="180" y="312" font-family="${FONT}" font-size="56" font-weight="800" fill="#2546F0">Built to Ring Your Phone.</text>
       <text x="180" y="370" font-family="${FONT}" font-size="23" font-weight="500" fill="#DFD7CE">Live mockup first. $450 flat setup + $49/mo hosting.</text>
 
-      <rect x="180" y="410" width="390" height="60" rx="30" fill="#FAF9F6"/>
-      <text x="375" y="449" text-anchor="middle" font-family="${FONT}" font-size="21" font-weight="800" fill="#2B2520">emeka-studio.vercel.app</text>
+      <rect x="180" y="410" width="390" height="60" rx="30" fill="#F7F6F2"/>
+      <text x="375" y="449" text-anchor="middle" font-family="${FONT}" font-size="21" font-weight="800" fill="#0E1116">emeka-studio.vercel.app</text>
     </svg>`
   );
 
@@ -859,19 +859,19 @@ async function generateFacebookFlagshipCard(screens) {
 
   const overlay = Buffer.from(
     `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-      <rect x="110" y="106" width="52" height="4" rx="2" fill="#E09158"/>
+      <rect x="110" y="106" width="52" height="4" rx="2" fill="#2546F0"/>
       <text x="110" y="142" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2.8" fill="#C8BEB3">PLUMBING  ·  HVAC  ·  ROOFING</text>
-      <text x="110" y="216" font-family="${FONT}" font-size="56" font-weight="800" fill="#FAF9F6">3 Live Trade Website Demos</text>
+      <text x="110" y="216" font-family="${FONT}" font-size="56" font-weight="800" fill="#F7F6F2">3 Live Trade Website Demos</text>
       <text x="110" y="268" font-family="${FONT}" font-size="26" fill="#DFD7CE">Built for thumbs, fast load times, and 1-tap calls.</text>
 
       <!-- Clean bottom trade tags strictly inside safe zone -->
       <text x="272" y="996" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="700" fill="#DFD7CE">Red River Plumbing</text>
-      <text x="600" y="996" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="700" fill="#E09158">Summit Air &amp; Heating</text>
+      <text x="600" y="996" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="700" fill="#2546F0">Summit Air &amp; Heating</text>
       <text x="928" y="996" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="700" fill="#DFD7CE">Front Range Roofing</text>
 
       <line x1="110" y1="1038" x2="1090" y2="1038" stroke="#3B332C" stroke-width="1.5"/>
-      <text x="110" y="1088" font-family="${FONT}" font-size="22" font-weight="700" fill="#FAF9F6">Live mockup first. $450 flat + $49/mo hosting.</text>
-      <text x="1090" y="1088" text-anchor="end" font-family="${FONT}" font-size="20" font-weight="700" fill="#E09158">emeka-studio.vercel.app</text>
+      <text x="110" y="1088" font-family="${FONT}" font-size="22" font-weight="700" fill="#F7F6F2">Free 48-hr preview. From $450 Founding Rate.</text>
+      <text x="1090" y="1088" text-anchor="end" font-family="${FONT}" font-size="20" font-weight="700" fill="#2546F0">emeka-studio.vercel.app</text>
     </svg>`
   );
 
@@ -897,10 +897,10 @@ async function generateReelCover1(screens, outPath) {
 
   const ov = Buffer.from(
     `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-      <rect x="76" y="316" width="54" height="5" rx="2.5" fill="#E09158"/>
+      <rect x="76" y="316" width="54" height="5" rx="2.5" fill="#2546F0"/>
       <text x="76" y="358" font-family="${FONT}" font-size="22" font-weight="800" letter-spacing="3" fill="#C8BEB3">MOBILE SITE TEARDOWN</text>
-      <text x="76" y="438" font-family="${FONT}" font-size="60" font-weight="800" fill="#FAF9F6">Why Local Trade Sites</text>
-      <text x="76" y="508" font-family="${FONT}" font-size="60" font-weight="800" fill="#E09158">Lose Calls on Mobile.</text>
+      <text x="76" y="438" font-family="${FONT}" font-size="60" font-weight="800" fill="#F7F6F2">Why Local Trade Sites</text>
+      <text x="76" y="508" font-family="${FONT}" font-size="60" font-weight="800" fill="#2546F0">Lose Calls on Mobile.</text>
 
       <rect x="132" y="566" width="268" height="46" rx="23" fill="#3B1E1B" stroke="#C93B2B" stroke-width="1.5"/>
       <text x="266" y="597" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" fill="#FDECEB">BEFORE</text>
@@ -908,11 +908,11 @@ async function generateReelCover1(screens, outPath) {
       <rect x="680" y="566" width="268" height="46" rx="23" fill="#143D2C" stroke="#2D7D5B" stroke-width="1.5"/>
       <text x="814" y="597" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" fill="#A9F0CF">AFTER</text>
 
-      <circle cx="540" cy="1032" r="38" fill="#E09158"/>
+      <circle cx="540" cy="1032" r="38" fill="#2546F0"/>
       <path d="M525 1032 L553 1032 M544 1020 L556 1032 L544 1044" fill="none" stroke="#181715" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 
-      <text x="540" y="1518" text-anchor="middle" font-family="${FONT}" font-size="28" font-weight="700" fill="#FAF9F6">Same trade. Instant 1-tap calls.</text>
-      <text x="540" y="1576" text-anchor="middle" font-family="${FONT}" font-size="21" font-weight="700" letter-spacing="2" fill="#C8BEB3">EMEKA OKOLI STUDIO  ·  ${HANDLE}</text>
+      <text x="540" y="1518" text-anchor="middle" font-family="${FONT}" font-size="28" font-weight="700" fill="#F7F6F2">Same trade. Instant 1-tap calls.</text>
+      <text x="540" y="1576" text-anchor="middle" font-family="${FONT}" font-size="21" font-weight="700" letter-spacing="2" fill="#C8BEB3">FIELDWARD  ·  ${HANDLE}</text>
     </svg>`
   );
 
@@ -936,13 +936,13 @@ async function generateReelCover2(screens, outPath) {
 
   const ov = Buffer.from(
     `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-      <rect x="76" y="316" width="54" height="5" rx="2.5" fill="#B86B35"/>
+      <rect x="76" y="316" width="54" height="5" rx="2.5" fill="#2546F0"/>
       <text x="76" y="358" font-family="${FONT}" font-size="22" font-weight="800" letter-spacing="3" fill="#6E665C">THE 3-SECOND PHONE TEST</text>
       <text x="76" y="438" font-family="${FONT}" font-size="60" font-weight="800" fill="#181715">3 Checks Every Trade</text>
-      <text x="76" y="508" font-family="${FONT}" font-size="60" font-weight="800" fill="#B86B35">Site Needs on Mobile.</text>
+      <text x="76" y="508" font-family="${FONT}" font-size="60" font-weight="800" fill="#2546F0">Site Needs on Mobile.</text>
 
       <text x="540" y="1518" text-anchor="middle" font-family="${FONT}" font-size="28" font-weight="700" fill="#181715">1-Tap Call  ·  Reviews Up Front  ·  No Popups</text>
-      <text x="540" y="1576" text-anchor="middle" font-family="${FONT}" font-size="21" font-weight="700" letter-spacing="2" fill="#6E665C">EMEKA OKOLI STUDIO  ·  ${HANDLE}</text>
+      <text x="540" y="1576" text-anchor="middle" font-family="${FONT}" font-size="21" font-weight="700" letter-spacing="2" fill="#6E665C">FIELDWARD  ·  ${HANDLE}</text>
     </svg>`
   );
 
@@ -971,15 +971,15 @@ async function generateReel1(screens, tmpDir, outPath) {
       {
         input: Buffer.from(
           `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-            <rect x="86" y="456" width="62" height="6" rx="3" fill="#E09158"/>
+            <rect x="86" y="456" width="62" height="6" rx="3" fill="#2546F0"/>
             <text x="86" y="512" font-family="${FONT}" font-size="24" font-weight="800" letter-spacing="3.5" fill="#C8BEB3">MOBILE AUDIT  ·  01 / 04</text>
-            <text x="86" y="666" font-family="${FONT}" font-size="88" font-weight="800" fill="#FAF9F6">Why this</text>
-            <text x="86" y="768" font-family="${FONT}" font-size="88" font-weight="800" fill="#E09158">HVAC site</text>
-            <text x="86" y="870" font-family="${FONT}" font-size="88" font-weight="800" fill="#FAF9F6">loses calls</text>
-            <text x="86" y="972" font-family="${FONT}" font-size="88" font-weight="800" fill="#FAF9F6">on Google</text>
-            <text x="86" y="1074" font-family="${FONT}" font-size="88" font-weight="800" fill="#FAF9F6">Maps.</text>
-            <rect x="86" y="1164" width="520" height="84" rx="42" fill="#FAF9F6"/>
-            <text x="346" y="1216" text-anchor="middle" font-family="${FONT}" font-size="30" font-weight="800" fill="#2B2520">Watch the 15-sec fix</text>
+            <text x="86" y="666" font-family="${FONT}" font-size="88" font-weight="800" fill="#F7F6F2">Why this</text>
+            <text x="86" y="768" font-family="${FONT}" font-size="88" font-weight="800" fill="#2546F0">HVAC site</text>
+            <text x="86" y="870" font-family="${FONT}" font-size="88" font-weight="800" fill="#F7F6F2">loses calls</text>
+            <text x="86" y="972" font-family="${FONT}" font-size="88" font-weight="800" fill="#F7F6F2">on Google</text>
+            <text x="86" y="1074" font-family="${FONT}" font-size="88" font-weight="800" fill="#F7F6F2">Maps.</text>
+            <rect x="86" y="1164" width="520" height="84" rx="42" fill="#F7F6F2"/>
+            <text x="346" y="1216" text-anchor="middle" font-family="${FONT}" font-size="30" font-weight="800" fill="#0E1116">Watch the 15-sec fix</text>
           </svg>`
         ),
         left: 0,
@@ -1014,8 +1014,8 @@ async function generateReel1(screens, tmpDir, outPath) {
       {
         input: Buffer.from(
           `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-            <rect x="110" y="1584" width="860" height="114" rx="24" fill="#2B2520"/>
-            <text x="540" y="1654" text-anchor="middle" font-family="${FONT}" font-size="30" font-weight="700" fill="#FAF9F6">Callers hit Back and dial the next guy.</text>
+            <rect x="110" y="1584" width="860" height="114" rx="24" fill="#0E1116"/>
+            <text x="540" y="1654" text-anchor="middle" font-family="${FONT}" font-size="30" font-weight="700" fill="#F7F6F2">Callers hit Back and dial the next guy.</text>
           </svg>`
         ),
         left: 0,
@@ -1036,9 +1036,9 @@ async function generateReel1(screens, tmpDir, outPath) {
         <rect x="300" y="190" width="480" height="54" rx="27" fill="#143D2C" stroke="#2D7D5B" stroke-width="2"/>
         <circle cx="342" cy="217" r="8" fill="#6CE0A9"/>
         <text x="556" y="226" text-anchor="middle" font-family="${FONT}" font-size="22" font-weight="800" letter-spacing="1.4" fill="#A9F0CF">AFTER  ·  LIVE SCROLL</text>
-        <text x="540" y="330" text-anchor="middle" font-family="${FONT}" font-size="52" font-weight="800" fill="#FAF9F6">Thumb-zone Call CTA</text>
-        <text x="540" y="392" text-anchor="middle" font-family="${FONT}" font-size="52" font-weight="800" fill="#E09158">smooth on every phone.</text>
-        <text x="540" y="1624" text-anchor="middle" font-family="${FONT}" font-size="29" font-weight="700" fill="#FAF9F6">1-Tap Call  ·  Reviews Up Front  ·  Fast Form</text>
+        <text x="540" y="330" text-anchor="middle" font-family="${FONT}" font-size="52" font-weight="800" fill="#F7F6F2">Thumb-zone Call CTA</text>
+        <text x="540" y="392" text-anchor="middle" font-family="${FONT}" font-size="52" font-weight="800" fill="#2546F0">smooth on every phone.</text>
+        <text x="540" y="1624" text-anchor="middle" font-family="${FONT}" font-size="29" font-weight="700" fill="#F7F6F2">1-Tap Call  ·  Reviews Up Front  ·  Fast Form</text>
       </svg>`
     ),
     screenTallPath: screens.hvacTall,
@@ -1074,8 +1074,8 @@ async function generateReel1(screens, tmpDir, outPath) {
             <rect x="684" y="498" width="268" height="46" rx="23" fill="#E6F4EE" stroke="#A7D7C2" stroke-width="1.5"/>
             <text x="818" y="529" text-anchor="middle" font-family="${FONT}" font-size="19" font-weight="800" fill="#115C3E">AFTER</text>
 
-            <circle cx="540" cy="1006" r="40" fill="#2B2520"/>
-            <path d="M525 1006 L553 1006 M544 994 L556 1006 L544 1018" fill="none" stroke="#FAF9F6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="540" cy="1006" r="40" fill="#0E1116"/>
+            <path d="M525 1006 L553 1006 M544 994 L556 1006 L544 1018" fill="none" stroke="#F7F6F2" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>`
         ),
         left: 0,
@@ -1107,16 +1107,16 @@ async function generateReel1(screens, tmpDir, outPath) {
         input: Buffer.from(
           `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
             <text x="540" y="540" text-anchor="middle" font-family="${FONT}" font-size="25" font-weight="800" letter-spacing="3.2" fill="#C8BEB3">LIVE MOCKUP FIRST</text>
-            <text x="540" y="684" text-anchor="middle" font-family="${FONT}" font-size="76" font-weight="800" fill="#FAF9F6">Want to see</text>
-            <text x="540" y="778" text-anchor="middle" font-family="${FONT}" font-size="76" font-weight="800" fill="#FAF9F6">YOUR site fixed?</text>
+            <text x="540" y="684" text-anchor="middle" font-family="${FONT}" font-size="76" font-weight="800" fill="#F7F6F2">Want to see</text>
+            <text x="540" y="778" text-anchor="middle" font-family="${FONT}" font-size="76" font-weight="800" fill="#F7F6F2">YOUR site fixed?</text>
 
-            <rect x="120" y="886" width="840" height="214" rx="34" fill="#E09158"/>
-            <text x="540" y="974" text-anchor="middle" font-family="${FONT}" font-size="30" font-weight="700" fill="#2B2520">COMMENT</text>
+            <rect x="120" y="886" width="840" height="214" rx="34" fill="#2546F0"/>
+            <text x="540" y="974" text-anchor="middle" font-family="${FONT}" font-size="30" font-weight="700" fill="#0E1116">COMMENT</text>
             <text x="540" y="1058" text-anchor="middle" font-family="${FONT}" font-size="82" font-weight="800" letter-spacing="4" fill="#181715">&quot;PREVIEW&quot;</text>
 
-            <text x="540" y="1210" text-anchor="middle" font-family="${FONT}" font-size="31" font-weight="700" fill="#FAF9F6">Inspect it before paying anything.</text>
+            <text x="540" y="1210" text-anchor="middle" font-family="${FONT}" font-size="31" font-weight="700" fill="#F7F6F2">Inspect it before paying anything.</text>
             <text x="540" y="1266" text-anchor="middle" font-family="${FONT}" font-size="26" fill="#DFD7CE">$450 flat setup + $49/mo hosting · 48 hrs</text>
-            <text x="540" y="1580" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="700" letter-spacing="2" fill="#C8BEB3">EMEKA OKOLI STUDIO  ·  ${HANDLE}</text>
+            <text x="540" y="1580" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="700" letter-spacing="2" fill="#C8BEB3">FIELDWARD  ·  ${HANDLE}</text>
           </svg>`
         ),
         left: 0,
@@ -1146,15 +1146,15 @@ async function generateReel2(screens, tmpDir, outPath) {
       {
         input: Buffer.from(
           `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-            <rect x="86" y="450" width="62" height="6" rx="3" fill="#B86B35"/>
+            <rect x="86" y="450" width="62" height="6" rx="3" fill="#2546F0"/>
             <text x="86" y="506" font-family="${FONT}" font-size="24" font-weight="800" letter-spacing="3.5" fill="#6E665C">CONTRACTOR CHECKLIST</text>
             <text x="86" y="654" font-family="${FONT}" font-size="82" font-weight="800" fill="#181715">The 3-Second</text>
-            <text x="86" y="752" font-family="${FONT}" font-size="82" font-weight="800" fill="#B86B35">Google Maps</text>
+            <text x="86" y="752" font-family="${FONT}" font-size="82" font-weight="800" fill="#2546F0">Google Maps</text>
             <text x="86" y="850" font-family="${FONT}" font-size="82" font-weight="800" fill="#181715">Test.</text>
             <text x="86" y="958" font-family="${FONT}" font-size="38" font-weight="700" fill="#5A534B">Most local trade sites miss</text>
             <text x="86" y="1010" font-family="${FONT}" font-size="38" font-weight="700" fill="#5A534B">at least 2 out of 3.</text>
-            <rect x="86" y="1126" width="500" height="84" rx="42" fill="#2B2520"/>
-            <text x="336" y="1178" text-anchor="middle" font-family="${FONT}" font-size="30" font-weight="800" fill="#FAF9F6">Check your site now</text>
+            <rect x="86" y="1126" width="500" height="84" rx="42" fill="#0E1116"/>
+            <text x="336" y="1178" text-anchor="middle" font-family="${FONT}" font-size="30" font-weight="800" fill="#F7F6F2">Check your site now</text>
           </svg>`
         ),
         left: 0,
@@ -1185,7 +1185,7 @@ async function generateReel2(screens, tmpDir, outPath) {
       line1: "Reviews & license",
       line2: "visible right away?",
       dark: false,
-      accent: "#B86B35",
+      accent: "#2546F0",
       note: "Proof above the fold stops storm-lead bounce.",
     },
     {
@@ -1195,7 +1195,7 @@ async function generateReel2(screens, tmpDir, outPath) {
       line1: "Zero popups blocking",
       line2: "your booking button?",
       dark: true,
-      accent: "#E09158",
+      accent: "#2546F0",
       note: "Discount popups kill urgent AC repair calls.",
     },
   ];
@@ -1208,7 +1208,7 @@ async function generateReel2(screens, tmpDir, outPath) {
       headerFooterSvg: Buffer.from(
         `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
           <text x="540" y="220" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="800" letter-spacing="3.5" fill="${c.accent}">${xmlEscape(c.num)}</text>
-          <text x="540" y="318" text-anchor="middle" font-family="${FONT}" font-size="56" font-weight="800" fill="${c.dark ? "#FAF9F6" : "#181715"}">${xmlEscape(c.line1)}</text>
+          <text x="540" y="318" text-anchor="middle" font-family="${FONT}" font-size="56" font-weight="800" fill="${c.dark ? "#F7F6F2" : "#181715"}">${xmlEscape(c.line1)}</text>
           <text x="540" y="384" text-anchor="middle" font-family="${FONT}" font-size="56" font-weight="800" fill="${c.accent}">${xmlEscape(c.line2)}</text>
           <text x="540" y="1622" text-anchor="middle" font-family="${FONT}" font-size="28" font-weight="700" fill="${c.dark ? "#DFD7CE" : "#181715"}">${xmlEscape(c.note)}</text>
         </svg>`
@@ -1239,13 +1239,13 @@ async function generateReel2(screens, tmpDir, outPath) {
             <text x="540" y="684" text-anchor="middle" font-family="${FONT}" font-size="74" font-weight="800" fill="#181715">Pass all 3 tests</text>
             <text x="540" y="778" text-anchor="middle" font-family="${FONT}" font-size="74" font-weight="800" fill="#177A52">in 48 hours.</text>
 
-            <rect x="120" y="886" width="840" height="214" rx="34" fill="#2B2520"/>
+            <rect x="120" y="886" width="840" height="214" rx="34" fill="#0E1116"/>
             <text x="540" y="974" text-anchor="middle" font-family="${FONT}" font-size="30" font-weight="700" fill="#DFD7CE">COMMENT</text>
-            <text x="540" y="1058" text-anchor="middle" font-family="${FONT}" font-size="82" font-weight="800" letter-spacing="4" fill="#E09158">&quot;PREVIEW&quot;</text>
+            <text x="540" y="1058" text-anchor="middle" font-family="${FONT}" font-size="82" font-weight="800" letter-spacing="4" fill="#2546F0">&quot;PREVIEW&quot;</text>
 
             <text x="540" y="1210" text-anchor="middle" font-family="${FONT}" font-size="31" font-weight="700" fill="#181715">I will send a working mockup first.</text>
-            <text x="540" y="1266" text-anchor="middle" font-family="${FONT}" font-size="26" fill="#5A534B">$450 flat + $49/mo hosting · All over email</text>
-            <text x="540" y="1580" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="700" letter-spacing="2" fill="#6E665C">EMEKA OKOLI STUDIO  ·  ${HANDLE}</text>
+            <text x="540" y="1266" text-anchor="middle" font-family="${FONT}" font-size="26" fill="#5A534B">From $450 Founding Rate hosting · All over email</text>
+            <text x="540" y="1580" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="700" letter-spacing="2" fill="#6E665C">FIELDWARD  ·  ${HANDLE}</text>
           </svg>`
         ),
         left: 0,
@@ -1271,17 +1271,17 @@ async function generateCarousel(screens, outDir) {
       {
         input: Buffer.from(
           `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-            <rect x="76" y="236" width="52" height="4" rx="2" fill="#E09158"/>
+            <rect x="76" y="236" width="52" height="4" rx="2" fill="#2546F0"/>
             <text x="76" y="280" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2.8" fill="#C8BEB3">CONTRACTOR MOBILE GUIDE</text>
-            <text x="76" y="422" font-family="${FONT}" font-size="68" font-weight="800" fill="#FAF9F6">3 Mobile</text>
-            <text x="76" y="506" font-family="${FONT}" font-size="68" font-weight="800" fill="#E09158">Mistakes</text>
-            <text x="76" y="590" font-family="${FONT}" font-size="68" font-weight="800" fill="#FAF9F6">Costing You</text>
-            <text x="76" y="674" font-family="${FONT}" font-size="68" font-weight="800" fill="#FAF9F6">Urgent Calls.</text>
+            <text x="76" y="422" font-family="${FONT}" font-size="68" font-weight="800" fill="#F7F6F2">3 Mobile</text>
+            <text x="76" y="506" font-family="${FONT}" font-size="68" font-weight="800" fill="#2546F0">Mistakes</text>
+            <text x="76" y="590" font-family="${FONT}" font-size="68" font-weight="800" fill="#F7F6F2">Costing You</text>
+            <text x="76" y="674" font-family="${FONT}" font-size="68" font-weight="800" fill="#F7F6F2">Urgent Calls.</text>
             <text x="76" y="766" font-family="${FONT}" font-size="28" fill="#DFD7CE">Plumbing · Roofing · HVAC</text>
-            <rect x="76" y="844" width="430" height="72" rx="36" fill="#FAF9F6"/>
-            <text x="291" y="889" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="800" fill="#2B2520">See the Before &amp; After</text>
+            <rect x="76" y="844" width="430" height="72" rx="36" fill="#F7F6F2"/>
+            <text x="291" y="889" text-anchor="middle" font-family="${FONT}" font-size="24" font-weight="800" fill="#0E1116">See the Before &amp; After</text>
             <line x1="76" y1="1244" x2="1004" y2="1244" stroke="#3B332C" stroke-width="1.2"/>
-            <text x="76" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#FAF9F6">EMEKA OKOLI STUDIO</text>
+            <text x="76" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#F7F6F2">FIELDWARD</text>
             <text x="1004" y="1288" text-anchor="end" font-family="${FONT}" font-size="18" fill="#C8BEB3">${HANDLE}</text>
           </svg>`
         ),
@@ -1301,7 +1301,7 @@ async function generateCarousel(screens, outDir) {
       {
         input: Buffer.from(
           `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-            <rect x="64" y="158" width="44" height="4" rx="2" fill="#2B2520"/>
+            <rect x="64" y="158" width="44" height="4" rx="2" fill="#0E1116"/>
             <text x="64" y="188" font-family="${FONT}" font-size="16" font-weight="700" letter-spacing="2.4" fill="#6E665C">SIDE-BY-SIDE  ·  ANONYMIZED</text>
             <text x="64" y="246" font-family="${FONT}" font-size="48" font-weight="800" fill="#181715">Cluttered vs.</text>
             <text x="64" y="302" font-family="${FONT}" font-size="48" font-weight="800" fill="#144F54">Built for Fast Calls.</text>
@@ -1312,11 +1312,11 @@ async function generateCarousel(screens, outDir) {
             <rect x="676" y="338" width="276" height="40" rx="20" fill="#E3F2F3" stroke="#9AC8CC" stroke-width="1.2"/>
             <text x="814" y="364" text-anchor="middle" font-family="${FONT}" font-size="15" font-weight="700" fill="#144F54">AFTER  ·  1-Tap Call Bar</text>
 
-            <circle cx="540" cy="790" r="34" fill="#2B2520"/>
-            <path d="M527 790 L551 790 M543 780 L553 790 L543 800" fill="none" stroke="#FAF9F6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="540" cy="790" r="34" fill="#0E1116"/>
+            <path d="M527 790 L551 790 M543 780 L553 790 L543 800" fill="none" stroke="#F7F6F2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 
             <line x1="64" y1="1244" x2="1016" y2="1244" stroke="#DFD9CE" stroke-width="1.2"/>
-            <text x="64" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#2B2520">EMEKA OKOLI STUDIO</text>
+            <text x="64" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#0E1116">FIELDWARD</text>
             <text x="1016" y="1288" text-anchor="end" font-family="${FONT}" font-size="18" font-weight="700" fill="#6E665C">${HANDLE}</text>
           </svg>`
         ),
@@ -1332,7 +1332,7 @@ async function generateCarousel(screens, outDir) {
       {
         input: Buffer.from(
           `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
-            <text x="540" y="254" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2.8" fill="#B86B35">LIVE MOCKUP FIRST</text>
+            <text x="540" y="254" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="2.8" fill="#2546F0">LIVE MOCKUP FIRST</text>
             <text x="540" y="346" text-anchor="middle" font-family="${FONT}" font-size="58" font-weight="800" fill="#181715">See your new site</text>
             <text x="540" y="416" text-anchor="middle" font-family="${FONT}" font-size="58" font-weight="800" fill="#177A52">before paying $1.</text>
 
@@ -1342,14 +1342,14 @@ async function generateCarousel(screens, outDir) {
             <text x="148" y="694" font-family="${FONT}" font-size="27" font-weight="700" fill="#181715">3.  $450 flat setup + $49/mo · Own your domain</text>
             <text x="148" y="746" font-family="${FONT}" font-size="23" font-weight="600" fill="#6E665C">Live in 48 hours · Handled over email</text>
 
-            <rect x="96" y="846" width="888" height="196" rx="28" fill="#2B2520"/>
+            <rect x="96" y="846" width="888" height="196" rx="28" fill="#0E1116"/>
             <text x="540" y="924" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="700" fill="#DFD7CE">COMMENT</text>
-            <text x="540" y="1002" text-anchor="middle" font-family="${FONT}" font-size="68" font-weight="800" letter-spacing="4" fill="#E09158">&quot;PREVIEW&quot;</text>
+            <text x="540" y="1002" text-anchor="middle" font-family="${FONT}" font-size="68" font-weight="800" letter-spacing="4" fill="#2546F0">&quot;PREVIEW&quot;</text>
 
             <text x="540" y="1126" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="600" fill="#5A534B">Or visit emeka-studio.vercel.app</text>
 
             <line x1="64" y1="1244" x2="1016" y2="1244" stroke="#DFD9CE" stroke-width="1.2"/>
-            <text x="64" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#2B2520">EMEKA OKOLI STUDIO</text>
+            <text x="64" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#0E1116">FIELDWARD</text>
             <text x="1016" y="1288" text-anchor="end" font-family="${FONT}" font-size="18" fill="#6E665C">${HANDLE}</text>
           </svg>`
         ),
@@ -1364,7 +1364,7 @@ async function generateCarousel(screens, outDir) {
 function writeSchedule(weekDir, weekLabel, r1Dur, r2Dur) {
   const md = `# Week ${weekLabel} IG + FB Cross-Posting Schedule (40 / 40 / 20 Mix)
 
-All assets are strictly anonymized, built with the faceless **EO STUDIO** identity, audio-backed at **60fps**, and cross-posted to **\`${HANDLE}\`** (Instagram) and **\`Emeka Okoli Studio\`** (Facebook Page).
+All assets are strictly anonymized, built with the faceless **FIELDWARD** identity, audio-backed at **60fps**, and cross-posted to **\`${HANDLE}\`** (Instagram) and **\`Fieldward\`** (Facebook Page).
 
 ---
 
@@ -1400,7 +1400,7 @@ Totally understandable. You are actually doing the work.
 
 Here are the 3 small mobile glitches I keep seeing on local trade sites, plus a side-by-side of what a cleaner phone layout looks like. Swipe through when you have a minute.
 
-If you want me to mock up yours before you spend anything ($450 flat setup + $49/mo hosting once live), comment "PREVIEW" or visit emeka-studio.vercel.app.
+If you want me to mock up yours before you spend anything (from $450 Founding Rate, free 48-hr preview first), comment "PREVIEW" or visit emeka-studio.vercel.app.
 
 #plumber #roofer #hvactech #trades #smallbusinessowner
 \`\`\`

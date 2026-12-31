@@ -15,7 +15,7 @@
 
 * **Deliverability & Timing Rules:**
   * **Now (`$0` Upfront Mode):** Cap at **5–6 cold emails/day** from `okoli.emeka11@gmail.com`. Use **Gmail Schedule Send (UK time)** so emails arrive at **7:30 AM US local time** on **Tue / Wed / Thu**: **`12:30 PM UK`** for NC (US Eastern) and **`1:30 PM UK`** for Nashville/TN (US Central). Avoid **`3:00 PM – 8:00 PM UK`** (`10 AM – 2 PM` US job-site dead zone). Backup late window: **`10:00 PM UK`** (NC) / **`11:00 PM UK`** (TN). *(During the brief ~2–3 week March/late-October DST mismatch windows, subtract 1 hr UK time: `11:30 AM UK` NC / `12:30 PM UK` TN.)*
-  * **After Client #1 (`$450` paid):** Reinvest **`$18`** (`~$12` lookalike sending domain + `$6/mo` Google Workspace with SPF/DKIM/DMARC, warmed 14 days) to protect your personal Gmail and scale safely to **30/day**.
+  * **After Client #1 (`$450` Founding Rate paid):** Reinvest **`$18`** (`~$12` lookalike sending domain + `$6/mo` Google Workspace with SPF/DKIM/DMARC, warmed 14 days) to protect your personal Gmail and scale safely to **30/day**.
   * **Never drop a link in Touch #1.**
 
 ### Day 2–3 Facebook / Instagram DM Double-Tap (For Generic `info@`/`service@` Inboxes)
@@ -45,34 +45,34 @@ npm run capture:before-after -- --slug <slug> --after-url https://emeka-studio.v
 > - Your Google reviews and services front and center
 > - Simple quote form that sends straight to your inbox
 >
-> If you want to put it live on your own domain, it's **$450 flat** (plus **$49/month** for hosting and any small edits down the line). I work solo with no office rent or sales team, which is why I keep the setup fee low instead of charging $3,500 like an agency. You keep full control of your domain and can cancel anytime.
+> If you want to put it live on your own domain, our Essential plan is **$695 standard**, or **$450 Founding Crew Rate** (plus **$49/month** locked for life for hosting and small email edits) while I take on 5 Founding partners this month. If you also want 3 dedicated city and service SEO pages for Google and AI search, Growth Dispatcher is **$995** + **$129/month**. I work solo with no office rent or sales team, so you skip the $3,500+ agency fee. You keep full control of your domain and can cancel anytime.
 >
 > Want me to swap in your own photos or tweak any wording first? Just reply here.
 >
 > Emeka
 
-### Email #3 — Ready to Buy After Preview ($450 Setup Link, 0 Em Dashes)
+### Email #3 — Ready to Buy After Preview ($450 Founding Rate Setup Link, 0 Em Dashes)
 > Hi [Name],
 >
-> Glad you like the preview. Here is the direct Stripe link for the one-time **$450 flat setup fee**:
+> Glad you like the preview. Here is the direct Stripe link for the **Essential Founding Crew Rate ($450 one-time setup, normally $695)**:
 > **{{setup_link_with_params}}**
-> *(Use `?client_reference_id=<slug>&prefilled_email=<email>` so payment reconciles cleanly.)*
+> *(Use `?client_reference_id=<slug>&prefilled_email=<email>` so payment reconciles cleanly. If they choose Growth Dispatcher `$995` or Fleet `$2,495`, send that plan's Stripe link instead.)*
 >
-> Right after you pay, Stripe sends you to a quick 30-second page to share your domain registrar (GoDaddy, Namecheap, etc.). Your domain stays in your own account the whole time. I will email back with two simple DNS records to point it live.
+> Right after you pay, Stripe sends you to a quick 30-second page to share your domain registrar (GoDaddy, Namecheap, etc.). Your domain stays in your own account the whole time. I will email back with two simple DNS records to point it live within 48 hours.
 >
 > No monthly hosting bill starts until your new site is live on your domain and you are happy with it.
 >
 > Emeka
 
-### Email #3B — Direct Immediate Buyer From Cold Outreach (Preview + $450 Link Together, 0 Em Dashes)
+### Email #3B — Direct Immediate Buyer From Cold Outreach (Preview + Founding Rate Link Together, 0 Em Dashes)
 > Hi [Name],
 >
 > Appreciate you getting back so fast. Here is the live mockup I put together for [Business Name] (also attached a quick before and after screenshot):
 > **[https://emeka-studio.vercel.app/preview/slug]**
 >
-> I work solo with no office rent or sales team, so it is **$450 flat** to launch it on your own domain, then **$49/month** once it is live for hosting, SSL, and small email updates. You keep full control of your domain and can cancel anytime.
+> I work solo with no office rent or sales team, so Essential is **$450 Founding Crew Rate** (normally $695) to launch it on your domain, then **$49/month** locked for life once it is live for hosting, SSL, and small email updates. If you also want 3 dedicated city/service SEO pages, Growth Dispatcher is **$995** + **$129/month**. You keep full control of your domain and can cancel anytime.
 >
-> If you want to go straight ahead, here is your direct Stripe link for the **$450 setup**:
+> If you want to go straight ahead on Essential, here is your direct Stripe link for **$450**:
 > **{{setup_link_with_params}}**
 >
 > Want any wording or photo swapped first? Just reply here and I will update the preview today.
@@ -117,7 +117,7 @@ npm run capture:before-after -- --slug <slug> --after-url https://emeka-studio.v
 * **"Do I own my domain?"**
   > *"100% yes. Your domain stays in your own account (GoDaddy, Namecheap, etc.). We just point two DNS records to the new site."*
 * **"Why only $450? What's the catch?"**
-  > *"Fair question. I work solo with no office rent or sales reps, and I make my steady income from the $49/month hosting and care plan once you're happy with the site. Your domain stays in your own account the whole time, so there's zero lock-in."*
+  > *"Fair question. Our normal Essential setup is $695 (and Growth is $995), and I offer the $450 Founding Crew Rate to 5 local partners a month. I work solo with no office rent or sales reps, and I make my steady income from the monthly hosting and care plan once you're happy with the site. Your domain stays in your own account the whole time, and if launch takes over 48 hours or scores under 90 mobile speed, 2 months are free."*
 * **"Can we hop on a quick call?"**
   > *"I handle everything over email so I can keep the setup at $450 instead of agency rates and get changes turned around fast around your job schedule. Happy to answer any question right here!"*
 

@@ -1,6 +1,6 @@
 # Voice, Trust & Anti-AI Bible (Mandatory for All 11 Agents)
 
-Every email, DM, caption, Reel script, website paragraph, and reply produced for **Emeka Okoli Studio** must pass this guide before it ever reaches a homeowner or contractor. Grounded in Wikipedia's *Signs of AI Writing* guide, stylometry research (burstiness/perplexity), blue-collar cold-email studies, and Meta's 2025–2026 DM-share ranking signals.
+Every email, DM, caption, Reel script, website paragraph, and reply produced for **Fieldward** must pass this guide before it ever reaches a homeowner or contractor. Grounded in Wikipedia's *Signs of AI Writing* guide, stylometry research (burstiness/perplexity), blue-collar cold-email studies, and Meta's 2025–2026 DM-share ranking signals.
 
 ---
 
@@ -24,9 +24,10 @@ No single word proves text is AI, **but stacking 2+ tells instantly makes a busy
 
 ### Why `"Free Preview"` and `"$450"` Trigger Skepticism (If Framed Wrong)
 1. **The "Trojan Horse" fear:** When a stranger emails offering *"free website, zero risk, no charge to look,"* business owners immediately wonder *"what's the catch?"* (hidden fees, hostage domain, pushy sales call).
-2. **The "Too Cheap = Scam?" paradox:** A roofer knows a real service costs real money. `$450` with no explanation reads like an overseas template that breaks in a week.
+2. **The "Too Cheap = Scam?" paradox:** A roofer knows a real service costs real money. `$450` with no anchor or explanation reads like an overseas template that breaks in a week.
 3. **Our honest fix (state the real reason plainly):**
-   * Explain **why** `$450` is possible: *"I work solo with no office rent or sales team, and I make my steady income from the `$49/month` care plan once you're happy with the site."*
+   * Anchor **Fieldward's 3 clear plans**: Essential (`$695` standard, **`$450` Founding Crew Rate** for up to 5 new partners/mo + **`$49/mo`** locked for life), Growth Dispatcher (**`$995`** + **`$129/mo`** with 3 City & Service SEO + AI search pages), and Fleet & Multi-Trade (**`$2,495`** + **`$199/mo`** optional).
+   * Explain **why** the Founding Rate is possible: *"I work solo with no office rent or sales team, and I make my steady income from the monthly hosting and care plan once you're happy with the site."*
    * Lead with **diagnostic help, not a pushy free product**: point out a real phone flaw honestly, respect that they might already have someone handling their site, and offer a screenshot or quick mockup with zero obligation.
    * **Respect trade pride:** Never say their site is *"ugly"*, *"broken garbage"*, or *"hurting your reputation."* Describe the exact phone symptom calmly (*"When I opened it on my phone, the header pushed your Call button off the bottom"*).
    * **Always be honest about location & hours:** Never show a fake US local clock if Emeka is replying from the UK. Say *"Replies within 24 hrs, handled over email."*

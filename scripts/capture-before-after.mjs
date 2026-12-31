@@ -568,10 +568,10 @@ async function buildBeforeAfterComposite({
       <text x="${RIGHT_CX}" y="1218" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#145A3E">${safeAfterCaption}</text>
 
       <!-- Footer bar -->
-      <line x1="64" y1="1256" x2="${W - 64}" y2="1256" stroke="#DFD9CE" stroke-width="1"/>
-      <text x="64" y="1282" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#181715">Emeka Okoli</text>
-      <text x="160" y="1282" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#6E665C">·  emeka-studio.vercel.app  ·  okoli.emeka11@gmail.com</text>
-      <text x="${W - 64}" y="1282" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6E665C">Built for urgent mobile calls · Reply with edits anytime</text>
+      <line x1="64" y1="1256" x2="${W - 64}" y2="1256" stroke="#E4E2DC" stroke-width="1"/>
+      <text x="64" y="1282" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0E1116">Fieldward</text>
+      <text x="148" y="1282" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#525866">·  From $450 Founding Rate  ·  emeka-studio.vercel.app</text>
+      <text x="${W - 64}" y="1282" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#2546F0">Free 48-hr preview · 100% domain ownership</text>
     </svg>`
   );
 

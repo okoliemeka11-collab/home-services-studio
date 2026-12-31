@@ -782,6 +782,47 @@ check("Anti-AI & 0 em-dash audit on all generated replies", () => {
   }
 });
 
+check("Fieldward rebrand & 3-tier pricing reflected in autopilot replies & Gemini prompt", () => {
+  const payload = ap.buildGeminiRequestPayload({
+    from: "Mike <mike@apex.com>",
+    subject: "Pricing",
+    body: "How much is it?",
+  });
+  const sys = payload.systemInstruction.parts[0].text;
+  assert.match(sys, /Fieldward/);
+  assert.match(sys, /\$695/);
+  assert.match(sys, /\$995/);
+  assert.match(sys, /\$2,495/);
+  const buyRes = ap.classifyMessage(
+    {
+      from: "Mike <mike@apexplumbingnc.com>",
+      subject: "Re: preview",
+      body: "Looks great, let's put it live!",
+      headers: {},
+      threadHasStudioSent: true,
+      threadHasPreviewLink: true,
+    },
+    testCfg
+  );
+  assert.match(buyRes.replyBody, /\$695/);
+  assert.match(buyRes.replyBody, /\$995/);
+  assert.match(buyRes.replyBody, /\$2,495/);
+  const whyRes = ap.classifyMessage(
+    {
+      from: "Mike <mike@apexplumbingnc.com>",
+      subject: "Re: preview",
+      body: "Why only $450? What's the catch?",
+      headers: {},
+      threadHasStudioSent: true,
+      threadHasPreviewLink: true,
+    },
+    testCfg
+  );
+  assert.match(whyRes.replyBody, /Fieldward/);
+  assert.match(whyRes.replyBody, /48 hours/);
+  assert.match(whyRes.replyBody, /2 months are free/);
+});
+
 console.log(`\nTotal passed: ${passed}\n`);
 if (process.exitCode && process.exitCode !== 0) {
   process.exit(process.exitCode);

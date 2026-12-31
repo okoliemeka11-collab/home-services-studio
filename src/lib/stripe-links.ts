@@ -2,6 +2,16 @@ import stripeConfig from "../../ops/stripe-config.json";
 
 export type StripeMode = "sandbox" | "live";
 
+export type StripeLinkKind =
+  | "setup"
+  | "hosting"
+  | "growth_setup"
+  | "growth_hosting"
+  | "growth_annual"
+  | "fleet_setup"
+  | "fleet_hosting"
+  | "fleet_annual";
+
 export interface StripeEnvConfig {
   account_name: string;
   stripe_context: string;
@@ -14,6 +24,30 @@ export interface StripeEnvConfig {
   hosting_price_id: string;
   hosting_link_id: string;
   hosting_link_url: string;
+  growth_setup_product_id: string;
+  growth_setup_price_id: string;
+  growth_setup_link_id: string;
+  growth_setup_link_url: string;
+  growth_hosting_product_id: string;
+  growth_hosting_price_id: string;
+  growth_hosting_link_id: string;
+  growth_hosting_link_url: string;
+  growth_annual_product_id: string;
+  growth_annual_price_id: string;
+  growth_annual_link_id: string;
+  growth_annual_link_url: string;
+  fleet_setup_product_id: string;
+  fleet_setup_price_id: string;
+  fleet_setup_link_id: string;
+  fleet_setup_link_url: string;
+  fleet_hosting_product_id: string;
+  fleet_hosting_price_id: string;
+  fleet_hosting_link_id: string;
+  fleet_hosting_link_url: string;
+  fleet_annual_product_id: string;
+  fleet_annual_price_id: string;
+  fleet_annual_link_id: string;
+  fleet_annual_link_url: string;
   portal_config_id: string;
   portal_login_url: string;
 }
@@ -37,14 +71,22 @@ function sanitizeClientRef(raw: string): string {
     .slice(0, 200);
 }
 
+const LINK_FIELD_MAP: Record<StripeLinkKind, keyof StripeEnvConfig> = {
+  setup: "setup_link_url",
+  hosting: "hosting_link_url",
+  growth_setup: "growth_setup_link_url",
+  growth_hosting: "growth_hosting_link_url",
+  growth_annual: "growth_annual_link_url",
+  fleet_setup: "fleet_setup_link_url",
+  fleet_hosting: "fleet_hosting_link_url",
+  fleet_annual: "fleet_annual_link_url",
+};
+
 export function buildStripePaymentUrl(
-  kind: "setup" | "hosting",
+  kind: StripeLinkKind,
   opts?: { slug?: string; email?: string }
 ): string {
-  const baseUrl =
-    kind === "setup"
-      ? ACTIVE_STRIPE.setup_link_url
-      : ACTIVE_STRIPE.hosting_link_url;
+  const baseUrl = String(ACTIVE_STRIPE[LINK_FIELD_MAP[kind]] || "");
 
   if (!baseUrl) return "https://emeka-studio.vercel.app/#pricing";
 
