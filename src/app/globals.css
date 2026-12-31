@@ -78,6 +78,14 @@
 }
 
 :root {
+  --fw-canvas: #f7f6f2;
+  --fw-surface: #ffffff;
+  --fw-hairline: #e4e2dc;
+  --fw-ink: #0e1116;
+  --fw-body: #525866;
+  --fw-cobalt: #2546f0;
+  --fw-cobalt-hover: #1b35c9;
+  --fw-lime: #c8f31d;
   --rb-canvas: #ffffff;
   --rb-stone: #f5f4f0;
   --rb-border: #e4e2dc;

@@ -40,7 +40,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ringbase | Mobile-First Websites for US Plumbers, Roofers & HVAC Shops",
+  title: "Fieldward | Mobile-First Websites for US Plumbers, Roofers & HVAC Crews",
   description:
     "Fast, call-focused websites for US plumbers, roofers, and HVAC contractors. Inspect a live mobile mockup before paying. $450 flat setup plus $49/mo once live.",
 };
@@ -56,7 +56,7 @@ export default function RootLayout({
       className={`${cormorant.variable} ${fraunces.variable} ${jakarta.variable} ${spaceGrotesk.variable} ${geistMono.variable}`}
     >
       {/* overflow-x-clip (never overflow-x-hidden) preserves Lenis momentum & ScrollTrigger */}
-      <body className="font-sans antialiased overflow-x-clip bg-[#FFFFFF] text-[#1B1714]">
+      <body className="font-sans antialiased overflow-x-clip bg-[#FFFFFF] text-[#0E1116]">
         {children}
       </body>
     </html>

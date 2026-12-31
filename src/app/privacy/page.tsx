@@ -3,33 +3,33 @@ import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Ringbase",
+  title: "Privacy Policy | Fieldward",
   description:
-    "How Ringbase handles business contact info, onboarding details, and Stripe payments.",
+    "How Fieldward handles business contact info, onboarding details, and Stripe payments.",
 };
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#0F172A]">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0E1116]">
       <header className="border-b border-[#E4E2DC] bg-white">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-5 sm:px-8 py-5">
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-[#0F172A] hover:opacity-80 transition-opacity"
+            className="flex items-center gap-2.5 text-[#0E1116] hover:opacity-80 transition-opacity"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F172A] text-xs font-bold text-[#EA580C]">
-              R
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0E1116] text-xs font-bold text-[#C8F31D]">
+              F
             </span>
             <span className="text-[17px] font-bold tracking-[-0.03em]">
-              Ringbase
+              Fieldward
             </span>
           </Link>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#475569] hover:text-[#0F172A] transition-colors"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#525866] hover:text-[#0E1116] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Ringbase
+            Back to Fieldward
           </Link>
         </div>
       </header>

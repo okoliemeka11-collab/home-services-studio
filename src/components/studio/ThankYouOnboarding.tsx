@@ -141,7 +141,7 @@ export function ThankYouOnboarding() {
         }
       }
 
-      // Layer 2: Seamless fallback to FormSubmit if Apps Script webhook isn't configured yet
+      // Layer 2: Direct fallback to FormSubmit if Apps Script webhook isn't configured yet
       const res = await fetch(`https://formsubmit.co/ajax/${STUDIO_EMAIL}`, {
         method: "POST",
         headers: {
@@ -180,27 +180,27 @@ export function ThankYouOnboarding() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#0F172A]">
-      {/* Simple Ringbase Header */}
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0E1116]">
+      {/* Simple Fieldward Header */}
       <header className="border-b border-[#E4E2DC] bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 sm:px-8 py-5">
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-[#0F172A] hover:opacity-80 transition-opacity"
+            className="flex items-center gap-2.5 text-[#0E1116] hover:opacity-80 transition-opacity"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F172A] text-xs font-bold text-[#EA580C]">
-              R
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0E1116] text-xs font-bold text-[#C8F31D]">
+              F
             </span>
             <span className="text-[17px] font-bold tracking-[-0.03em]">
-              Ringbase
+              Fieldward
             </span>
           </Link>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#475569] hover:text-[#0F172A] transition-colors"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#525866] hover:text-[#0E1116] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Ringbase
+            Back to Fieldward
           </Link>
         </div>
       </header>
@@ -284,7 +284,7 @@ export function ThankYouOnboarding() {
                 href="/"
                 className="inline-flex items-center justify-center border border-black/20 px-6 py-3.5 text-[12px] font-mono uppercase tracking-[0.08em] text-[#1B1714] hover:border-black transition-colors"
               >
-                Return to Ringbase
+                Return to Fieldward
               </Link>
             </div>
           </div>

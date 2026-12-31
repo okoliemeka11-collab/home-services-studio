@@ -102,7 +102,7 @@ export function PreviewRequestModal() {
   const fullSubject = `${subject} (${businessName.trim() || "New Business"})`;
 
   const mailBody = [
-    `Hi Ringbase team,`,
+    `Hi Fieldward team,`,
     ``,
     `I'd like a free mobile website preview for my business:`,
     `- Business Name: ${businessName.trim()}`,
@@ -177,7 +177,7 @@ export function PreviewRequestModal() {
         }
       }
 
-      // Layer 2: Seamless fallback to FormSubmit if Apps Script webhook isn't configured yet
+      // Layer 2: Direct fallback to FormSubmit if Apps Script webhook isn't configured yet
       const res = await fetch(`https://formsubmit.co/ajax/${STUDIO_EMAIL}`, {
         method: "POST",
         headers: {
@@ -354,16 +354,16 @@ export function PreviewRequestModal() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D94E28]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#2546F0]">
               Handled Over Email · No Calls
             </p>
             <h2
               id="preview-request-title"
-              className="mt-2 font-sans font-bold text-[28px] sm:text-[32px] leading-[1.12] tracking-[-0.025em] text-[#111315] pr-10"
+              className="mt-2 font-sans font-bold text-[28px] sm:text-[32px] leading-[1.12] tracking-[-0.025em] text-[#0E1116] pr-10"
             >
               Request Your Free Preview
             </h2>
-            <p className="mt-3 text-[14px] leading-[1.58] text-[#635A51]">
+            <p className="mt-3 text-[14px] leading-[1.58] text-[#525866]">
               Send your business name and trade. I&apos;ll look over your
               current site on mobile and put together a live mockup you can test
               on your phone first. No obligation.
@@ -458,7 +458,7 @@ export function PreviewRequestModal() {
             <button
               type="submit"
               disabled={sending}
-              className="mt-6 w-full rounded-[6px] bg-[#D94E28] text-white py-3.5 text-[14px] font-semibold hover:bg-[#BF401E] disabled:opacity-60 transition-colors cursor-pointer"
+              className="mt-6 w-full rounded-full bg-[#2546F0] text-white py-3.5 text-[14px] font-semibold hover:bg-[#1B35C9] disabled:opacity-60 transition-colors cursor-pointer"
             >
               {sending ? "Sending Request..." : "Send Free Preview Request"}
             </button>

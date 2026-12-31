@@ -6,7 +6,7 @@
 
 ## The Permanent Golden Workflow Contract
 
-1. **ONE Single Conversion-Filtered Reference (Agent 2 — Phase 1):** Agent 2 uses `ops/WEBSITE_CONVERSION_RUBRIC.md` strictly as the **selection filter** to scout **2-3 real `$50k-$100k+` high-converting category-leader websites** (never flashy empty-shell art sites, never generic templates) and picks **ONE single winner**.
+1. **ONE Single Conversion-Filtered Reference (Agent 2 — Phase 1):** Agent 2 uses `ops/WEBSITE_CONVERSION_RUBRIC.md` strictly as the **selection filter** to scout **2-3 real `$50k-$100k+` consumer-grade flagship websites** calibrated to Emeka's **5 Gold-Standard Taste Benchmarks (`shopify.com`, `revolut.com`, `whop.com`, `stripe.com`, `quilt.com`)** and the **0.5-Second First-Impression Rule**. Bold, flashy, vibrant, kinetic, or interactive design is welcome whenever it makes the site stronger and helps convert; reject safe corporate B2B templates (`servicetitan.com`-style boxed hero + stock rep + static cards), cold dark developer minimalism (`linear.app`-style, unless explicitly requested), empty-shell art sites, and generic templates. Picks **ONE single winner**.
 2. **Complete `0% -> 100%` Forensics (Agent 2 — Phase 2):** Agent 2 slowly wheel-scrolls that **ONE chosen reference** from `0%` to `100%`, captures screenshots of **every section**, records exact layout/column/typography/button measurements (`S1..Sn`), documents every motion/interaction (`M1..Mn`), and tags **every `<video>` / player (`VIDEO_SLOT_1..N`)** into `ops/motion/<slug>-blueprint.md`.
 3. **100% Exact Clone — Only Brand, Colors & Product Change (Agent 3 & Agent 4):**
    - Copy the **ONE chosen reference 100%**: exact section order, exact column ratios, exact typography scale/weights, exact card geometry, exact button sizing, exact scroll/motion behavior (`M1..Mn`), and real self-hosted HD `.mp4` `<video>` loops (`< 6.5 MB` in `public/videos/`, `autoPlay muted loop playsInline preload="auto" poster="..."`) inside **every `VIDEO_SLOT`**.
@@ -25,7 +25,7 @@
 ### Agent 2: Reference Scout (Conversion Filter + `0% -> 100%` Forensics)
 * **Tools:** `search_web`, `browser`
 * **Job:**
-  * **Phase 1:** Scout 2-3 elite `$50k-$100k+` real-world category leaders filtered by `ops/WEBSITE_CONVERSION_RUBRIC.md` and select **ONE single winner**.
+  * **Phase 1:** Scout 2-3 elite `$50k-$100k+` real-world flagship websites filtered by `ops/WEBSITE_CONVERSION_RUBRIC.md`, calibrated against the **5 Gold-Standard Taste Benchmarks (`shopify.com`, `revolut.com`, `whop.com`, `stripe.com`, `quilt.com`)** and the **0.5-Second First-Impression Rule**, and select **ONE single winner**. Bold motion, HD video, smooth non-trapping scroll, and lightweight WebGL/3D are welcome whenever fast and conversion-focused; reject safe corporate B2B templates (`servicetitan.com`-style), cold dark developer minimalism (`linear.app`-style, unless requested), blocking preloaders, empty-shell art sites, and generic templates. Do NOT disqualify enterprise references just because they use "Book a Demo" instead of public pricing (we add transparent pricing on our builds).
   * **Phase 2:** Wheel-scroll that ONE winner `0% -> 100%`, documenting every section (`S1..Sn`), typography spec, button geometry, animation (`M1..Mn`), and `<video>` (`VIDEO_SLOT_1..N`) into `ops/motion/<slug>-blueprint.md`.
 
 ### Agent 3: Brand & Visual Director (Bespoke Colors + Photos + HD Videos)
@@ -85,7 +85,7 @@ While **Agents 1–6** build, QA, and write websites, **Agents 7–11** run the 
 * **Tools:** `stripe_stripe` MCP (`GetCheckoutSessions`), file tools (`ops/stripe-config.json`, `ops/inbox-state.json`, `ops/outbox.json`, `ops/prospects.csv`, `ops/experiments/growth-log.md`), **Agents 1–5** (on-demand bespoke previews)
 * **Cloud-First Zero-Block Architecture (7 Pillars):**
   * **Layer 1 (Hunter.io Free):** Cold outbound sequences ONLY (Touches 1–4, `6/day` cap).
-  * **Layer 2 (Google Apps Script `ops/automation/studio-autopilot.gs` + Gemini 2.5 Flash Hybrid):** Runs 24/7 inside Google's cloud every **60 seconds** + sends a 3-line **`09:00 UK` dead-man's-switch heartbeat**. Features Deterministic Pre-Shield, Quarantined Gemini 2.5 Flash (`<untrusted_email>` + strict JSON `responseSchema`), 3-Tier Confidence Gate (`>=0.90` auto-send trusted template / `0.75–0.89` or custom/revision → 2-line ack + Gmail Draft `Studio/Needs-Review` / `<0.75` or injection → `Studio/DLQ-Review`), Outbound DLP + URL-allowlist + 0-em-dash validator, and 15-min Circuit Breaker fallback.
+  * **Layer 2 (Google Apps Script `ops/automation/studio-autopilot.gs` + gemini-3.5-flash-lite Hybrid):** Runs 24/7 inside Google's cloud every **60 seconds** + sends a 3-line **`09:00 UK` dead-man's-switch heartbeat**. Features Deterministic Pre-Shield, Quarantined `gemini-3.5-flash-lite` (`<untrusted_email>` + strict JSON `responseSchema`), 3-Tier Confidence Gate (`>=0.90` auto-send trusted template / `0.75–0.89` or custom/revision → 2-line ack + Gmail Draft `Studio/Needs-Review` / `<0.75` or injection → `Studio/DLQ-Review`), Outbound DLP + URL-allowlist + 0-em-dash validator, and 15-min Circuit Breaker fallback.
   * **Layer 3 (Vercel API + GitHub Actions + Stateless Agent 8):**
     * `POST /api/webhooks/stripe` (HMAC verified + event dedupe) and `POST /api/intake` fire instant `< 3–5s` emails via Apps Script; `GET /api/health` exposes live status.
     * **GitHub Actions (`.github/workflows/ci-and-health.yml` & `sunday-ops.yml`)** runs `npm run test:autopilot` (38+ adversarial & regression checks), `qa:preflight`, `typecheck`, live HTTP 200 smoke tests, and Sunday ops validation on Linux cloud.
@@ -99,7 +99,7 @@ While **Agents 1–6** build, QA, and write websites, **Agents 7–11** run the 
 
 ### Agent 10: Official Inbound DM & Social Funnel Architect
 * **Tools:** `ops/marketing/META_AND_MANYCHAT_SETUP.md`, `ops/outreach/HUNTER_SETUP.md`, `ops/marketing/facebook-pack/fb-cover-1640x624.png`
-* **Job:** Maintain the **100% official Meta stack**: dedicated **`Emeka Okoli Studio` Facebook Business Page** linked to `@okoli.emeka11` in **Meta Business Suite**, and the **3-node ManyChat Free `"PREVIEW"` Comment-to-DM flow** routing captured URLs + emails straight into `okoli.emeka11@gmail.com`. **Unofficial cold-DM browser bots are permanently banned.**
+* **Job:** Maintain the **100% official Meta stack**: dedicated **`Emeka Okoli Studio` Facebook Business Page** linked to `@emekaokolistudio` in **Meta Business Suite**, and the **3-node ManyChat Free `"PREVIEW"` Comment-to-DM flow** routing captured URLs + emails straight into `okoli.emeka11@gmail.com`. **Unofficial cold-DM browser bots are permanently banned.**
 
 ### Agent 11: Growth R&D & Optimization Lead
 * **Tools:** `search_web`, `gmail readonly`, `ops/experiments/growth-log.md`
