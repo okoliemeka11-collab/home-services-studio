@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Play, Star } from "lucide-react";
+import { Play } from "lucide-react";
 import { openPreviewRequestModal } from "@/components/studio/PreviewRequestModal";
 
 export function FieldwardFeatureDuo() {
@@ -9,14 +9,14 @@ export function FieldwardFeatureDuo() {
   return (
     <section className="bg-white py-12 sm:py-16 lg:py-20">
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-        {/* Left Card: Squaremates Mirror (Preview-First Redesign + Oversized Cobalt Wordmark) */}
+        {/* Left Card: Squaremates Mirror (Preview-First Desktop Browser Showcase) */}
         <article className="relative flex min-h-[540px] sm:min-h-[610px] flex-col justify-between overflow-hidden rounded-[24px] border border-[#E4E2DC] bg-[#F7F6F2] p-7 sm:p-10">
           <div className="relative z-10 max-w-[440px]">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#525866]">
               Preview-First Redesign
             </p>
             <h2 className="mt-3 text-[30px] sm:text-[36px] font-bold leading-[1.12] tracking-[-0.03em] text-[#0E1116]">
-              Websites built only for the calls you want
+              Inspect your new site before you pay a dime
             </h2>
             <div className="mt-5 flex flex-wrap items-center gap-6 text-[14.5px] font-semibold">
               <button
@@ -35,64 +35,47 @@ export function FieldwardFeatureDuo() {
             </div>
           </div>
 
-          {/* Giant sweeping Cobalt wordmark layered behind collage cards */}
-          <div className="relative mt-10 flex min-h-[260px] items-end justify-center pt-6">
+          {/* Geometric sans background wordmark cleanly above desktop browser preview */}
+          <div className="relative mt-6 flex flex-1 flex-col items-center justify-end pt-12 sm:pt-16 pb-4">
             <span
               aria-hidden="true"
-              className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-serif italic font-semibold text-[96px] sm:text-[138px] leading-none tracking-[-0.05em] text-[#2546F0]/90"
+              className="pointer-events-none select-none absolute -top-1 sm:top-0 left-1/2 -translate-x-1/2 whitespace-nowrap font-sans font-bold text-[68px] sm:text-[98px] lg:text-[106px] leading-none tracking-[-0.045em] text-[#2546F0]/14"
             >
               Fieldward
             </span>
 
-            <div className="relative z-10 flex w-full max-w-[520px] items-end justify-center gap-3 sm:gap-4">
-              {/* Floating Stat Card Left */}
-              <div className="hidden sm:block w-[158px] -translate-y-6 rounded-[16px] border border-[#E4E2DC] bg-white p-4 shadow-[0_18px_40px_rgba(14,17,22,0.12)]">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#525866]">
-                  Mobile Load Lift
-                </p>
-                <p className="mt-1.5 text-[28px] font-bold tracking-[-0.03em] text-[#2546F0]">
-                  +8.4%
-                </p>
-                <p className="mt-1 text-[11px] leading-[1.4] text-[#525866]">
-                  per 0.1s faster load on phone traffic
-                </p>
-              </div>
-
-              {/* Center Live Mobile Demo Screenshot Frame */}
+            <div className="relative z-10 w-full max-w-[500px]">
               <Link
                 href="/preview/demo-plumbing"
-                aria-label="Preview Red River Plumbing mobile site"
-                className="block w-[152px] sm:w-[166px] shrink-0 overflow-hidden rounded-[26px] border-[5px] border-[#0E1116] bg-[#0E1116] p-1 shadow-[0_24px_48px_rgba(14,17,22,0.24)] transition-transform duration-300 hover:-translate-y-1"
+                aria-label="Preview Red River Plumbing desktop site"
+                className="block w-full overflow-hidden rounded-[18px] border border-[#0E1116]/12 bg-white shadow-[0_28px_60px_rgba(14,17,22,0.16)] transition-transform duration-300 hover:-translate-y-1"
               >
-                <div className="overflow-hidden rounded-[20px] bg-white">
-                  <img
-                    src="/fieldward/demos/plumbing-mobile.jpg"
-                    alt="Live mobile screenshot of the Red River Plumbing website built by Fieldward"
-                    loading="eager"
-                    className="h-[268px] sm:h-[296px] w-full object-cover object-top"
-                  />
+                {/* Minimal browser chrome bar */}
+                <div className="flex items-center gap-2 border-b border-[#E4E2DC] bg-[#F7F6F2] px-3.5 py-2.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#D9D6CE]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#D9D6CE]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#D9D6CE]" />
+                  <span className="ml-2 inline-flex items-center rounded-md bg-white px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#525866] border border-[#E4E2DC]/80">
+                    redriverplumbing.com
+                  </span>
                 </div>
+                <img
+                  src="/fieldward/demos/plumbing-desktop.jpg"
+                  alt="Live desktop screenshot of the Red River Plumbing website built by Fieldward"
+                  loading="eager"
+                  className="aspect-[16/10] w-full object-cover object-top"
+                />
               </Link>
 
-              {/* Right Live Preview Badge Card */}
-              <div className="w-[162px] sm:w-[172px] -translate-y-3 rounded-[16px] border border-[#E4E2DC] bg-white p-4 shadow-[0_18px_40px_rgba(14,17,22,0.12)]">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0E1116] px-2.5 py-1 text-[10px] font-mono font-bold text-[#C8F31D]">
+              {/* Single clean floating promise pill */}
+              <div className="absolute -bottom-4 right-3 sm:right-5 inline-flex items-center gap-2.5 rounded-full border border-[#E4E2DC] bg-white px-4 py-2.5 shadow-[0_12px_28px_rgba(14,17,22,0.14)]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E1116] px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-[0.06em] text-[#C8F31D]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#C8F31D]" />
-                  PREVIEW LIVE
-                </div>
-                <p className="mt-3 text-[13px] font-bold text-[#0E1116]">
-                  $0 before you approve
-                </p>
-                <div className="mt-2 flex items-center gap-1 text-[#2546F0]">
-                  <Star className="h-3.5 w-3.5 fill-current" />
-                  <Star className="h-3.5 w-3.5 fill-current" />
-                  <Star className="h-3.5 w-3.5 fill-current" />
-                  <Star className="h-3.5 w-3.5 fill-current" />
-                  <Star className="h-3.5 w-3.5 fill-current" />
-                </div>
-                <p className="mt-2 text-[11px] text-[#525866]">
-                  Test on your own phone first.
-                </p>
+                  48 HRS
+                </span>
+                <span className="text-[12.5px] font-semibold text-[#0E1116] whitespace-nowrap">
+                  $0 before approval
+                </span>
               </div>
             </div>
           </div>
