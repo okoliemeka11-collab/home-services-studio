@@ -3,10 +3,8 @@
 import Link from "next/link";
 import { PhoneCall, Play, Star } from "lucide-react";
 import { openPreviewRequestModal } from "@/components/studio/PreviewRequestModal";
-import { buildStripePaymentUrl } from "@/lib/stripe-links";
 
 export function FieldwardFeatureDuo() {
-  const setupUrl = buildStripePaymentUrl("setup", { slug: "fieldward-direct" });
 
   return (
     <section className="bg-white py-12 sm:py-16 lg:py-20">
@@ -63,10 +61,10 @@ export function FieldwardFeatureDuo() {
               {/* Center Real Van Photo Card */}
               <div className="w-[180px] sm:w-[196px] overflow-hidden rounded-[18px] border-2 border-white bg-[#0E1116] shadow-[0_24px_48px_rgba(14,17,22,0.22)]">
                 <img
-                  src="/ringbase/hero-tech-van.jpg"
-                  alt="US trade technician ready beside stocked service van"
+                  src="/fieldward/real-van-dispatch.jpg"
+                  alt="Field technician holding a red toolbox beside an open service van"
                   loading="eager"
-                  className="h-[220px] sm:h-[240px] w-full object-cover object-top"
+                  className="h-[220px] sm:h-[240px] w-full object-cover object-[36%_25%]"
                 />
               </div>
 
@@ -111,12 +109,10 @@ export function FieldwardFeatureDuo() {
                 See live demos
               </a>
               <a
-                href={setupUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#pricing"
                 className="underline underline-offset-4 text-[#525866] hover:text-[#0E1116] transition-colors min-h-[44px] inline-flex items-center"
               >
-                Ready? Pay $450
+                See pricing
               </a>
             </div>
           </div>
@@ -128,8 +124,8 @@ export function FieldwardFeatureDuo() {
                 {/* Mobile Trade Hero */}
                 <div className="relative h-[220px] sm:h-[250px] overflow-hidden bg-[#0E1116]">
                   <img
-                    src="/ringbase/card-residential-trades.jpg"
-                    alt="Residential HVAC technician checking unit with tablet"
+                    src="/fieldward/real-hvac-tech.jpg"
+                    alt="Real HVAC technician inspecting an outdoor residential AC condenser"
                     loading="eager"
                     className="h-full w-full object-cover object-center"
                   />

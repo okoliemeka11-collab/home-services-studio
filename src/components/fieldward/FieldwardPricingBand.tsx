@@ -49,7 +49,7 @@ export function FieldwardPricingBand() {
                 onClick={() => openPreviewRequestModal()}
                 className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center rounded-full border border-white/30 bg-transparent px-7 text-[14.5px] font-semibold text-white transition-colors hover:bg-white hover:text-[#0E1116] cursor-pointer"
               >
-                Get Free Preview
+                Get started
               </button>
             </div>
           </div>
@@ -62,7 +62,7 @@ export function FieldwardPricingBand() {
                   Full Launch
                 </h3>
                 <span className="inline-flex items-center rounded-md bg-white/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#C8F31D]">
-                  Most Popular
+                  Best Value
                 </span>
               </div>
               <p className="mt-2 min-h-[44px] text-[14.5px] leading-[1.55] text-white/65">
@@ -83,7 +83,7 @@ export function FieldwardPricingBand() {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center rounded-full bg-[#2546F0] px-7 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#1B35C9]"
               >
-                Ready? Pay $450
+                Start setup
               </a>
             </div>
           </div>
@@ -111,7 +111,7 @@ export function FieldwardPricingBand() {
                 onClick={() => openPreviewRequestModal({ subject: "Hosting & Edits Question" })}
                 className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center rounded-full border border-white/20 bg-white/5 px-7 text-[14.5px] font-semibold text-white/90 transition-colors hover:bg-white/15 cursor-pointer"
               >
-                Ask a Question
+                Contact us
               </button>
             </div>
           </div>

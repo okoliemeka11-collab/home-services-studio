@@ -204,10 +204,10 @@ export function FieldwardInteractiveSplit() {
         <div className="lg:col-span-7">
           <div className="relative overflow-hidden rounded-[24px] bg-[#0E1116] aspect-[4/4.3] sm:aspect-[4/3.6] shadow-[0_24px_64px_rgba(14,17,22,0.12)]">
             <img
-              src="/fieldward/s4-trade-dispatch.jpg"
-              alt="Friendly home services business owner beside a spotless service van"
+              src="/fieldward/real-contractor-portrait.jpg"
+              alt="Seasoned contractor inspecting residential timber roof framing outdoors"
               loading="eager"
-              className="h-full w-full object-cover object-top"
+              className="h-full w-full object-cover object-[52%_30%]"
             />
             <div
               aria-hidden="true"

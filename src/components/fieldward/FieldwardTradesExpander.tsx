@@ -19,7 +19,7 @@ const PANELS: TradePanel[] = [
     label: "Plumbing",
     stat: "+8.4%",
     caption: "conversion lift per 0.1s faster mobile load on emergency leaks",
-    imageSrc: "/ringbase/card-commercial-trades.jpg",
+    imageSrc: "/fieldward/real-plumber-pipes.jpg",
     href: "/preview/demo-plumbing",
     linkLabel: "Open plumbing demo",
   },
@@ -28,7 +28,7 @@ const PANELS: TradePanel[] = [
     label: "HVAC",
     stat: "53%",
     caption: "of mobile visitors leave slow pages before calling for AC repair",
-    imageSrc: "/ringbase/card-residential-trades.jpg",
+    imageSrc: "/fieldward/real-hvac-tech.jpg",
     href: "/preview/demo-hvac",
     linkLabel: "Open HVAC demo",
   },
@@ -37,7 +37,7 @@ const PANELS: TradePanel[] = [
     label: "Roofing",
     stat: "48 hrs",
     caption: "from approved storm-roof preview to live custom domain",
-    imageSrc: "/fieldward/s5-roofing-crew.jpg",
+    imageSrc: "/fieldward/real-roofer-work.jpg",
     href: "/preview/demo-roofing",
     linkLabel: "Open roofing demo",
   },
@@ -46,7 +46,7 @@ const PANELS: TradePanel[] = [
     label: "Commercial",
     stat: "100%",
     caption: "domain ownership stays permanently inside your own account",
-    imageSrc: "/ringbase/hero-tech-van.jpg",
+    imageSrc: "/fieldward/real-van-dispatch.jpg",
     href: "#pricing",
     linkLabel: "See flat pricing",
   },
@@ -103,7 +103,7 @@ export function FieldwardTradesExpander() {
                   alt={`${panel.label} contractors at work`}
                   loading="eager"
                   className={`h-full w-full object-cover ${
-                    panel.id === "commercial" ? "object-[78%_20%]" : "object-center"
+                    panel.id === "commercial" ? "object-[36%_25%]" : "object-center"
                   } transition-transform duration-700 ${
                     isActive
                       ? "scale-[1.01]"

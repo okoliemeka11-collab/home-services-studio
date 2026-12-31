@@ -6,7 +6,6 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { FieldwardLogo } from "./FieldwardLogo";
 import { openPreviewRequestModal } from "@/components/studio/PreviewRequestModal";
-import { buildStripePaymentUrl } from "@/lib/stripe-links";
 
 const NAV_LINKS = [
   { label: "Trades", href: "#trades" },
@@ -21,7 +20,6 @@ export function FieldwardHeader() {
   const [mounted, setMounted] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const triggerBtnRef = useRef<HTMLButtonElement>(null);
-  const setupUrl = buildStripePaymentUrl("setup", { slug: "fieldward-direct" });
 
   useEffect(() => {
     setMounted(true);
@@ -124,12 +122,10 @@ export function FieldwardHeader() {
             ) : (
               <>
                 <a
-                  href={setupUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#pricing"
                   className="hidden sm:inline-flex items-center justify-center whitespace-nowrap rounded-full border border-[#2546F0] bg-white px-4 h-[44px] text-[13.5px] font-semibold text-[#2546F0] transition-colors hover:bg-[#F2F5FF]"
                 >
-                  Ready? Pay $450
+                  See Pricing
                 </a>
                 <button
                   type="button"
@@ -221,12 +217,11 @@ export function FieldwardHeader() {
                     Get Free Preview
                   </button>
                   <a
-                    href={setupUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="#live-demos"
+                    onClick={() => setMenuOpen(false)}
                     className="flex min-h-[50px] w-full items-center justify-center rounded-full border border-white/25 bg-white/5 px-6 text-[15px] font-semibold text-white hover:bg-white/10 transition-colors"
                   >
-                    Ready? Pay $450
+                    See Live Demos
                   </a>
                 </div>
               </div>
