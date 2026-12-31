@@ -40,6 +40,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://getfieldward.com"),
   title: "Fieldward | Mobile-First Websites for US Plumbers, Roofers & HVAC Crews",
   description:
     "Fast, call-focused websites for US plumbers, roofers, and HVAC contractors. Inspect a live mobile mockup before paying. Plans from $450 Founding Rate with zero lock-in.",

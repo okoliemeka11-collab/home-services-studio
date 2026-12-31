@@ -26,7 +26,7 @@ var AUTOPILOT_CONFIG = {
   GEMINI_MODEL: "gemini-3.5-flash-lite",
   CIRCUIT_MAX_FAILURES: 3,
   CIRCUIT_COOLDOWN_MS: 15 * 60 * 1000,
-  HEALTH_URL: "https://emeka-studio.vercel.app/api/health",
+  HEALTH_URL: "https://getfieldward.com/api/health",
   OUTBOX_RAW_URL:
     "https://raw.githubusercontent.com/okoliemeka11-collab/home-services-studio/main/ops/outbox.json",
   STRIPE_CONFIG_RAW_URL:
@@ -100,6 +100,7 @@ var BANNED_AI_PHRASES = [
 ];
 
 var ALLOWED_OUTBOUND_HOSTS = [
+  "getfieldward.com",
   "emeka-studio.vercel.app",
   "buy.stripe.com",
   "billing.stripe.com",
@@ -167,6 +168,7 @@ function extractUrlsFromText(text) {
     var clean = fullMatches[i].replace(/[.,;!?]+$/, "");
     var low = clean.toLowerCase();
     if (
+      low.indexOf("getfieldward.com") !== -1 ||
       low.indexOf("emeka-studio.vercel.app") !== -1 ||
       low.indexOf("buy.stripe.com") !== -1 ||
       low.indexOf("billing.stripe.com") !== -1 ||
@@ -370,7 +372,17 @@ function shouldIgnoreMessage(msg, studioEmail) {
   }
   for (var i = 0; i < IGNORED_SENDER_PATTERNS.length; i++) {
     var pat = IGNORED_SENDER_PATTERNS[i];
-    if (fromEmail.indexOf(pat) !== -1 || fromRaw.indexOf(pat) !== -1) {
+    var isDomainPat = pat.indexOf(".") !== -1 && pat.charAt(pat.length - 1) !== "@";
+    if (isDomainPat) {
+      var atPat = "@" + pat;
+      var dotPat = "." + pat;
+      if (
+        fromEmail.slice(-atPat.length) === atPat ||
+        fromEmail.slice(-dotPat.length) === dotPat
+      ) {
+        return { ignore: true, reason: "ignored_sender:" + pat };
+      }
+    } else if (fromEmail.indexOf(pat) !== -1 || fromRaw.indexOf(pat) !== -1) {
       return { ignore: true, reason: "ignored_sender:" + pat };
     }
   }

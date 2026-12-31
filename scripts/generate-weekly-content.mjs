@@ -17,9 +17,9 @@ const BEFORE_SRC = path.join(
   "anthonys-air-cary.png"
 );
 const DEMO_URLS = {
-  plumbing: "https://emeka-studio.vercel.app/preview/demo-plumbing",
-  roofing: "https://emeka-studio.vercel.app/preview/demo-roofing",
-  hvac: "https://emeka-studio.vercel.app/preview/demo-hvac",
+  plumbing: "https://getfieldward.com/preview/demo-plumbing",
+  roofing: "https://getfieldward.com/preview/demo-roofing",
+  hvac: "https://getfieldward.com/preview/demo-hvac",
 };
 
 const MOBILE_UA =
@@ -832,7 +832,7 @@ async function generateFacebookCover(screens) {
       <text x="180" y="370" font-family="${FONT}" font-size="23" font-weight="500" fill="#DFD7CE">Live mockup first. $450 flat setup + $49/mo hosting.</text>
 
       <rect x="180" y="410" width="390" height="60" rx="30" fill="#F7F6F2"/>
-      <text x="375" y="449" text-anchor="middle" font-family="${FONT}" font-size="21" font-weight="800" fill="#0E1116">emeka-studio.vercel.app</text>
+      <text x="375" y="449" text-anchor="middle" font-family="${FONT}" font-size="21" font-weight="800" fill="#0E1116">getfieldward.com</text>
     </svg>`
   );
 
@@ -871,7 +871,7 @@ async function generateFacebookFlagshipCard(screens) {
 
       <line x1="110" y1="1038" x2="1090" y2="1038" stroke="#3B332C" stroke-width="1.5"/>
       <text x="110" y="1088" font-family="${FONT}" font-size="22" font-weight="700" fill="#F7F6F2">Free 48-hr preview. From $450 Founding Rate.</text>
-      <text x="1090" y="1088" text-anchor="end" font-family="${FONT}" font-size="20" font-weight="700" fill="#2546F0">emeka-studio.vercel.app</text>
+      <text x="1090" y="1088" text-anchor="end" font-family="${FONT}" font-size="20" font-weight="700" fill="#2546F0">getfieldward.com</text>
     </svg>`
   );
 
@@ -1346,7 +1346,7 @@ async function generateCarousel(screens, outDir) {
             <text x="540" y="924" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="700" fill="#DFD7CE">COMMENT</text>
             <text x="540" y="1002" text-anchor="middle" font-family="${FONT}" font-size="68" font-weight="800" letter-spacing="4" fill="#2546F0">&quot;PREVIEW&quot;</text>
 
-            <text x="540" y="1126" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="600" fill="#5A534B">Or visit emeka-studio.vercel.app</text>
+            <text x="540" y="1126" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="600" fill="#5A534B">Or visit getfieldward.com</text>
 
             <line x1="64" y1="1244" x2="1016" y2="1244" stroke="#DFD9CE" stroke-width="1.2"/>
             <text x="64" y="1288" font-family="${FONT}" font-size="19" font-weight="700" fill="#0E1116">FIELDWARD</text>
@@ -1381,7 +1381,7 @@ Same issue showed up on way too many of them. Someone's AC dies, they tap your l
 
 They usually just hit back and call the next guy.
 
-Send this to a buddy in the trades who has not checked their site on a phone in a while. If you want me to look at yours and send a quick mockup, comment "PREVIEW" or visit emeka-studio.vercel.app.
+Send this to a buddy in the trades who has not checked their site on a phone in a while. If you want me to look at yours and send a quick mockup, comment "PREVIEW" or visit getfieldward.com.
 
 #hvac #plumbing #roofing #homeservices #smallbusiness
 \`\`\`
@@ -1400,7 +1400,7 @@ Totally understandable. You are actually doing the work.
 
 Here are the 3 small mobile glitches I keep seeing on local trade sites, plus a side-by-side of what a cleaner phone layout looks like. Swipe through when you have a minute.
 
-If you want me to mock up yours before you spend anything (from $450 Founding Rate, free 48-hr preview first), comment "PREVIEW" or visit emeka-studio.vercel.app.
+If you want me to mock up yours before you spend anything (from $450 Founding Rate, free 48-hr preview first), comment "PREVIEW" or visit getfieldward.com.
 
 #plumber #roofer #hvactech #trades #smallbusinessowner
 \`\`\`

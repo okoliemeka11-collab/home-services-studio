@@ -570,7 +570,7 @@ async function buildBeforeAfterComposite({
       <!-- Footer bar -->
       <line x1="64" y1="1256" x2="${W - 64}" y2="1256" stroke="#E4E2DC" stroke-width="1"/>
       <text x="64" y="1282" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0E1116">Fieldward</text>
-      <text x="148" y="1282" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#525866">·  From $450 Founding Rate  ·  emeka-studio.vercel.app</text>
+      <text x="148" y="1282" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#525866">·  From $450 Founding Rate  ·  getfieldward.com</text>
       <text x="${W - 64}" y="1282" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#2546F0">Free 48-hr preview · 100% domain ownership</text>
     </svg>`
   );

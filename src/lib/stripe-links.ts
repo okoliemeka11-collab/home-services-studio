@@ -88,7 +88,7 @@ export function buildStripePaymentUrl(
 ): string {
   const baseUrl = String(ACTIVE_STRIPE[LINK_FIELD_MAP[kind]] || "");
 
-  if (!baseUrl) return "https://emeka-studio.vercel.app/#pricing";
+  if (!baseUrl) return "https://getfieldward.com/#pricing";
 
   const params = new URLSearchParams();
   if (opts?.slug) {

@@ -823,6 +823,44 @@ check("Fieldward rebrand & 3-tier pricing reflected in autopilot replies & Gemin
   assert.match(whyRes.replyBody, /2 months are free/);
 });
 
+check("Domain-boundary sender filter does not ignore apex.com, still blocks @x.com & mail.x.com", () => {
+  const apexRes = ap.classifyMessage(
+    {
+      from: "Mike <mike@apex.com>",
+      subject: "Preview",
+      body: "Can I get a preview for apex.com?",
+      headers: {},
+      threadHasStudioSent: false,
+      threadHasPreviewLink: false,
+    },
+    testCfg
+  );
+  assert.equal(apexRes.kind, "positive_preview");
+  assert.equal(apexRes.shouldReply, true);
+
+  const xDirect = ap.classifyMessage(
+    { from: "Twitter <notify@x.com>", subject: "New login", body: "Preview alert", headers: {} },
+    testCfg
+  );
+  assert.equal(xDirect.kind, "ignore");
+
+  const xSub = ap.classifyMessage(
+    { from: "X <alerts@mail.x.com>", subject: "Digest", body: "Preview digest", headers: {} },
+    testCfg
+  );
+  assert.equal(xSub.kind, "ignore");
+});
+
+check("Outbound validator allows getfieldward.com preview URLs", () => {
+  const r = ap.validateOutboundEmail(
+    "mike@apexplumbingnc.com",
+    "mike@apexplumbingnc.com",
+    "Preview: https://getfieldward.com/preview/apex\nPay: https://buy.stripe.com/test_123",
+    ""
+  );
+  assert.equal(r.ok, true);
+});
+
 console.log(`\nTotal passed: ${passed}\n`);
 if (process.exitCode && process.exitCode !== 0) {
   process.exit(process.exitCode);

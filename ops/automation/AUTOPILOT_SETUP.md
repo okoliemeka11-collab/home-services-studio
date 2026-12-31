@@ -1,6 +1,6 @@
 # 3-Minute Setup: 7-Pillar Gemini 2.5 Flash Hybrid Cloud Autopilot
 
-Turns Emeka Okoli Studio into a **100% cloud-first, 24/7 autonomous system** with **zero Windows shell denials**, **zero laptop uptime**, **prompt-injection defense**, **3-tier confidence gating**, **DLQ quarantine**, **circuit-breaker fallback**, and a **daily `09:00 UK` heartbeat**.
+Turns Fieldward into a **100% cloud-first, 24/7 autonomous system** with **zero Windows shell denials**, **zero laptop uptime**, **prompt-injection defense**, **3-tier confidence gating**, **DLQ quarantine**, **circuit-breaker fallback**, and a **daily `09:00 UK` heartbeat**.
 
 ---
 
@@ -25,11 +25,11 @@ Turns Emeka Okoli Studio into a **100% cloud-first, 24/7 autonomous system** wit
 
 ## Screen 3 of 3 — Wire 3 Vercel Env Vars (30s)
 Open **Vercel → `home-services-studio` → Settings → Environment Variables**, add:
-- `STRIPE_WEBHOOK_SECRET` = Sandbox `whsec_...` for `https://emeka-studio.vercel.app/api/webhooks/stripe`
+- `STRIPE_WEBHOOK_SECRET` = Sandbox `whsec_...` for `https://getfieldward.com/api/webhooks/stripe`
 - `APPS_SCRIPT_WEBHOOK_URL` = your Web App URL from Screen 2
 - `APPS_SCRIPT_SECRET` = the exact same `WEBHOOK_SECRET` from Screen 2
 
-Redeploy once, then verify `https://emeka-studio.vercel.app/api/health` shows:
+Redeploy once, then verify `https://getfieldward.com/api/health` shows:
 - `"webhook_configured": true`
 - `"intake_autopilot_configured": true`
 

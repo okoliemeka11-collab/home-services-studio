@@ -31,14 +31,14 @@ Office managers often filter generic inboxes. Pair them with a short `<35`-word 
 ### Email #2 — Preview Delivery (ONLY after they reply "Sure!" — Honest Pricing + Before/After PNG)
 Attach a **side-by-side Before (`390×844` current site) vs. After (`390×844` mockup)** mobile screenshot right alongside the live link. Generate it in 10 seconds:
 ```powershell
-npm run capture:before-after -- --slug <slug> --after-url https://emeka-studio.vercel.app/preview/<slug>
+npm run capture:before-after -- --slug <slug> --after-url https://getfieldward.com/preview/<slug>
 ```
 *(Outputs `ops/screenshots/before-after/<slug>-comparison.png`, reusing any pre-captured `ops/screenshots/before/<slug>.png` automatically.)*
 
 > Hi [Name],
 >
 > Here's the mockup I put together for [Business Name]. Try opening it on your phone when you get a minute (I also attached a quick before and after screenshot):
-> **[https://emeka-studio.vercel.app/preview/slug]**
+> **[https://getfieldward.com/preview/slug]**
 >
 > Main things I cleaned up:
 > - Easy tap-to-call button right at the top on mobile
@@ -68,7 +68,7 @@ npm run capture:before-after -- --slug <slug> --after-url https://emeka-studio.v
 > Hi [Name],
 >
 > Appreciate you getting back so fast. Here is the live mockup I put together for [Business Name] (also attached a quick before and after screenshot):
-> **[https://emeka-studio.vercel.app/preview/slug]**
+> **[https://getfieldward.com/preview/slug]**
 >
 > I work solo with no office rent or sales team, so Essential is **$450 Founding Crew Rate** (normally $695) to launch it on your domain, then **$49/month** locked for life once it is live for hosting, SSL, and small email updates. If you also want 3 dedicated city/service SEO pages, Growth Dispatcher is **$995** + **$129/month**. You keep full control of your domain and can cancel anytime.
 >
@@ -128,8 +128,8 @@ npm run capture:before-after -- --slug <slug> --after-url https://emeka-studio.v
 1. **Layer 1 (Hunter.io Free):** Cold outbound sequences ONLY (Touches 1 to 4, `6/day` cap). Hunter does not reply to inbound requests.
 2. **Layer 2 (Google Apps Script Cloud Autopilot):** Paste `ops/automation/studio-autopilot.gs` into [script.google.com](https://script.google.com) following [AUTOPILOT_SETUP.md](./automation/AUTOPILOT_SETUP.md). Runs **every 60 seconds 24/7** inside Google's cloud to auto-send human replies (< 60s) AND auto-send queued items from `ops/outbox.json` (Email #2 previews + Before/After PNGs, Email #5 hosting links). Zero manual drafts waiting on you.
 3. **Layer 3 (Vercel Webhooks + Stripe + Agent 8):**
-   * `https://emeka-studio.vercel.app/api/webhooks/stripe` verifies Stripe HMAC signatures and fires Email #4 DNS confirmation in **< 3 seconds** via Apps Script.
-   * `https://emeka-studio.vercel.app/api/intake` handles website preview requests and `/thank-you` onboarding forms in **< 5 seconds** (with seamless FormSubmit fallback).
+   * `https://getfieldward.com/api/webhooks/stripe` verifies Stripe HMAC signatures and fires Email #4 DNS confirmation in **< 3 seconds** via Apps Script.
+   * `https://getfieldward.com/api/intake` handles website preview requests and `/thank-you` onboarding forms in **< 5 seconds** (with seamless FormSubmit fallback).
    * **Stripe Mode Config (`ops/stripe-config.json`):** Starts in `"sandbox"` (`acct_1Us0YLGvE8BH9EdM`). Apps Script auto-reads it from GitHub, so flipping `"mode": "live"` after testing updates the whole stack automatically.
    * **Idempotency Ledger (`ops/inbox-state.json`) & Outbox (`ops/outbox.json`):** Prevent duplicate processing and decouple Agent 8 from Windows Gmail CLI permissions.
 4. **Once DNS is verified live:** Update row status in `ops/prospects.csv` to `site_live`. Agent 8 queues **Email #5** (pre-filled `$49/mo` Hosting link + Customer Portal link) into `ops/outbox.json`, and Apps Script sends it automatically within 60 seconds.
