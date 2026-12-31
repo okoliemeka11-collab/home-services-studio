@@ -1157,6 +1157,25 @@ function resolveHybridDecision(msg, stripeCfg, aiResult) {
   };
 }
 
+function describePaidPlan(evt, amountTotalCents) {
+  var amt = Number(amountTotalCents) || 0;
+  if (evt === "stripe_setup_paid") {
+    if (amt >= 200000) return { tier: "Fleet & Multi-Trade", label: "$2,495" };
+    if (amt >= 90000) return { tier: "Growth Dispatcher", label: "$995" };
+    if (amt >= 60000) return { tier: "Essential", label: "$695" };
+    return { tier: "Essential (Founding Rate)", label: "$450" };
+  }
+  if (evt === "stripe_hosting_paid") {
+    if (amt >= 180000) return { tier: "Fleet & Multi-Trade Care", label: "$1,990/year" };
+    if (amt >= 100000) return { tier: "Growth Dispatcher Care", label: "$1,290/year" };
+    if (amt >= 18000) return { tier: "Fleet & Multi-Trade Care", label: "$199/month" };
+    if (amt >= 11000) return { tier: "Growth Dispatcher Care", label: "$129/month" };
+    if (amt >= 7000) return { tier: "Essential Care", label: "$79/month" };
+    return { tier: "Essential Care (Founding Rate)", label: "$49/month" };
+  }
+  return { tier: "Fieldward", label: amt > 0 ? "$" + Math.round(amt / 100) : "" };
+}
+
 /**
  * Pure Webhook Handler with Retry Idempotency (used by doPost & tested in Node).
  */
@@ -1174,6 +1193,8 @@ function handleWebhookEvent(payload, stateStore, stripeCfg, sendEmailFn, openIss
     }
   }
 
+  var planInfo = describePaidPlan(evt, payload.amount_total);
+
   if (evt === "stripe_setup_paid" && payload.customer_email) {
     var name = payload.customer_name ? String(payload.customer_name).split(" ")[0] : "there";
     var biz = payload.business_name || payload.slug || "your site";
@@ -1181,11 +1202,11 @@ function handleWebhookEvent(payload, stateStore, stripeCfg, sendEmailFn, openIss
     var bodySetup = [
       "Hey " + name + ",",
       "",
-      "Got your $450 setup payment for " + biz + ", thank you. I have started preparing your standalone site now.",
+      "Got your " + planInfo.label + " Fieldward " + planInfo.tier + " setup payment for " + biz + ", thank you. I have started preparing your standalone site now.",
       "",
       "If you haven't filled in the quick registrar form yet, just reply here with which registrar holds " + dom + " (GoDaddy, Namecheap, Cloudflare, etc.) and the email where quote leads should go.",
       "",
-      "I'll email your exact 3-step DNS instructions next. No hosting bill starts until your site is live.",
+      "I'll email your exact 3-step DNS instructions next so you're live within 48 hours. No hosting bill starts until your site is live.",
       "",
       "Emeka",
     ].join("\n");
@@ -1194,7 +1215,7 @@ function handleWebhookEvent(payload, stateStore, stripeCfg, sendEmailFn, openIss
     sendEmailFn(payload.customer_email, "Got your payment - next step for " + dom, bodySetup);
     sendEmailFn(
       AUTOPILOT_CONFIG.STUDIO_EMAIL,
-      "PAID SETUP ($450): " + biz + " (" + dom + ")",
+      "PAID SETUP (" + planInfo.label + " " + planInfo.tier + "): " + biz + " (" + dom + ")",
       "Session: " + (payload.session_id || "") + "\nCustomer: " + payload.customer_email + "\nSlug: " + (payload.slug || "") + "\nInstant Email #4 sent automatically."
     );
     stateStore.markProcessedEvents(dedupeKeys);
@@ -1206,7 +1227,7 @@ function handleWebhookEvent(payload, stateStore, stripeCfg, sendEmailFn, openIss
     var bodyHost = [
       "Hey " + hName + ",",
       "",
-      "You're all set. Your $49/month hosting and care plan is active and covers hosting, SSL, uptime checks, and small text or photo edits over email.",
+      "You're all set. Your " + planInfo.label + " Fieldward " + planInfo.tier + " plan is active and covers fast cloud hosting, SSL security, uptime checks, and small text or photo edits over email.",
       "",
       "You can download receipts, update cards, or cancel anytime in one click here:",
       cfg.portal_login_url || AUTOPILOT_CONFIG.DEFAULT_PORTAL_URL,
@@ -1215,7 +1236,7 @@ function handleWebhookEvent(payload, stateStore, stripeCfg, sendEmailFn, openIss
     ].join("\n");
     var checkHost = validateOutboundEmail(payload.customer_email, payload.customer_email, bodyHost, "");
     if (!checkHost.ok) return { ok: false, error: "validation_failed", reasons: checkHost.reasons };
-    sendEmailFn(payload.customer_email, "Your hosting and care plan is active", bodyHost);
+    sendEmailFn(payload.customer_email, "Your Fieldward care plan is active (" + planInfo.label + ")", bodyHost);
     stateStore.markProcessedEvents(dedupeKeys);
     return { ok: true, duplicate: false, handled: evt };
   }

@@ -861,6 +861,53 @@ check("Outbound validator allows getfieldward.com preview URLs", () => {
   assert.equal(r.ok, true);
 });
 
+check("Webhook handler formats exact Fieldward tier & dollar amounts across all 7 prices", () => {
+  const cases = [
+    ["stripe_setup_paid", 45000, "$450", "Essential (Founding Rate)"],
+    ["stripe_setup_paid", 99500, "$995", "Growth Dispatcher"],
+    ["stripe_setup_paid", 249500, "$2,495", "Fleet & Multi-Trade"],
+    ["stripe_hosting_paid", 4900, "$49/month", "Essential Care (Founding Rate)"],
+    ["stripe_hosting_paid", 12900, "$129/month", "Growth Dispatcher Care"],
+    ["stripe_hosting_paid", 129000, "$1,290/year", "Growth Dispatcher Care"],
+    ["stripe_hosting_paid", 19900, "$199/month", "Fleet & Multi-Trade Care"],
+    ["stripe_hosting_paid", 199000, "$1,990/year", "Fleet & Multi-Trade Care"],
+  ];
+  for (let i = 0; i < cases.length; i += 1) {
+    const [evt, cents, expAmt, expTier] = cases[i];
+    const sent = [];
+    const seen = [];
+    const store = {
+      getProcessedEvents: () => seen,
+      markProcessedEvents: (ks) => seen.push(...ks),
+    };
+    const r = ap.handleWebhookEvent(
+      {
+        event_type: evt,
+        stripe_event_id: `evt_tier_${i}`,
+        session_id: `cs_tier_${i}`,
+        customer_email: "mike@apexplumbingnc.com",
+        customer_name: "Mike Ross",
+        business_name: "Apex Plumbing",
+        website_domain: "apexplumbingnc.com",
+        amount_total: cents,
+      },
+      store,
+      testCfg,
+      (to, subj, body) => sent.push({ to, subj, body })
+    );
+    assert.equal(r.ok, true);
+    assert.equal(r.duplicate, false);
+    assert.ok(sent[0].body.includes(expAmt), `Expected ${expAmt} in ${sent[0].body}`);
+    assert.ok(sent[0].body.includes(expTier), `Expected ${expTier} in ${sent[0].body}`);
+    assert.ok(!sent[0].body.includes("\u2014"), "No em dashes allowed");
+    if (evt === "stripe_setup_paid") {
+      assert.ok(sent[1].subj.includes(expAmt), `Owner alert subject missing ${expAmt}`);
+      assert.ok(sent[1].subj.includes(expTier), `Owner alert subject missing ${expTier}`);
+    }
+    collectedReplies.push({ name: `webhook_${evt}_${cents}`, text: sent[0].body });
+  }
+});
+
 console.log(`\nTotal passed: ${passed}\n`);
 if (process.exitCode && process.exitCode !== 0) {
   process.exit(process.exitCode);
