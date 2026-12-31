@@ -40,7 +40,7 @@ export function PreviewBanner({
             Preview for <strong className="text-white">{businessName}</strong>
             <span className="hidden sm:inline">
               {" "}
-              by Fieldward · $450 flat + $49/mo
+              by Fieldward · Plans from $450 + $49/mo
             </span>
           </span>
         </div>

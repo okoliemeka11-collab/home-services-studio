@@ -4,7 +4,7 @@
 
 ---
 
-## The Permanent Golden Workflow Contract (7 Locked Rules)
+## The Permanent Golden Workflow Contract (8 Locked Rules)
 
 1. **ONE Single Conversion-Filtered Reference (Agent 2, Phase 1):** Agent 2 uses `ops/WEBSITE_CONVERSION_RUBRIC.md` strictly as the **selection filter** to scout **2-3 real `$50k-$100k+` consumer-grade flagship websites** calibrated to Emeka's **5 Gold-Standard Taste Benchmarks (`shopify.com`, `revolut.com`, `whop.com`, `stripe.com`, `quilt.com`)** and **Tuch / Google (2012) aesthetic congruence**.
    - **Zero Hero-Video Bias:** Never penalize an elite reference just for using a clean static photo or interactive UI instead of a background `<video>`. Clone `<video>` 1:1 when the reference uses video; clone static photography or interactive UI 1:1 when it does not.
@@ -21,6 +21,8 @@
    - Change **ONLY**: brand name/logo, distinct non-generic brand color palette, plain-English 3-second-clarity copy (`ops/VOICE_AND_ANTI_AI_BIBLE.md`: `0` prose em dashes, `0` banned AI cliches), real editorial photos, and real live demo screenshots.
 5. **Brutal Side-by-Side Fidelity + Attract-Not-Repel Visual Veto (Agent 5):** Inspect the live build across Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`). Verify `>= 44px` mobile touch targets, `0` console/network errors, `0px` horizontal overflow, working drawers/modals/forms, and **veto any AI, dingy, foreign, or awkward photo crop** immediately.
 6. **1-at-a-Time Sequence:** Build and verify each flagship independently before moving to the next.
+7. **Reference-Fidelity Preservation Under Iterations:** Whenever upgrading pricing, copy, guarantees, forms, or features on an existing build, NEVER bolt on off-reference UI widgets, mismatched boxed cards, giant comparison tables, or generic Tailwind sections that break the chosen reference's layout grammar. Every iteration MUST inherit the reference's exact grid geometry, surface polarity, divider lines, typography scale, spacing rhythm, and CTA restraint verified against `ops/motion/<slug>-blueprint.md`.
+8. **Zero Unapproved External Changes:** Never purchase domains, switch Stripe to Live, or rename live social/automation accounts without Emeka's explicit go-ahead.
 
 ---
 
@@ -42,11 +44,11 @@
 
 ### Agent 4: Lead Frontend Builder (100% Faithful Implementation)
 * **Tools:** Terminal, Files, `gh` CLI
-* **Job:** Clone the ONE chosen reference **100% faithfully** in clean modular Next.js components: exact section order, proportions, typography, clean CTA/pricing restraint (no `"Ready? Pay $450"` spam), smooth hover/scroll motion, and real editorial media. Pass `npm run qa:preflight`, `npx tsc --noEmit`, and a cold `npm run build` with zero errors before handing off to Agent 5.
+* **Job:** Clone the ONE chosen reference **100% faithfully** in clean modular Next.js components: exact section order, proportions, typography, clean CTA/pricing restraint (no `"Ready? Pay $450"` spam), smooth hover/scroll motion, and real editorial media. Under **Rule #7 (Reference-Fidelity Preservation)**, any later feature, copy, or pricing iteration MUST inherit the reference's exact layout grammar from `ops/motion/<slug>-blueprint.md` (zero bolt-on boxed cards or mismatched widgets). Pass `npm run qa:preflight`, `npx tsc --noEmit`, and a cold `npm run build` with zero errors before handing off to Agent 5.
 
 ### Agent 5: Brutal Side-by-Side Fidelity, Photo Veto & Zero-Defect QA
 * **Tools:** `browser`, `read_file`
-* **Job:** Compare our live build **section-by-section against the reference screenshots** across Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`). Enforce the **Attract-Not-Repel Photo Veto** (reject any AI, dingy, camo, neon-vest, foreign-text, or face-cropped image), test all interactive controls, verify `>= 44px` mobile targets, `0` console/network errors, `0px` horizontal overflow, and block launch on any generic SaaS drift.
+* **Job:** Compare our live build **section-by-section against the reference screenshots** across Desktop (`1440x900`), Tablet (`768x1024`), and Mobile (`390x844`). Enforce the **Attract-Not-Repel Photo Veto** (reject any AI, dingy, camo, neon-vest, foreign-text, or face-cropped image) and **Rule #7 (Reference-Fidelity Preservation)** (reject any bolt-on widget, boxed card, or layout drift introduced during later edits), test all interactive controls, verify `>= 44px` mobile targets, `0` console/network errors, `0px` horizontal overflow, and block launch on any generic SaaS drift.
 
 ### Agent 6: Prospector & Async Outreach Closer
 * **Tools:** `search_web`, `gmail` CLI

@@ -36,10 +36,10 @@ const FOOTER_COLUMNS = [
   {
     heading: "Pricing",
     links: [
-      { label: "$0 Free Preview", href: "#pricing" },
-      { label: "$450 Flat Setup", href: "#pricing" },
-      { label: "$49/mo Hosting", href: "#pricing" },
-      { label: "Cancel Anytime", href: "/terms" },
+      { label: "$0 Live Preview", href: "#pricing" },
+      { label: "Essential (From $450)", href: "#pricing" },
+      { label: "Growth ($995)", href: "#pricing" },
+      { label: "Fleet ($2,495)", href: "#pricing" },
     ],
   },
   {

@@ -18,7 +18,7 @@ Before checking any rubric score, Agent 2 calibrates every candidate reference a
 | **`stripe.com`** | Lightweight GPU WebGL mesh gradient + interactive product UI + instant clarity |
 | **`quilt.com`** | Warm architectural photography/video + buttery smooth scroll pacing |
 
-**7 Permanent Rules Locked Into Fieldward (Mandatory for All Agents):**
+**8 Permanent Rules Locked Into Fieldward (Mandatory for All Agents):**
 1. **Zero AI-Generated Photos on Websites:** Never ship AI-generated human portraits or AI trade imagery. Use only real, licensed editorial DSLR photography (Unsplash free editorial first, then curated Pexels) or real live product/website screenshots.
 2. **"Attract-Not-Repel" Commercial Editorial Photography Gate:** Every stock photo must make a homeowner or contractor feel proud and confident. Prioritize bright, crisp, high-production US residential and commercial photography. **Strictly ban:** dingy/cluttered workshops, camo jackets, neon European hi-vis vests, foreign license plates or text (`CVR:`, Cyrillic, etc.), dim/gross close-up undersides, and cheesy white-studio grins. Shortlist 3 candidates per slot; Agent 5 holds full visual veto power.
 3. **Zero Hero-Video Scoring Bias (Agent 2):** Never penalize an elite reference just for using a crisp static photo or interactive UI instead of a background `<video>`. Clone `<video>` 1:1 when the chosen reference uses video; clone static editorial photography or interactive UI 1:1 when it does not.
@@ -26,6 +26,7 @@ Before checking any rubric score, Agent 2 calibrates every candidate reference a
 5. **Strict Reference CTA & Pricing Restraint:** Mirror the chosen reference's clean CTA hierarchy and pricing structure. Never clutter headers, heroes, or closing cards with aggressive repeated `"Ready? Pay $450"` buttons.
 6. **NN/g Real Screenshot Proof Rule:** Use crisp real Desktop and Mobile screenshots of actual live builds (zero `PreviewBanner` chrome) inside portfolio/demo showcase slots, paired with real commercial editorial photography in human and trade sections.
 7. **0.5-Second First-Impression Rule + Fieldward Palette:** Every build must look like a `$100k+` flagship immediately on load. Fieldward's locked identity is **Editorial Obsidian & Signal Cobalt** (`#F7F6F2` Warm Alabaster, `#FFFFFF` White, `#0E1116` Carbon Ink, `#525866` Slate Body, `#E4E2DC` Hairline, `#2546F0` Electric Cobalt hover `#1B35C9`, `#C8F31D` Signal Lime dark-surface pulse).
+8. **Reference-Fidelity Preservation Under Iterations:** Whenever updating pricing, copy, guarantees, forms, or features on an existing build, NEVER bolt on off-reference widgets, mismatched boxed cards, oversized comparison tables, or generic Tailwind bands that break the winning reference's visual grammar. Every edit MUST reuse the reference's exact grid geometry, surface polarity, hairline dividers, typography scale, spacing rhythm, and CTA restraint verified against `ops/motion/<slug>-blueprint.md`.
 
 ---
 
@@ -65,4 +66,4 @@ Before checking any rubric score, Agent 2 calibrates every candidate reference a
 3. **AI-generated photos** or repelling stock imagery (dingy workshops, camo, neon European vests, foreign plates/text)
 4. **Laggy, unoptimized heavy 3D/media** breaking mobile speed
 5. **Broken buttons, bare `mailto:` primary CTAs, cluttered payment-spam buttons, or horizontal overflow on mobile**
-6. **Safe corporate B2B template** (`servicetitan.com`-style) or wrong-industry aesthetic (`squarespace.com`-style for blue-collar trades)
+6. **Safe corporate B2B template** (`servicetitan.com`-style), wrong-industry aesthetic (`squarespace.com`-style for blue-collar trades), or **off-reference bolt-on drift** introduced during later pricing/copy/feature iterations

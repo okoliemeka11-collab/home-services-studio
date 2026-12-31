@@ -48,28 +48,33 @@ export default function TermsPage() {
         <div className="mt-10 space-y-8 text-[15px] leading-[1.7] text-[#4A423B]">
           <section className="border-t border-black/10 pt-6">
             <h2 className="font-serif text-[26px] text-[#1B1714]">
-              1. One-Time Setup ($450 Flat)
+              1. One-Time Setup Plans (Preview First)
             </h2>
             <p className="mt-2">
-              You only pay the $450 flat setup fee after reviewing your working
-              preview link and deciding you want to launch it on your own
-              domain. The setup fee covers finalizing your approved design,
-              wiring your quote form to your inbox, and preparing the site for
-              your custom domain.
+              Every plan begins with a free live preview on your phone delivered
+              within 48 hours. You only pay the one-time setup fee after
+              approving your preview: Essential ($695 standard, or $450 Founding
+              Crew Rate for up to 5 new partners per month), Growth Dispatcher
+              ($995, including 3 City &amp; Service SEO + AI search pages), or
+              Fleet &amp; Multi-Trade ($2,495, including up to 8 pages, quote
+              calculator, and CRM lead routing).
             </p>
           </section>
 
           <section className="border-t border-black/10 pt-6">
             <h2 className="font-serif text-[26px] text-[#1B1714]">
-              2. Hosting &amp; Care Plan ($49/Month, Optional)
+              2. Hosting, Care &amp; Speed Guarantee
             </h2>
             <p className="mt-2">
-              The $49/month plan starts once your site is live on your domain.
-              It covers fast cloud hosting, SSL security certificates, basic
-              uptime monitoring, and small text or photo edits requested over
-              email (such as hours, phone numbers, service areas, or fresh job
-              photos). Major redesigns or brand-new pages can be quoted
-              separately over email before any work starts.
+              Monthly care starts once your site is live on your domain:
+              Essential is $49/month locked for life on the Founding Rate
+              (standard $79/month) with up to 2 small email edits/month; Growth
+              Dispatcher is $129/month ($1,290/year) with unlimited 24-hour
+              small edits, seasonal swaps, and monthly call-click summaries;
+              Fleet &amp; Multi-Trade is $199/month optional ($1,990/year) with
+              same-day priority email edits. If launch takes longer than 48
+              hours after DNS confirmation or scores under 90 on Google mobile
+              speed, your first 2 months of care are free.
             </p>
           </section>
 
@@ -87,21 +92,22 @@ export default function TermsPage() {
 
           <section className="border-t border-black/10 pt-6">
             <h2 className="font-serif text-[26px] text-[#1B1714]">
-              4. Refunds &amp; Cancellation
+              4. Refunds, Full Ownership &amp; Cancellation
             </h2>
             <p className="mt-2">
-              If you pay the $450 setup fee and change your mind before
-              standalone launch work begins, email{" "}
+              If you pay a setup fee and change your mind before standalone
+              launch work begins, email{" "}
               <a
                 href="mailto:okoli.emeka11@gmail.com"
                 className="text-[#1B1714] underline underline-offset-4"
               >
                 okoli.emeka11@gmail.com
               </a>{" "}
-              for a full refund. For the $49/month hosting plan, there is no
-              contract or lock-in. You can cancel anytime from your Stripe
-              Billing Portal or by sending a quick email, and billing stops at
-              the end of your current paid period.
+              for a full refund. There are no 12-month contracts or lock-ins on
+              any hosting plan. You can cancel in 1 click from your Stripe
+              Billing Portal or by email, billing stops at the end of your
+              current paid period, and you can request a clean export of your
+              full site files anytime at no ransom fee.
             </p>
           </section>
 

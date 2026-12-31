@@ -34,8 +34,9 @@
    - Centered eyebrow (`BUILT FOR EVERY TRADE`) + white H2 (`Keep your trucks booked year-round`).
    - 4 expanding trade panels (`Plumbing`, `HVAC`, `Roofing`, `Commercial`). Active panel expands wide (`lg:flex-[3.4]`) with dark scrim, `#C8F31D` Signal Lime eyebrow chip, large white stat (`+8.4%`, `48 hrs`, `53%`, `100%`), trade caption, and underlined link.
 6. **`S6` Dark Hairline-Ruled 3-Column Pricing (`#0E1116`):**
-   - Centered eyebrow (`PRICING`), white H2 (`Simple pricing built for local crews`), 1-line subhead.
-   - 3 hairline-ruled columns (`border-white/15`, zero boxed cards): `Free Preview` (`$0`), `Full Launch` (`$450 flat` + `MOST POPULAR` `#C8F31D` badge), `Hosting & Edits` (`$49/mo.`).
+   - Centered eyebrow (`PRICING`), white H2 (`Simple plans built to pay for themselves`), 1-line subhead (`Every plan starts with a $0 live preview on your phone in 48 hours...`).
+   - 3 open hairline-ruled columns (`border-white/15`, zero boxed cards, universal `"Get Free Preview"` CTAs): `Essential` (`~~$695~~ $450` Founding Rate `5/mo` + `$49/mo` locked for life), `Growth Dispatcher` (`$995` + `$129/mo` or `$1,290/yr`, `MOST POPULAR` `#C8F31D` badge), and `Fleet & Multi-Trade` (`$2,495` + `$199/mo` optional or `$1,990/yr`).
+   - Bottom Square-native 3-column hairline strip sharing the exact grid lines: `01 · $0 Preview Promise`, `02 · 1-Job Payback Math`, and `03 · Ownership & Speed Guarantee` (48-hr launch + 90+ mobile speed or 2 months free).
 7. **`S7` Centered Dark-Scrimmed Trade Closer Card (`#0E1116`):**
    - Centered `max-w-[580px]` `rounded-[24px]` photo card (`/fieldward/s7-trade-closer.jpg`) with bold 2-line white H2 (`Make your next move`) and dual pill CTAs (`Get Free Preview` white pill + `Ready? Pay $450` `#2546F0` pill).
 8. **`S8` Inline Preview Capture + Obsidian 5-Column Footer (`#0E1116`):**
