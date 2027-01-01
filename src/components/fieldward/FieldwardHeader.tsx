@@ -62,7 +62,7 @@ export function FieldwardHeader() {
         className={`fixed top-0 left-0 right-0 z-50 h-[72px] ${
           scrolled
             ? "bg-white border-b border-[#E4E2DC] shadow-[0_6px_24px_rgba(14,17,22,0.06)]"
-            : "bg-gradient-to-b from-[#0E1116]/70 via-[#0E1116]/30 to-transparent border-b border-transparent"
+            : "bg-gradient-to-b from-[#0E1116]/40 to-transparent"
         }`}
       >
         <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-8">
@@ -114,7 +114,7 @@ export function FieldwardHeader() {
                 <button
                   type="button"
                   onClick={() => openPreviewRequestModal()}
-                  className="hidden md:inline-flex items-center justify-center whitespace-nowrap rounded-full bg-white px-5 h-[42px] text-[13.5px] font-semibold text-[#0E1116] transition-transform hover:scale-[1.02] cursor-pointer"
+                  className="hidden md:inline-flex items-center justify-center whitespace-nowrap rounded-full border border-white/40 bg-white/12 px-5 h-[42px] text-[13.5px] font-semibold text-white backdrop-blur-sm transition-all hover:border-white/70 hover:bg-white/22 cursor-pointer"
                 >
                   Get Preview
                 </button>

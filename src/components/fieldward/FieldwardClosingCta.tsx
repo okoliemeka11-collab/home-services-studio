@@ -25,17 +25,17 @@ export function FieldwardClosingCta() {
             next move
           </h2>
 
-          <div className="mt-8 flex w-full max-w-[360px] flex-col items-center justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row">
+          <div className="mt-8 flex w-full max-w-[300px] flex-col items-center justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row">
             <button
               type="button"
               onClick={() => openPreviewRequestModal()}
-              className="inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center rounded-full bg-white px-7 text-[15px] font-semibold text-[#2546F0] transition-transform hover:scale-[1.02] hover:bg-[#F7F6F2] cursor-pointer"
+              className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center rounded-full bg-[#2546F0] px-7 text-[15px] font-semibold text-white shadow-[0_10px_28px_rgba(37,70,240,0.42)] transition-all hover:scale-[1.02] hover:bg-[#1B35C9] cursor-pointer"
             >
               Get Free Preview
             </button>
             <a
               href="#live-demos"
-              className="inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center rounded-full bg-[#2546F0] px-7 text-[15px] font-semibold text-white transition-all hover:scale-[1.02] hover:bg-[#1B35C9]"
+              className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center rounded-full border border-white/40 bg-white/10 px-7 text-[15px] font-semibold text-white backdrop-blur-md transition-all hover:border-white/75 hover:bg-white/20"
             >
               See Live Demos
             </a>
