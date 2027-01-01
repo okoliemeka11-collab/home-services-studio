@@ -1,8 +1,9 @@
 {
-  "generated_at": "2027-01-01T13:47:24.646Z",
+  "generated_at": "2027-01-01T15:41:36.299Z",
   "active_slots": [
     1,
-    2
+    2,
+    3
   ],
   "total_leads": 26,
   "slot_counts": {

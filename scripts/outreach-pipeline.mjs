@@ -114,12 +114,12 @@ function getIsoWeekNumber(date = new Date()) {
 }
 
 function parseActiveSlots(rawArg) {
-  const raw = String(rawArg || process.env.ACTIVE_SENDER_SLOTS || "1,2");
+  const raw = String(rawArg || process.env.ACTIVE_SENDER_SLOTS || "1,2,3");
   const parsed = raw
     .split(",")
     .map((s) => parseInt(s.trim(), 10))
     .filter((n) => Number.isInteger(n) && n >= 1 && n <= 9);
-  return parsed.length > 0 ? Array.from(new Set(parsed)) : [1, 2];
+  return parsed.length > 0 ? Array.from(new Set(parsed)) : [1, 2, 3];
 }
 
 function readJsonSafe(filePath, fallback) {

@@ -1104,9 +1104,22 @@ check("Generated drip-queue.json, generated-prospects.json, hunter CSV & contact
   );
   assert.ok(dripQueue.leads.length >= 20, "Expected >=20 leads in drip-queue.json");
   assert.ok(
-    dripQueue.slot_counts[1] > 0 && dripQueue.slot_counts[2] > 0 && dripQueue.slot_counts[3] === 0,
-    `Expected all leads routed to active Slots 1 & 2, got ${JSON.stringify(dripQueue.slot_counts)}`
+    Array.isArray(dripQueue.active_slots) &&
+      dripQueue.active_slots.includes(1) &&
+      dripQueue.active_slots.includes(2) &&
+      dripQueue.active_slots.includes(3),
+    `Expected active_slots to include 1,2,3, got ${JSON.stringify(dripQueue.active_slots)}`
   );
+  assert.ok(
+    dripQueue.slot_counts[1] > 0 && dripQueue.slot_counts[2] > 0,
+    `Expected Slot 1 and Slot 2 leads preserved, got ${JSON.stringify(dripQueue.slot_counts)}`
+  );
+  for (const lead of dripQueue.leads) {
+    assert.ok(
+      dripQueue.active_slots.includes(lead.sender_slot),
+      `Lead ${lead.slug} assigned to inactive slot ${lead.sender_slot}`
+    );
+  }
 
   const jargonRe = /\b(390x844|y=\d+|viewport|H1|CTA|tel:|CORS|attachShadow|mixed-content)\b/i;
   const badTeamRe = /\b(Faith|West|Mad|Military|Harvey|Choice|Graywater|Melo|Bart|Sheffield|Wormley|Tampa|JJM)\s+team\b/i;

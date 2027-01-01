@@ -2,7 +2,7 @@ name: Fieldward Zero-Budget Outreach Factory
 
 on:
   schedule:
-    - cron: "30 10 * * 0" # Sundays 10:30 UTC (auto-rotates US metro + trade)
+    - cron: "30 10 * * 1,3,5" # Mon / Wed / Fri 10:30 UTC (auto-rotates US metro + trade)
   workflow_dispatch:
     inputs:
       city:
@@ -39,7 +39,7 @@ jobs:
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           REOON_API_KEY: ${{ secrets.REOON_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          ACTIVE_SENDER_SLOTS: "1,2"
+          ACTIVE_SENDER_SLOTS: "1,2,3"
         run: |
           if [ -z "$APIFY_TOKEN" ] && [ -z "$SERPER_API_KEY" ] && [ -z "$REOON_API_KEY" ] && [ -z "$GEMINI_API_KEY" ]; then
             echo "No optional free API secrets configured yet; running safe --offline rebuild."
