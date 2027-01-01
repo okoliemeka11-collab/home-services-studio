@@ -31,6 +31,8 @@ var AUTOPILOT_CONFIG = {
     "https://raw.githubusercontent.com/okoliemeka11-collab/home-services-studio/main/ops/outbox.json",
   STRIPE_CONFIG_RAW_URL:
     "https://raw.githubusercontent.com/okoliemeka11-collab/home-services-studio/main/ops/stripe-config.json",
+  SOCIAL_DM_QUEUE_URL:
+    "https://raw.githubusercontent.com/okoliemeka11-collab/home-services-studio/main/ops/outreach/social-dm-queue.json",
   GITHUB_REPO: "okoliemeka11-collab/home-services-studio",
   DEFAULT_SETUP_LINK: "https://buy.stripe.com/14A4gzbgN0pU65xa6C4wM00",
   DEFAULT_HOSTING_LINK: "https://buy.stripe.com/aFa3cvacJ4GadxZ1A64wM01",
@@ -1839,6 +1841,138 @@ function testGeminiAndDebug() {
   }
 }
 
+function escapeHtml(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function selectDailySocialBatch(queueObj, sentSlugsMap, limit) {
+  var cap = typeof limit === "number" && limit > 0 ? limit : 5;
+  var sent = sentSlugsMap && typeof sentSlugsMap === "object" ? sentSlugsMap : {};
+  var leads = queueObj && Array.isArray(queueObj.leads) ? queueObj.leads : [];
+  var tierOrder = {
+    tier_1_fb_no_email: 1,
+    tier_2_fb_double_tap: 2,
+    tier_3_ig_warm: 3,
+  };
+  var candidates = [];
+  for (var i = 0; i < leads.length; i++) {
+    var lead = leads[i];
+    if (!lead || !lead.slug || sent[lead.slug]) continue;
+    if (!lead.messenger_url || !lead.dm_1) continue;
+    candidates.push(lead);
+  }
+  candidates.sort(function (a, b) {
+    var ta = tierOrder[a.tier] || 9;
+    var tb = tierOrder[b.tier] || 9;
+    if (ta !== tb) return ta - tb;
+    return (Number(b.priority_score) || 0) - (Number(a.priority_score) || 0);
+  });
+  return candidates.slice(0, cap);
+}
+
+function formatSocialDigestHtml(batch, dateLabel) {
+  var items = Array.isArray(batch) ? batch : [];
+  var titleDate = dateLabel || new Date().toISOString().slice(0, 10);
+  var html =
+    '<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:600px;margin:0 auto;color:#0E1116;line-height:1.45;">' +
+    '<h2 style="margin:0 0 6px;font-size:20px;">Fieldward Daily Social DM Queue (' + escapeHtml(titleDate) + ')</h2>' +
+    '<p style="margin:0 0 18px;color:#525866;font-size:14px;">' +
+    items.length +
+    ' Meta-safe DMs ready (max 5/day, zero links in DM #1). Tap the button, warm up 10 seconds, paste DM #1.</p>';
+
+  for (var i = 0; i < items.length; i++) {
+    var l = items[i];
+    var tierTag =
+      l.tier === "tier_1_fb_no_email"
+        ? "TIER 1 FB NO-EMAIL"
+        : l.tier === "tier_2_fb_double_tap"
+          ? "TIER 2 FB DOUBLE-TAP"
+          : "TIER 3 IG WARM";
+    html +=
+      '<div style="border:1px solid #E4E2DC;border-radius:10px;padding:14px 16px;margin-bottom:14px;background:#F7F6F2;">' +
+      '<div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#2546F0;margin-bottom:4px;">' +
+      (i + 1) +
+      ". " +
+      escapeHtml(tierTag) +
+      " | " +
+      escapeHtml((l.channel || "facebook").toUpperCase()) +
+      "</div>" +
+      '<div style="font-size:16px;font-weight:700;margin-bottom:2px;">' +
+      escapeHtml(l.company) +
+      ' <span style="font-weight:400;color:#525866;font-size:13px;">(' +
+      escapeHtml(l.city) +
+      ", " +
+      escapeHtml(l.state) +
+      ")</span></div>" +
+      '<div style="font-size:12px;color:#525866;margin-bottom:10px;">Bug: ' +
+      escapeHtml(l.custom_bug) +
+      "<br>Warm-up: " +
+      escapeHtml(l.warmup_cue || "Like a recent job photo before messaging.") +
+      "</div>" +
+      '<a href="' +
+      escapeHtml(l.messenger_url) +
+      '" style="display:inline-block;background:#2546F0;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:13px;padding:9px 14px;border-radius:999px;margin-bottom:10px;">Open ' +
+      (l.channel === "instagram" ? "Instagram" : "Messenger") +
+      "</a> " +
+      '<a href="' +
+      escapeHtml(l.preview_url) +
+      '" style="display:inline-block;border:1px solid #0E1116;color:#0E1116;text-decoration:none;font-weight:600;font-size:13px;padding:8px 12px;border-radius:999px;margin-bottom:10px;">Preview Link</a>' +
+      '<div style="font-size:11px;font-weight:700;color:#525866;margin:6px 0 3px;">DM #1 (copy &amp; send first, zero links)</div>' +
+      '<div style="background:#FFFFFF;border:1px solid #E4E2DC;border-radius:6px;padding:9px;font-size:13px;margin-bottom:8px;">' +
+      escapeHtml(l.dm_1) +
+      "</div>" +
+      '<div style="font-size:11px;font-weight:700;color:#525866;margin:6px 0 3px;">DM #2 (send ONLY after they reply)</div>' +
+      '<div style="background:#FFFFFF;border:1px solid #E4E2DC;border-radius:6px;padding:9px;font-size:13px;">' +
+      escapeHtml(l.dm_2_on_reply) +
+      "</div>" +
+      "</div>";
+  }
+
+  html +=
+    '<p style="font-size:12px;color:#525866;">Skip anyone who already replied by email. Best window: 10:00 PM UK (US East 5 PM) or 12:30 PM UK (US East 7:30 AM).</p>' +
+    "</div>";
+  return html;
+}
+
+function sendDailySocialDmDigest() {
+  var res = UrlFetchApp.fetch(AUTOPILOT_CONFIG.SOCIAL_DM_QUEUE_URL, { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) {
+    Logger.log("sendDailySocialDmDigest fetch failed: HTTP " + res.getResponseCode());
+    return;
+  }
+  var queueObj = JSON.parse(res.getContentText());
+  var sentMap = getJsonProp("SOCIAL_DIGEST_SENT_SLUGS", {});
+  var batch = selectDailySocialBatch(queueObj, sentMap, 5);
+  if (batch.length === 0) {
+    Logger.log("sendDailySocialDmDigest: all social DM leads already dispatched.");
+    return;
+  }
+  var today = Utilities.formatDate(new Date(), "Europe/London", "yyyy-MM-dd");
+  var htmlBody = formatSocialDigestHtml(batch, today);
+  var plainBody = batch
+    .map(function (l, i) {
+      return (i + 1) + ". " + l.company + " (" + l.messenger_url + ")\nDM #1: " + l.dm_1 + "\nDM #2: " + l.dm_2_on_reply;
+    })
+    .join("\n\n");
+
+  GmailApp.sendEmail(
+    AUTOPILOT_CONFIG.STUDIO_EMAIL,
+    "Fieldward Social DM Queue (" + today + ") - " + batch.length + " ready",
+    plainBody,
+    { htmlBody: htmlBody }
+  );
+
+  for (var i = 0; i < batch.length; i++) {
+    sentMap[batch[i].slug] = today;
+  }
+  setJsonProp("SOCIAL_DIGEST_SENT_SLUGS", sentMap);
+  Logger.log("sendDailySocialDmDigest sent " + batch.length + " leads.");
+}
+
 // CommonJS export so scripts/test-autopilot.mjs executes this exact file
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
@@ -1863,5 +1997,7 @@ if (typeof module !== "undefined" && module.exports) {
     classifyMessage: classifyMessage,
     resolveHybridDecision: resolveHybridDecision,
     handleWebhookEvent: handleWebhookEvent,
+    selectDailySocialBatch: selectDailySocialBatch,
+    formatSocialDigestHtml: formatSocialDigestHtml,
   };
 }

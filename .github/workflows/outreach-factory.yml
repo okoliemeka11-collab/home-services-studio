@@ -60,7 +60,7 @@ jobs:
         run: |
           git config user.name "fieldward-ops-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ops/prospects.csv ops/outreach/drip-queue.json ops/outreach/contact-form-queue.md ops/outreach/verified-cache.json ops/outreach/hunter-batch-02.csv src/data/generated-prospects.json
+          git add ops/prospects.csv ops/outreach/drip-queue.json ops/outreach/contact-form-queue.md ops/outreach/social-dm-queue.json ops/outreach/social-dm-queue.md ops/outreach/verified-cache.json ops/outreach/hunter-batch-02.csv src/data/generated-prospects.json
           if git diff --cached --quiet; then
             echo "No queue changes to commit."
           else

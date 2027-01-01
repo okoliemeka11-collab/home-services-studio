@@ -108,13 +108,14 @@ export function extractValidEmailsFromHtml(html, siteDomain = "") {
     .replace(/\\u003c/gi, "<")
     .replace(/\\u003e/gi, ">")
     .replace(/&#64;|&#x40;/gi, "@")
-    .replace(/&nbsp;/gi, " ");
+    .replace(/&nbsp;/gi, " ")
+    .replace(/mailto:\s*(?:%20)+/gi, "mailto:");
 
   const raw = new Set();
-  const mailtoRe = /mailto:([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,24})/gi;
+  const mailtoRe = /mailto:\s*(?:%20)*([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,24})/gi;
   let m;
   while ((m = mailtoRe.exec(text)) !== null) {
-    raw.add(m[1].toLowerCase());
+    raw.add(m[1].replace(/^%20+/i, "").trim().toLowerCase());
   }
   const emailRe = /\b([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,24})\b/g;
   while ((m = emailRe.exec(text)) !== null) {
@@ -162,15 +163,47 @@ function extractPhoneFromHtml(html) {
   return "";
 }
 
-function extractSocialFromHtml(html) {
+export function extractSocialFromHtml(html) {
   if (!html) return "";
-  const fb = String(html).match(/https?:\/\/(?:www\.)?facebook\.com\/[a-zA-Z0-9._\-/?=]+/i);
-  if (fb && !/sharer|share\.php|tr\?|plugins|dialog|policy/i.test(fb[0])) {
-    return fb[0].split("?")[0];
+  const input = String(html);
+  const badFbRe =
+    /(?:sharer|share\.php|\/share\/|\/tr(?:\b|\/|\?)|\/plugins|\/dialog|\/policy|\/2008|\/wix(?:\b|\/)|\/squarespace|\/wordpress|\/godaddy|\/events|\/groups|\/watch|\/marketplace|\/hashtag|\/login|\/help|\/privacy|\/terms)/i;
+  const badIgRe =
+    /(?:\/p\/|\/reel\/|\/explore|\/accounts|\/stories\/|\/share\/|\/wix(?:\b|\/)|\/squarespace|\/wordpress|\/godaddy)/i;
+
+  const fbRe = /https?:\/\/(?:www\.|m\.)?facebook\.com\/[a-zA-Z0-9._\-/?=&]+/gi;
+  let m;
+  while ((m = fbRe.exec(input)) !== null) {
+    const raw = m[0].replace(/["'<>)\],;]+$/, "");
+    if (badFbRe.test(raw)) continue;
+    try {
+      const u = new URL(raw);
+      if (u.pathname === "/" || u.pathname.length < 3) continue;
+      if (/^\/profile\.php$/i.test(u.pathname)) {
+        const id = u.searchParams.get("id");
+        if (id) return `https://www.facebook.com/profile.php?id=${id}`;
+        continue;
+      }
+      const cleanPath = u.pathname.replace(/\/+$/, "");
+      if (cleanPath.length < 3) continue;
+      return `https://www.facebook.com${cleanPath}`;
+    } catch {
+      continue;
+    }
   }
-  const ig = String(html).match(/https?:\/\/(?:www\.)?instagram\.com\/[a-zA-Z0-9._]+/i);
-  if (ig && !/\/p\/|\/reel\/|explore/i.test(ig[0])) {
-    return ig[0].split("?")[0];
+
+  const igRe = /https?:\/\/(?:www\.)?instagram\.com\/[a-zA-Z0-9._\-/]+/gi;
+  while ((m = igRe.exec(input)) !== null) {
+    const raw = m[0].replace(/["'<>)\],;]+$/, "");
+    if (badIgRe.test(raw)) continue;
+    try {
+      const u = new URL(raw);
+      const cleanPath = u.pathname.replace(/\/+$/, "");
+      if (cleanPath.length < 3 || cleanPath.split("/").filter(Boolean).length > 1) continue;
+      return `https://www.instagram.com${cleanPath}`;
+    } catch {
+      continue;
+    }
   }
   return "";
 }

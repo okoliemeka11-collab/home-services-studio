@@ -25,7 +25,11 @@ const PROSPECTS_CSV = path.join(ROOT, "ops", "prospects.csv");
 const GENERATED_PROSPECTS_JSON = path.join(ROOT, "src", "data", "generated-prospects.json");
 const DRIP_QUEUE_JSON = path.join(ROOT, "ops", "outreach", "drip-queue.json");
 const CONTACT_FORM_MD = path.join(ROOT, "ops", "outreach", "contact-form-queue.md");
+const SOCIAL_DM_QUEUE_JSON = path.join(ROOT, "ops", "outreach", "social-dm-queue.json");
+const SOCIAL_DM_QUEUE_MD = path.join(ROOT, "ops", "outreach", "social-dm-queue.md");
 const VERIFIED_CACHE_JSON = path.join(ROOT, "ops", "outreach", "verified-cache.json");
+
+const CONFIRMED_SENT_SOCIAL_SLUGS = new Set(["boda-plumbing-charlotte"]);
 
 const BASE_PREVIEW_HOST = "https://getfieldward.com";
 
@@ -233,6 +237,101 @@ function slugify(str) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 48);
+}
+
+export function normalizeSocialProfile(rawUrl) {
+  const input = String(rawUrl || "").trim();
+  if (!input || !/^https?:\/\//i.test(input)) return null;
+  try {
+    const u = new URL(input);
+    const host = u.hostname.toLowerCase().replace(/^www\./, "").replace(/^m\./, "");
+    if (host === "facebook.com") {
+      if (/^\/profile\.php$/i.test(u.pathname)) {
+        const id = u.searchParams.get("id");
+        if (!id) return null;
+        const profileUrl = `https://www.facebook.com/profile.php?id=${id}`;
+        return { channel: "facebook", profileUrl, messengerUrl: profileUrl };
+      }
+      const cleanPath = u.pathname.replace(/\/+$/, "");
+      if (!cleanPath || cleanPath === "/") return null;
+      if (/(?:sharer|share\.php|plugins|dialog|policy|events|groups|watch|marketplace|login|help)/i.test(cleanPath)) {
+        return null;
+      }
+      const segments = cleanPath.split("/").filter(Boolean);
+      const profileUrl = `https://www.facebook.com/${segments.join("/")}`;
+      const isDirectHandle =
+        segments.length === 1 && !/^(?:pages|people|p|share|home)$/i.test(segments[0]);
+      const messengerUrl = isDirectHandle ? `https://m.me/${segments[0]}` : profileUrl;
+      return { channel: "facebook", profileUrl, messengerUrl };
+    }
+    if (host === "instagram.com") {
+      const cleanPath = u.pathname.replace(/\/+$/, "");
+      const segments = cleanPath.split("/").filter(Boolean);
+      if (segments.length !== 1) return null;
+      if (/^(?:p|reel|explore|accounts|stories|share)$/i.test(segments[0])) return null;
+      const profileUrl = `https://www.instagram.com/${segments[0]}`;
+      return { channel: "instagram", profileUrl, messengerUrl: profileUrl };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function buildSocialDmCopy(row, idx, channel, tier) {
+  const co = cleanCompany(row.business_name);
+  const first = inferFirstName(row);
+  const hasRealFirstName =
+    first &&
+    first.toLowerCase() !== "there" &&
+    !/^(?:team|faith|west|mad|military|harvey|choice|graywater|melo|bart|sheffield|wormley|tampa|jjm)$/i.test(
+      first
+    );
+  const greet = hasRealFirstName ? first : "team";
+  const city = String(row.city || "").split(",")[0].trim() || "your area";
+  const rawBug = cleanNaturalBug(row.mobile_flaw);
+  const bugBase =
+    rawBug && rawBug.length >= 12
+      ? rawBug.replace(/\.+$/, "").replace(/^(?:on\s+)?mobile\s+/i, "").trim()
+      : "your call button is easy to miss when someone opens your site on a phone";
+  const bug = bugBase.length > 0 ? bugBase : "your call button is easy to miss on phones";
+  const previewUrl = `${BASE_PREVIEW_HOST}/preview/${row.slug}`;
+
+  const shortBug = (str, maxLen) => {
+    const s = String(str || "").trim();
+    if (s.length <= maxLen) return s;
+    const sliced = s.slice(0, maxLen);
+    const commaIdx = sliced.lastIndexOf(",");
+    const base = commaIdx >= 35 ? sliced.slice(0, commaIdx) : sliced.slice(0, sliced.lastIndexOf(" "));
+    return base.replace(/[\s,;:\-]+(?:and|or|with|to|for|of|the|a|an|that)?$/i, "").replace(/[\s,;:\-]+$/, "").trim();
+  };
+
+  const isStandalone = tier === "tier_1_fb_no_email" || tier === "tier_3_ig_warm";
+  const templatesStandalone = [
+    `Hey ${greet}, pulled up ${co} on my phone earlier and noticed ${bug}. Put together a cleaner mobile mockup for you. Mind if I drop the preview link here?`,
+    `Hi ${greet}, saw ${co} while checking local ${normalizeTrade(row.trade)} sites in ${city}. On mobile, ${bug}. Want me to send over the quick preview I mocked up?`,
+    `Hey ${greet}, quick heads up from opening ${co} on my phone today: ${bug}. Built a clean phone-first preview for your shop. Happy to drop the link here if helpful.`,
+    `Hi ${greet}, respect what ${co} has built in ${city}. Opened your site on my phone and noticed ${bug}. Mind if I share a cleaner mobile mockup link here?`,
+  ];
+  const templatesDoubleTap = [
+    `Hey ${greet}, sent a quick note by email too. Pulled up ${co} on my phone and spotted ${bug}. Want me to drop the live preview link right here?`,
+    `Hi ${greet}, quick note in case my email got buried. On mobile, ${bug}. I mocked up a cleaner version for ${co}. Happy to drop the link here if you want a look.`,
+    `Hey ${greet}, checking your ${normalizeTrade(row.trade)} site on my phone earlier and saw ${bug}. Already built a clean preview link for ${co}. Mind if I share it here?`,
+    `Hi ${greet}, quick heads up on ${co} on mobile: ${bug}. Put together a fresh phone preview in case helpful. Want me to send the link here?`,
+  ];
+
+  const pool = isStandalone ? templatesStandalone : templatesDoubleTap;
+  let dm1 = pool[idx % pool.length];
+  if (dm1.length > 275) {
+    dm1 = `Hey ${greet}, opened ${co} on my phone and noticed ${shortBug(bug, 95)}. Mind if I drop a cleaner mobile preview link here?`;
+  }
+
+  const dm2 = `Here is the live mobile preview I put together for ${co}: ${previewUrl}\n\nTake a quick look on your phone whenever you have a minute. If you like it, setup is $450 flat plus $49/mo hosting and edits, zero calls needed.`;
+  const dmBump = isStandalone
+    ? `Hey ${greet}, just checking back once on ${co} in case my last message got buried. Still happy to drop that quick mobile preview link right here if helpful.`
+    : "";
+
+  return { dm_1: dm1, dm_2_on_reply: dm2, dm_bump_day_5: dmBump, preview_url: previewUrl, bug };
 }
 
 // ---------- Stage 1: Free-API Lead Sourcing (Serper Google Ads + Apify Free Maps) ----------
@@ -668,6 +767,178 @@ async function main() {
   fs.mkdirSync(path.dirname(CONTACT_FORM_MD), { recursive: true });
   fs.writeFileSync(CONTACT_FORM_MD, `${mdLines.join("\n")}\n`, "utf8");
 
+  // Stage 5b: Build Meta-Safe Facebook-First Social DM Queue (4-5 DMs/day cap, zero links in DM #1)
+  const socialRows = [];
+  const seenSocialUrls = new Set();
+  for (const row of prospects) {
+    const status = String(row.status || "").toLowerCase();
+    if (
+      status.startsWith("skipped_") ||
+      ["dead", "replied", "paid", "do_not_contact", "dm_sent", "demo"].includes(status)
+    ) {
+      continue;
+    }
+    if (CONFIRMED_SENT_SOCIAL_SLUGS.has(row.slug)) continue;
+    const social = normalizeSocialProfile(row.fb_ig_url);
+    if (!social) continue;
+    const normKey = social.profileUrl.toLowerCase();
+    if (seenSocialUrls.has(normKey)) continue;
+    seenSocialUrls.add(normKey);
+
+    const hasEmail = Boolean(row.contact_email && row.contact_email.includes("@"));
+    const isBounced = status === "bounced";
+    let tier = "tier_3_ig_warm";
+    let score = 30;
+    if (social.channel === "facebook" && (!hasEmail || isBounced || status === "ready_dm")) {
+      tier = "tier_1_fb_no_email";
+      score = 100;
+      if (/HTTP\s*500|critical error|broken error page/i.test(row.mobile_flaw || "")) score += 25;
+      else if (isBounced) score += 15;
+      else if (/high severity/i.test(row.notes || "")) score += 10;
+    } else if (social.channel === "facebook") {
+      tier = "tier_2_fb_double_tap";
+      score = 60;
+      if (/high severity/i.test(row.notes || "")) score += 10;
+    } else {
+      tier = "tier_3_ig_warm";
+      score = hasEmail ? 25 : 40;
+    }
+
+    socialRows.push({ row, social, tier, score });
+  }
+
+  socialRows.sort((a, b) => b.score - a.score);
+
+  const socialLeads = [];
+  const channelCounts = { facebook: 0, instagram: 0 };
+  const tierCounts = { tier_1_fb_no_email: 0, tier_2_fb_double_tap: 0, tier_3_ig_warm: 0 };
+  let socialLintFailures = 0;
+
+  for (let i = 0; i < socialRows.length; i += 1) {
+    const { row, social, tier, score } = socialRows[i];
+    const copy = buildSocialDmCopy(row, i, social.channel, tier);
+    if (/https?:\/\/|www\./i.test(copy.dm_1)) {
+      console.error(`  [LINT FAIL] ${row.slug} dm_1 contains a URL: ${copy.dm_1}`);
+      socialLintFailures += 1;
+    }
+    if (!lintHumanCopy(row.slug, "social-dm1", "dm", copy.dm_1)) socialLintFailures += 1;
+    if (!copy.dm_2_on_reply.includes(copy.preview_url)) {
+      console.error(`  [LINT FAIL] ${row.slug} dm_2_on_reply missing preview URL`);
+      socialLintFailures += 1;
+    }
+    if (!lintHumanCopy(row.slug, "social-dm2", "dm", copy.dm_2_on_reply.replace(copy.preview_url, "this link"))) {
+      socialLintFailures += 1;
+    }
+    if (copy.dm_bump_day_5 && !lintHumanCopy(row.slug, "social-bump", "dm", copy.dm_bump_day_5)) {
+      socialLintFailures += 1;
+    }
+
+    channelCounts[social.channel] += 1;
+    tierCounts[tier] += 1;
+    const batchDay = Math.floor(i / 5) + 1;
+    const tz = inferTimezone(row.state, row.city);
+    const sendWindow =
+      tz === "America/Chicago"
+        ? "11:00-11:15 PM UK (5:00 PM US Central sofa-scroll window) or 1:30-1:45 PM UK"
+        : tz === "America/Denver" || tz === "America/Phoenix"
+          ? "12:00-12:15 AM UK (5:00 PM US Mountain) or 2:30-2:45 PM UK"
+          : "10:00-10:15 PM UK (5:00 PM US East sofa-scroll window) or 12:30-12:45 PM UK";
+
+    socialLeads.push({
+      slug: row.slug,
+      batch_day: batchDay,
+      priority_score: score,
+      channel: social.channel,
+      tier,
+      company: cleanCompany(row.business_name),
+      trade: normalizeTrade(row.trade),
+      city: row.city,
+      state: row.state,
+      timezone: tz,
+      send_window_uk: sendWindow,
+      profile_url: social.profileUrl,
+      messenger_url: social.messengerUrl,
+      preview_url: copy.preview_url,
+      email_status: row.status || "",
+      has_email: Boolean(row.contact_email && row.contact_email.includes("@")),
+      custom_bug: copy.bug,
+      warmup_cue:
+        social.channel === "facebook"
+          ? "Like their newest real job photo before opening Messenger (zero spam flags)."
+          : "View Story + leave 1 short real comment on a job photo before DMing.",
+      dm_1: copy.dm_1,
+      dm_2_on_reply: copy.dm_2_on_reply,
+      dm_bump_day_5: copy.dm_bump_day_5,
+    });
+  }
+
+  if (socialLintFailures > 0) {
+    throw new Error(`Aborted: ${socialLintFailures} Anti-AI / zero-link lint failures in social-dm-queue.`);
+  }
+
+  const socialPayload = {
+    generated_at: new Date().toISOString(),
+    daily_cap: 5,
+    total_leads: socialLeads.length,
+    channel_counts: channelCounts,
+    tier_counts: tierCounts,
+    leads: socialLeads,
+  };
+
+  fs.writeFileSync(SOCIAL_DM_QUEUE_JSON, `${JSON.stringify(socialPayload, null, 2)}\n`, "utf8");
+
+  const socialMdLines = [
+    "# Meta-Safe Social DM Queue (Facebook-First, 5 DMs/Day Cap)",
+    "",
+    `Generated: \`${new Date().toISOString().slice(0, 10)}\` · Total queued: **${socialLeads.length}** (**${channelCounts.facebook} Facebook** · **${channelCounts.instagram} Instagram**)`,
+    "",
+    `- **Tier 1 (FB Page, no email / bounced email — priority):** ${tierCounts.tier_1_fb_no_email}`,
+    `- **Tier 2 (FB Page double-tap for email non-repliers only):** ${tierCounts.tier_2_fb_double_tap}`,
+    `- **Tier 3 (Instagram warm DM):** ${tierCounts.tier_3_ig_warm}`,
+    "",
+    "Rules: **Max 5 DMs/day**, spaced ~5 min apart, **0 links in DM #1**, and skip anyone who already replied by email. Send the **DM #2 preview link** only after they reply.",
+    "",
+  ];
+
+  let lastBatch = 0;
+  for (const lead of socialLeads) {
+    if (lead.batch_day !== lastBatch) {
+      lastBatch = lead.batch_day;
+      socialMdLines.push(`## Batch Day ${lead.batch_day} (${lead.send_window_uk})`, "");
+    }
+    const tierLabel =
+      lead.tier === "tier_1_fb_no_email"
+        ? "TIER 1 · FB NO-EMAIL"
+        : lead.tier === "tier_2_fb_double_tap"
+          ? "TIER 2 · FB DOUBLE-TAP"
+          : "TIER 3 · IG WARM";
+    socialMdLines.push(
+      `### ${lead.company} (${lead.city}, ${lead.state}) · ${tierLabel}`,
+      `- **1-Tap Message:** ${lead.messenger_url} *(Profile: ${lead.profile_url})*`,
+      `- **Warm-Up (10s):** ${lead.warmup_cue}`,
+      `- **Detected Bug:** ${lead.custom_bug}`,
+      `- **DM #1 (Zero Links):**`,
+      "```text",
+      lead.dm_1,
+      "```",
+      `- **DM #2 (Send ONLY After Reply):**`,
+      "```text",
+      lead.dm_2_on_reply,
+      "```"
+    );
+    if (lead.dm_bump_day_5) {
+      socialMdLines.push(
+        `- **Day-5 Bump (1 Max, If No Reply):**`,
+        "```text",
+        lead.dm_bump_day_5,
+        "```"
+      );
+    }
+    socialMdLines.push("");
+  }
+
+  fs.writeFileSync(SOCIAL_DM_QUEUE_MD, `${socialMdLines.join("\n")}\n`, "utf8");
+
   // Stage 6: Regenerate clean hunter-batch-02.csv
   execFileSync(process.execPath, [path.join(ROOT, "scripts", "export-hunter-csv.mjs")], {
     stdio: "inherit",
@@ -679,7 +950,10 @@ async function main() {
     `  drip-queue.json          : ${dripLeads.length} leads (active slots ${activeSlots.join(",")}: ${JSON.stringify(slotCounts)})`
   );
   console.log(`  contact-form-queue.md    : ${formCandidates.length} urgent leads`);
-  console.log("  Lint status              : PASS (0 em dashes, 0 clichés, 0 dev jargon, 0 truncations)\n");
+  console.log(
+    `  social-dm-queue.json     : ${socialLeads.length} leads (FB=${channelCounts.facebook}, IG=${channelCounts.instagram}, T1=${tierCounts.tier_1_fb_no_email})`
+  );
+  console.log("  Lint status              : PASS (0 em dashes, 0 clichés, 0 dev jargon, 0 truncations, 0 links in DM #1)\n");
 }
 
 main().catch((err) => {

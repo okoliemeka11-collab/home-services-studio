@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
-import { extractValidEmailsFromHtml, stripUtmParams } from "./audit-pending-leads.mjs";
+import {
+  extractSocialFromHtml,
+  extractValidEmailsFromHtml,
+  stripUtmParams,
+} from "./audit-pending-leads.mjs";
 
 const root = process.cwd();
 const gsPath = path.join(root, "ops", "automation", "studio-autopilot.gs");
@@ -1175,6 +1179,109 @@ check("Auditor strips tracking UTM query parameters cleanly", () => {
     stripUtmParams("https://exampleplumbing.com/?utm_source=gmb&fbclid=abc123"),
     "https://exampleplumbing.com/"
   );
+});
+
+check("Auditor decodes mailto:%20 prefix cleanly", () => {
+  const emails = extractValidEmailsFromHtml(
+    '<a href="mailto:%20inquiries@stephensroofing.net">Email</a>',
+    "stephensroofing.net"
+  );
+  assert.deepEqual(emails, ["inquiries@stephensroofing.net"]);
+});
+
+check("Auditor social extractor skips junk sharer links and prefers Facebook Page", () => {
+  const html = `
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https://example.com">Share</a>
+    <a href="https://www.facebook.com/plugins/like.php">Like</a>
+    <a href="https://www.instagram.com/exampletrades">IG</a>
+    <a href="https://www.facebook.com/exampletrades?ref=page_internal">FB</a>
+  `;
+  assert.equal(extractSocialFromHtml(html), "https://www.facebook.com/exampletrades");
+});
+
+check("Generated social-dm-queue.json is Facebook-first, zero-link DM #1, zero em dashes", () => {
+  const queue = JSON.parse(
+    fs.readFileSync(path.join(root, "ops", "outreach", "social-dm-queue.json"), "utf8")
+  );
+  assert.ok(queue.total_leads >= 40, `Expected >=40 social DM leads, got ${queue.total_leads}`);
+  assert.equal(queue.daily_cap, 5);
+  assert.ok(queue.channel_counts.facebook > queue.channel_counts.instagram);
+  assert.equal(queue.leads[0].channel, "facebook");
+  assert.equal(queue.leads[0].tier, "tier_1_fb_no_email");
+  for (const lead of queue.leads) {
+    assert.notEqual(lead.slug, "boda-plumbing-charlotte");
+    assert.ok(!/https?:\/\/|www\./i.test(lead.dm_1), `URL leaked into dm_1 for ${lead.slug}`);
+    assert.ok(!lead.dm_1.includes("\u2014"), `Em dash in dm_1 for ${lead.slug}`);
+    assert.ok(!lead.dm_2_on_reply.includes("\u2014"), `Em dash in dm_2_on_reply for ${lead.slug}`);
+    assert.ok(
+      lead.dm_2_on_reply.includes(`https://getfieldward.com/preview/${lead.slug}`),
+      `Missing preview URL in dm_2_on_reply for ${lead.slug}`
+    );
+    for (const b of BANNED_PHRASES) {
+      assert.ok(!lead.dm_1.toLowerCase().includes(b), `Banned phrase "${b}" in dm_1 for ${lead.slug}`);
+      assert.ok(
+        !lead.dm_2_on_reply.toLowerCase().includes(b),
+        `Banned phrase "${b}" in dm_2_on_reply for ${lead.slug}`
+      );
+    }
+  }
+});
+
+check("Studio autopilot selectDailySocialBatch and formatSocialDigestHtml work cleanly", () => {
+  const queueObj = {
+    leads: [
+      {
+        slug: "already-sent",
+        tier: "tier_1_fb_no_email",
+        priority_score: 120,
+        channel: "facebook",
+        company: "Old Co",
+        city: "Austin",
+        state: "TX",
+        custom_bug: "bug",
+        messenger_url: "https://m.me/oldco",
+        preview_url: "https://getfieldward.com/preview/already-sent",
+        dm_1: "Hey team",
+        dm_2_on_reply: "Here you go",
+      },
+      {
+        slug: "tier-2-co",
+        tier: "tier_2_fb_double_tap",
+        priority_score: 70,
+        channel: "facebook",
+        company: "Tier Two HVAC",
+        city: "Dallas",
+        state: "TX",
+        custom_bug: "slow load",
+        messenger_url: "https://m.me/tiertwo",
+        preview_url: "https://getfieldward.com/preview/tier-2-co",
+        dm_1: "Hey team, quick note",
+        dm_2_on_reply: "Preview link",
+      },
+      {
+        slug: "tier-1-co",
+        tier: "tier_1_fb_no_email",
+        priority_score: 100,
+        channel: "facebook",
+        company: "Tier One Plumbing",
+        city: "Tampa",
+        state: "FL",
+        custom_bug: "no call button",
+        messenger_url: "https://m.me/tierone",
+        preview_url: "https://getfieldward.com/preview/tier-1-co",
+        dm_1: "Hey team, spotted a phone issue",
+        dm_2_on_reply: "Preview link",
+      },
+    ],
+  };
+  const batch = ap.selectDailySocialBatch(queueObj, { "already-sent": "2027-01-01" }, 2);
+  assert.equal(batch.length, 2);
+  assert.equal(batch[0].slug, "tier-1-co");
+  assert.equal(batch[1].slug, "tier-2-co");
+  const html = ap.formatSocialDigestHtml(batch, "2027-01-01");
+  assert.ok(html.includes("https://m.me/tierone"));
+  assert.ok(html.includes("Tier One Plumbing"));
+  assert.ok(!html.includes("\u2014"));
 });
 
 console.log(`\nTotal passed: ${passed}\n`);
