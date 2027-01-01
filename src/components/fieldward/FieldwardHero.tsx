@@ -30,7 +30,7 @@ export function FieldwardHero() {
       {/* Refined optical radial + edge scrim: keeps warm sky & craft vibrant while preserving crisp white legibility */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(14,17,22,0.52)_0%,rgba(14,17,22,0.24)_56%,rgba(14,17,22,0.62)_100%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(14,17,22,0.62)_0%,rgba(14,17,22,0.34)_56%,rgba(14,17,22,0.66)_100%)]"
       />
 
       {/* Top spacer for fixed 72px header */}
@@ -45,7 +45,7 @@ export function FieldwardHero() {
             more local calls.
           </h1>
 
-          <p className="mt-5 max-w-[620px] text-[16px] sm:text-[19px] font-medium leading-[1.5] text-white/95 drop-shadow-[0_2px_12px_rgba(14,17,22,0.38)]">
+          <p className="mt-5 max-w-[620px] text-[16px] sm:text-[19px] font-medium leading-[1.5] text-white drop-shadow-[0_2px_16px_rgba(14,17,22,0.72)]">
             Built for US plumbers, HVAC, and roofers.
             <span className="block sm:inline">
               {" "}
