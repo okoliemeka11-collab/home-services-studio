@@ -1,6 +1,6 @@
 # Weekly Top-10 High-Urgency Contact-Form Queue (£0/mo Warmup Bridge)
 
-Generated: `2026-12-31` · Target time: **<10 min/week** while your 3 outreach Gmail accounts warm up.
+Generated: `2027-01-01` · Target time: **<10 min/week** while your 3 outreach Gmail accounts warm up.
 
 Why these convert fast: **5% to 15%+ reply rate** with zero email-domain warmup needed, because owners read contact-form alerts like customer leads.
 

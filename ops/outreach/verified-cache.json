@@ -1,0 +1,74 @@
+{
+  "info@faithbuildersoftampabay.com": {
+    "status": "role_account",
+    "checked_at": "2027-01-01T13:11:07.988Z"
+  },
+  "merrickac@gmail.com": {
+    "status": "safe",
+    "checked_at": "2027-01-01T13:11:08.790Z"
+  },
+  "tamparoofing@aol.com": {
+    "status": "safe",
+    "checked_at": "2027-01-01T13:11:19.488Z"
+  },
+  "contactus@1stcallair.com": {
+    "status": "unknown",
+    "checked_at": "2027-01-01T13:11:32.700Z"
+  },
+  "info@westsideroofingco.com": {
+    "status": "role_account",
+    "checked_at": "2027-01-01T13:11:34.532Z"
+  },
+  "office@wormleyroofing.com": {
+    "status": "catch_all",
+    "checked_at": "2027-01-01T13:11:35.587Z"
+  },
+  "joe@knottsps.com": {
+    "status": "catch_all",
+    "checked_at": "2027-01-01T13:11:36.719Z"
+  },
+  "jjmplumbing84@gmail.com": {
+    "status": "safe",
+    "checked_at": "2027-01-01T13:11:37.301Z"
+  },
+  "service@harveybakerplumbing.com": {
+    "status": "unknown",
+    "checked_at": "2027-01-01T13:11:50.269Z"
+  },
+  "dispatch@choiceservicesfl.com": {
+    "status": "catch_all",
+    "checked_at": "2027-01-01T13:11:51.999Z"
+  },
+  "graywaterplumbing@gmail.com": {
+    "status": "safe",
+    "checked_at": "2027-01-01T13:11:52.623Z"
+  },
+  "jerry@sonofaplumberinc.com": {
+    "status": "catch_all",
+    "checked_at": "2027-01-01T13:11:53.693Z"
+  },
+  "meloair@gmail.com": {
+    "status": "safe",
+    "checked_at": "2027-01-01T13:11:55.149Z"
+  },
+  "service@bartdepury.com": {
+    "status": "role_account",
+    "checked_at": "2027-01-01T13:11:58.005Z"
+  },
+  "mary@sheffieldplumbing.com": {
+    "status": "safe",
+    "checked_at": "2027-01-01T13:12:03.051Z"
+  },
+  "service@militaryplumbing.com": {
+    "status": "catch_all",
+    "checked_at": "2027-01-01T13:12:03.813Z"
+  },
+  "ashly@madcomech.com": {
+    "status": "safe",
+    "checked_at": "2027-01-01T13:12:04.817Z"
+  },
+  "service@icehvac.com": {
+    "status": "role_account",
+    "checked_at": "2027-01-01T13:12:07.729Z"
+  }
+}
