@@ -70,5 +70,41 @@
   "service@icehvac.com": {
     "status": "role_account",
     "checked_at": "2027-01-01T13:12:07.729Z"
+  },
+  "allphatx@gmail.com": {
+    "status": "safe",
+    "checked_at": "2027-01-01T13:47:14.228Z"
+  },
+  "hello@sonsroofs.com": {
+    "status": "catch_all",
+    "checked_at": "2027-01-01T13:47:15.719Z"
+  },
+  "info@eagleroofco.com": {
+    "status": "unknown",
+    "checked_at": "2027-01-01T13:47:16.236Z"
+  },
+  "office@rlaplumbingllc.com": {
+    "status": "catch_all",
+    "checked_at": "2027-01-01T13:47:17.312Z"
+  },
+  "info@albertoplumbing.com": {
+    "status": "invalid",
+    "checked_at": "2027-01-01T13:47:18.313Z"
+  },
+  "mc1plumbing.csr@gmail.com": {
+    "status": "safe",
+    "checked_at": "2027-01-01T13:47:19.031Z"
+  },
+  "thewaterboysvcs@gmail.com": {
+    "status": "safe",
+    "checked_at": "2027-01-01T13:47:19.703Z"
+  },
+  "dispatch@clarkekentplumbing.com": {
+    "status": "role_account",
+    "checked_at": "2027-01-01T13:47:23.715Z"
+  },
+  "service@jacksonvilleacservice.com": {
+    "status": "catch_all",
+    "checked_at": "2027-01-01T13:47:24.637Z"
   }
 }

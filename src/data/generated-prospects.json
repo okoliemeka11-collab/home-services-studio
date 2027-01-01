@@ -1034,5 +1034,38 @@
     "yearsLabel": "Local Team",
     "currentUrl": "http://www.bluedragonplumbing.com/",
     "isDemo": false
+  },
+  {
+    "slug": "northeast-florida-heating-air-inc-jacksonville",
+    "businessName": "Northeast Florida Heating & Air",
+    "shortBrand": "Northeast Florida",
+    "trade": "hvac",
+    "city": "Jacksonville",
+    "state": "FL",
+    "phone": "(904) 783-7003",
+    "phoneHref": "9047837003",
+    "licenseNumber": "FL Licensed & Insured",
+    "rating": "4.8",
+    "reviewCount": "404",
+    "yearsLabel": "Local Team",
+    "currentUrl": "https://www.nefhac.com/",
+    "isDemo": false
+  },
+  {
+    "slug": "northport-heating-and-air-conditioning-jacksonvi",
+    "businessName": "NorthPort Heating and Air Conditioning",
+    "shortBrand": "NorthPort",
+    "trade": "hvac",
+    "city": "Jacksonville",
+    "state": "FL",
+    "phone": "(904) 438-4822",
+    "phoneHref": "9044384822",
+    "licenseNumber": "FL Licensed & Insured",
+    "rating": "4.9",
+    "reviewCount": "673",
+    "yearsLabel": "Local Team",
+    "contactEmail": "service@jacksonvilleacservice.com",
+    "currentUrl": "http://www.jacksonvilleacservice.com/",
+    "isDemo": false
   }
 ]

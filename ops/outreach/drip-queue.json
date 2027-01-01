@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T13:46:06.672Z",
+  "generated_at": "2027-01-01T13:47:24.646Z",
   "active_slots": [
     1,
     2
@@ -474,27 +474,6 @@
       "touch_4": "Hey Silvestre, no worries at all if updating the website is not on your list right now. I'll leave you to it and won't keep following up. Hope the rest of the month treats you well.\n\nEmeka"
     },
     {
-      "slug": "alberto-plumbing",
-      "sender_slot": 2,
-      "email": "info@albertoplumbing.com",
-      "first_name": "",
-      "company": "Alberto Plumbing",
-      "trade": "plumbing",
-      "city": "Austin",
-      "state": "TX",
-      "timezone": "America/Chicago",
-      "campaign_type": "gatekeeper",
-      "intent_tier": "high_severity_mobile",
-      "experiment_variant": "challenger",
-      "preview_url": "https://getfieldward.com/preview/alberto-plumbing",
-      "subject": "quick question about alberto plumbing site",
-      "custom_bug": "a large cookie banner covers the bottom of the phone screen and there is no call button up top",
-      "touch_1": "Hey there,\n\nTried checking Alberto Plumbing on my phone earlier. Right now, a large cookie banner covers the bottom of the phone screen and there is no call button up top.\n\nCould you pass this over to whoever handles the site? Happy to send a quick screenshot of what I'm seeing.\n\nEmeka",
-      "touch_2": "Hey there, following up once in case you were out on jobs. The reason I flagged Alberto Plumbing is that a large cookie banner covers the bottom of the phone screen and there is no call button up top, and phone visitors searching Austin usually tap the next listing in a few seconds. Happy to send over a quick mockup link if you want to see it.\n\nEmeka",
-      "touch_3": "Hey there, I already sketched a cleaner mobile version for Alberto Plumbing showing how the top screen and call button could look on a phone. Want me to drop the link here? Totally fine if you're happy with the current site.\n\nEmeka",
-      "touch_4": "Hey there, no worries at all if updating the website is not on your list right now. I'll leave you to it and won't keep following up. Hope the rest of the month treats you well.\n\nEmeka"
-    },
-    {
       "slug": "mc-1-plumbing",
       "sender_slot": 2,
       "email": "MC1Plumbing.csr@gmail.com",
@@ -555,6 +534,27 @@
       "touch_1": "Hey there,\n\nTried checking Clarke Kent Plumbing on my phone earlier. Right now, the tall mobile header pushes your main headline and call button down off the first screen.\n\nCould you pass this over to whoever handles the site? Happy to send a quick screenshot of what I'm seeing.\n\nEmeka",
       "touch_2": "Hey there, following up once in case you were out on jobs. The reason I flagged Clarke Kent Plumbing is that the tall mobile header pushes your main headline and call button down off the first screen, and phone visitors searching Austin usually tap the next listing in a few seconds. Happy to send over a quick mockup link if you want to see it.\n\nEmeka",
       "touch_3": "Hey there, I already sketched a cleaner mobile version for Clarke Kent Plumbing showing how the top screen and call button could look on a phone. Want me to drop the link here? Totally fine if you're happy with the current site.\n\nEmeka",
+      "touch_4": "Hey there, no worries at all if updating the website is not on your list right now. I'll leave you to it and won't keep following up. Hope the rest of the month treats you well.\n\nEmeka"
+    },
+    {
+      "slug": "northport-heating-and-air-conditioning-jacksonvi",
+      "sender_slot": 2,
+      "email": "service@jacksonvilleacservice.com",
+      "first_name": "",
+      "company": "NorthPort Heating and Air Conditioning",
+      "trade": "hvac",
+      "city": "Jacksonville",
+      "state": "FL",
+      "timezone": "America/New_York",
+      "campaign_type": "gatekeeper",
+      "intent_tier": "high_severity_mobile",
+      "experiment_variant": "control",
+      "preview_url": "https://getfieldward.com/preview/northport-heating-and-air-conditioning-jacksonvi",
+      "subject": "noticed this on northport heating and air conditioning on my phone",
+      "custom_bug": "none of the phone numbers on your mobile homepage are tap-to-call",
+      "touch_1": "Hi there,\n\nQuick heads up after checking NorthPort Heating and Air Conditioning on mobile. Right now, none of the phone numbers on your mobile homepage are tap-to-call. That tends to make Jacksonville callers bounce.\n\nMind passing this to the owner? Happy to send a quick mockup of how I'd clean it up.\n\nEmeka",
+      "touch_2": "Hey there, following up once in case you were out on jobs. The reason I flagged NorthPort Heating and Air Conditioning is that none of the phone numbers on your mobile homepage are tap-to-call, and phone visitors searching Jacksonville usually tap the next listing in a few seconds. Happy to send over a quick mockup link if you want to see it.\n\nEmeka",
+      "touch_3": "Hey there, I already sketched a cleaner mobile version for NorthPort Heating and Air Conditioning showing how the top screen and call button could look on a phone. Want me to drop the link here? Totally fine if you're happy with the current site.\n\nEmeka",
       "touch_4": "Hey there, no worries at all if updating the website is not on your list right now. I'll leave you to it and won't keep following up. Hope the rest of the month treats you well.\n\nEmeka"
     }
   ]
