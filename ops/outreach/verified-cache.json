@@ -106,5 +106,21 @@
   "service@jacksonvilleacservice.com": {
     "status": "catch_all",
     "checked_at": "2027-01-01T13:47:24.637Z"
+  },
+  "stephanie@integritysa.com": {
+    "status": "unknown",
+    "checked_at": "2027-01-01T15:45:13.131Z"
+  },
+  "rodroofing@sbcglobal.net": {
+    "status": "catch_all",
+    "checked_at": "2027-01-01T15:45:14.174Z"
+  },
+  "office@soukuproofing.com": {
+    "status": "role_account",
+    "checked_at": "2027-01-01T15:45:15.234Z"
+  },
+  "20inquiries@stephensroofing.net": {
+    "status": "invalid",
+    "checked_at": "2027-01-01T15:45:15.847Z"
   }
 }

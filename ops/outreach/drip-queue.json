@@ -1,15 +1,15 @@
 {
-  "generated_at": "2027-01-01T15:41:36.299Z",
+  "generated_at": "2027-01-01T15:45:15.857Z",
   "active_slots": [
     1,
     2,
     3
   ],
-  "total_leads": 26,
+  "total_leads": 29,
   "slot_counts": {
     "1": 13,
     "2": 13,
-    "3": 0
+    "3": 3
   },
   "leads": [
     {
@@ -557,6 +557,69 @@
       "touch_2": "Hey there, following up once in case you were out on jobs. The reason I flagged NorthPort Heating and Air Conditioning is that none of the phone numbers on your mobile homepage are tap-to-call, and phone visitors searching Jacksonville usually tap the next listing in a few seconds. Happy to send over a quick mockup link if you want to see it.\n\nEmeka",
       "touch_3": "Hey there, I already sketched a cleaner mobile version for NorthPort Heating and Air Conditioning showing how the top screen and call button could look on a phone. Want me to drop the link here? Totally fine if you're happy with the current site.\n\nEmeka",
       "touch_4": "Hey there, no worries at all if updating the website is not on your list right now. I'll leave you to it and won't keep following up. Hope the rest of the month treats you well.\n\nEmeka"
+    },
+    {
+      "slug": "integrity-roofing-siding-san-antonio",
+      "sender_slot": 3,
+      "email": "stephanie@integritysa.com",
+      "first_name": "",
+      "company": "Integrity Roofing & Siding",
+      "trade": "roofing",
+      "city": "San Antonio",
+      "state": "TX",
+      "timezone": "America/Chicago",
+      "campaign_type": "owner_direct",
+      "intent_tier": "high_severity_mobile",
+      "experiment_variant": "control",
+      "preview_url": "https://getfieldward.com/preview/integrity-roofing-siding-san-antonio",
+      "subject": "integrity roofing and siding mobile view",
+      "custom_bug": "there is no tap-to-call phone button near the top of your mobile page",
+      "touch_1": "Hi there,\n\nLooked at Integrity Roofing & Siding on my phone just now and spotted an issue. Right now, there is no tap-to-call phone button near the top of your mobile page. That tends to make San Antonio callers bounce.\n\nHappy to send a quick mockup of how I'd clean it up. No pressure if you're already set.\n\nEmeka",
+      "touch_2": "Hey there, following up once in case you were out on jobs. The reason I flagged Integrity Roofing & Siding is that there is no tap-to-call phone button near the top of your mobile page, and phone visitors searching San Antonio usually tap the next listing in a few seconds. Happy to send over a quick mockup link if you want to see it.\n\nEmeka",
+      "touch_3": "Hey there, I already sketched a cleaner mobile version for Integrity Roofing & Siding showing how the top screen and call button could look on a phone. Want me to drop the link here? Totally fine if you're happy with the current site.\n\nEmeka",
+      "touch_4": "Hey there, no worries at all if updating the website is not on your list right now. I'll leave you to it and won't keep following up. Hope the rest of the month treats you well.\n\nEmeka"
+    },
+    {
+      "slug": "rod-roofing-llc-san-antonio",
+      "sender_slot": 3,
+      "email": "rodroofing@sbcglobal.net",
+      "first_name": "",
+      "company": "Rod Roofing",
+      "trade": "roofing",
+      "city": "San Antonio",
+      "state": "TX",
+      "timezone": "America/Chicago",
+      "campaign_type": "owner_direct",
+      "intent_tier": "high_severity_mobile",
+      "experiment_variant": "challenger",
+      "preview_url": "https://getfieldward.com/preview/rod-roofing-llc-san-antonio",
+      "subject": "quick question about rod roofing site",
+      "custom_bug": "a large popup covers a big chunk of the phone screen right when someone visits",
+      "touch_1": "Hey there,\n\nTried checking Rod Roofing on my phone earlier. Right now, a large popup covers a big chunk of the phone screen right when someone visits.\n\nNot sure if someone already handles your site, so figured I'd mention it. Want me to send a quick screenshot of what I'm seeing?\n\nEmeka",
+      "touch_2": "Hey there, following up once in case you were out on jobs. The reason I flagged Rod Roofing is that a large popup covers a big chunk of the phone screen right when someone visits, and phone visitors searching San Antonio usually tap the next listing in a few seconds. Happy to send over a quick mockup link if you want to see it.\n\nEmeka",
+      "touch_3": "Hey there, I already sketched a cleaner mobile version for Rod Roofing showing how the top screen and call button could look on a phone. Want me to drop the link here? Totally fine if you're happy with the current site.\n\nEmeka",
+      "touch_4": "Hey there, no worries at all if updating the website is not on your list right now. I'll leave you to it and won't keep following up. Hope the rest of the month treats you well.\n\nEmeka"
+    },
+    {
+      "slug": "soukup-roofing-san-antonio",
+      "sender_slot": 3,
+      "email": "office@soukuproofing.com",
+      "first_name": "Josh",
+      "company": "Soukup Roofing",
+      "trade": "roofing",
+      "city": "San Antonio",
+      "state": "TX",
+      "timezone": "America/Chicago",
+      "campaign_type": "gatekeeper",
+      "intent_tier": "high_severity_mobile",
+      "experiment_variant": "control",
+      "preview_url": "https://getfieldward.com/preview/soukup-roofing-san-antonio",
+      "subject": "heads up on your phone layout",
+      "custom_bug": "a large popup covers a big chunk of the phone screen right when someone visits",
+      "touch_1": "Hi Josh,\n\nOpened Soukup Roofing on my phone today and caught a small snag. Right now, a large popup covers a big chunk of the phone screen right when someone visits. That tends to make San Antonio callers bounce.\n\nHappy to send a quick mockup of how I'd clean it up. No pressure if you're already set.\n\nEmeka",
+      "touch_2": "Hey Josh, following up once in case you were out on jobs. The reason I flagged Soukup Roofing is that a large popup covers a big chunk of the phone screen right when someone visits, and phone visitors searching San Antonio usually tap the next listing in a few seconds. Happy to send over a quick mockup link if you want to see it.\n\nEmeka",
+      "touch_3": "Hey Josh, I already sketched a cleaner mobile version for Soukup Roofing showing how the top screen and call button could look on a phone. Want me to drop the link here? Totally fine if you're happy with the current site.\n\nEmeka",
+      "touch_4": "Hey Josh, no worries at all if updating the website is not on your list right now. I'll leave you to it and won't keep following up. Hope the rest of the month treats you well.\n\nEmeka"
     }
   ]
 }
