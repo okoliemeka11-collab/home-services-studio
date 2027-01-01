@@ -39,6 +39,7 @@ jobs:
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           REOON_API_KEY: ${{ secrets.REOON_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BUSINESS_POSTAL_ADDRESS: ${{ secrets.BUSINESS_POSTAL_ADDRESS }}
           ACTIVE_SENDER_SLOTS: "1,2,3"
         run: |
           if [ -z "$APIFY_TOKEN" ] && [ -z "$SERPER_API_KEY" ] && [ -z "$REOON_API_KEY" ] && [ -z "$GEMINI_API_KEY" ]; then
