@@ -1305,6 +1305,36 @@ function handleWebhookEvent(payload, stateStore, stripeCfg, sendEmailFn, openIss
     return { ok: true, duplicate: false, handled: evt };
   }
 
+  if (evt === "site_telemetry") {
+    var telEvent = String(payload.telemetry_event || "preview_view").trim();
+    var telSlug = String(payload.slug || "").trim();
+    var telBiz = String(payload.business_name || telSlug || "Prospect").trim();
+    var telDemo = Boolean(payload.is_demo);
+    var todayKey = new Date().toISOString().slice(0, 10);
+    if (telEvent === "preview_view" && !telDemo && telSlug) {
+      var pvKey = "pv:" + telSlug + ":" + todayKey;
+      if (stateStore && typeof stateStore.getProcessedEvents === "function") {
+        var existingPv = stateStore.getProcessedEvents() || [];
+        if (existingPv.indexOf(pvKey) !== -1) {
+          return { ok: true, duplicate: true, handled: "site_telemetry", event: telEvent };
+        }
+        if (typeof stateStore.markProcessedEvents === "function") {
+          stateStore.markProcessedEvents([pvKey]);
+        }
+      }
+      sendEmailFn(
+        AUTOPILOT_CONFIG.STUDIO_EMAIL,
+        "HOT: " + telBiz + " just opened their live preview",
+        [
+          telBiz + " opened their Fieldward concept preview on " + todayKey + ".",
+          "Preview: https://getfieldward.com/preview/" + telSlug,
+          "Path: " + (payload.path || "/preview/" + telSlug),
+        ].join("\n")
+      );
+    }
+    return { ok: true, duplicate: false, handled: "site_telemetry", event: telEvent, slug: telSlug };
+  }
+
   return { ok: false, error: "unknown_event" };
 }
 
@@ -1771,6 +1801,15 @@ function doPost(e) {
       },
       maybeOpenGitHubLeadIssue
     );
+
+    if (payload.event_type === "site_telemetry" && result && result.ok && payload.slug) {
+      var ym = new Date().toISOString().slice(0, 7);
+      var counterKey =
+        "TELEMETRY_" + String(payload.telemetry_event || "preview_view") + "_" + String(payload.slug) + "_" + ym;
+      var props = PropertiesService.getScriptProperties();
+      var prevCount = parseInt(props.getProperty(counterKey) || "0", 10);
+      props.setProperty(counterKey, String(prevCount + 1));
+    }
 
     return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {

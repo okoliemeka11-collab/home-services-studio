@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Sparkles } from "lucide-react";
 import { buildStripePaymentUrl } from "@/lib/stripe-links";
+import { STUDIO_EMAIL } from "@/lib/brand";
 
 interface PreviewBannerProps {
   businessName: string;
@@ -25,23 +26,36 @@ export function PreviewBanner({
   });
 
   const tweaksGmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-    "okoli.emeka11@gmail.com"
+    STUDIO_EMAIL
   )}&su=${encodeURIComponent(`Tweaks for ${businessName} preview`)}`;
 
   return (
-    <div className="bg-[#2B2520] text-[#FAF9F6] border-b border-white/15">
+    <div className="bg-[#0E1116] text-white border-b border-white/15">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 sm:py-2.5 text-[11px] sm:text-sm">
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#E09158]/20 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#E09158] shrink-0">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#C8F31D]/15 border border-[#C8F31D]/30 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#C8F31D] shrink-0">
             <Sparkles className="h-3 w-3" />
-            {isDemo ? "Demo Makeover" : "Live Preview"}
+            {isDemo ? "Demo Makeover" : "Concept Preview"}
           </span>
-          <span className="text-[#DFD7CE] leading-snug">
-            Preview for <strong className="text-white">{businessName}</strong>
-            <span className="hidden sm:inline">
-              {" "}
-              by Fieldward · Plans from $450 + $49/mo
-            </span>
+          <span className="text-white/80 leading-snug">
+            {isDemo ? (
+              <>
+                Preview for <strong className="text-white">{businessName}</strong>
+                <span className="hidden sm:inline">
+                  {" "}
+                  by Fieldward · Plans from $450 + $49/mo
+                </span>
+              </>
+            ) : (
+              <>
+                Speculative preview for{" "}
+                <strong className="text-white">{businessName}</strong>
+                <span className="hidden sm:inline">
+                  {" "}
+                  by Fieldward (not affiliated until approved)
+                </span>
+              </>
+            )}
           </span>
         </div>
 
@@ -49,7 +63,7 @@ export function PreviewBanner({
           {isDemo ? (
             <Link
               href="/#pricing"
-              className="inline-flex items-center gap-1 bg-[#E09158] px-3 py-1 text-[11px] sm:text-xs font-semibold text-[#1B1714] hover:bg-[#eab083] transition whitespace-nowrap"
+              className="inline-flex items-center gap-1 rounded-full bg-[#2546F0] px-3.5 py-1 text-[11px] sm:text-xs font-semibold text-white hover:bg-[#1B35C9] transition whitespace-nowrap"
             >
               Request One Like This
             </Link>
@@ -59,7 +73,7 @@ export function PreviewBanner({
                 href={tweaksGmailHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#DFD7CE] hover:text-white underline underline-offset-4 whitespace-nowrap"
+                className="font-medium text-white/80 hover:text-white underline underline-offset-4 whitespace-nowrap"
               >
                 Request Tweaks
               </a>
@@ -67,7 +81,7 @@ export function PreviewBanner({
                 href={goLiveHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 bg-[#E09158] px-3 py-1 text-[11px] sm:text-xs font-semibold text-[#1B1714] hover:bg-[#eab083] transition whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#2546F0] px-3.5 py-1 text-[11px] sm:text-xs font-semibold text-white hover:bg-[#1B35C9] transition whitespace-nowrap"
               >
                 <span>Go Live ($450)</span>
                 <ExternalLink className="h-3 w-3" />
@@ -77,10 +91,10 @@ export function PreviewBanner({
 
           <Link
             href="/"
-            className="inline-flex items-center gap-1 bg-white/10 px-2 py-1 text-[11px] sm:text-xs font-medium text-[#FAF9F6] hover:bg-white/20 transition whitespace-nowrap"
+            className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] sm:text-xs font-medium text-white hover:bg-white/20 transition whitespace-nowrap"
           >
             <ArrowLeft className="h-3 w-3" />
-            Studio
+            Fieldward
           </Link>
         </div>
       </div>

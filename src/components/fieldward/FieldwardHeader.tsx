@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { FieldwardLogo } from "./FieldwardLogo";
 import { openPreviewRequestModal } from "@/components/studio/PreviewRequestModal";
+import { STUDIO_EMAIL } from "@/lib/brand";
 
 const NAV_LINKS = [
   { label: "Trades", href: "#trades" },
@@ -106,7 +107,7 @@ export function FieldwardHeader() {
             {!scrolled ? (
               <>
                 <a
-                  href="mailto:okoli.emeka11@gmail.com"
+                  href={`mailto:${STUDIO_EMAIL}`}
                   className="hidden md:inline-flex items-center whitespace-nowrap text-[14px] font-medium text-white/90 hover:text-white transition-colors min-h-[44px] px-1"
                 >
                   Email Us
@@ -196,11 +197,11 @@ export function FieldwardHeader() {
                       </a>
                     ))}
                     <a
-                      href="mailto:okoli.emeka11@gmail.com"
+                      href={`mailto:${STUDIO_EMAIL}`}
                       onClick={() => setMenuOpen(false)}
                       className="border-b border-white/10 py-4 text-[16px] font-medium text-white/75 hover:text-white transition-colors"
                     >
-                      okoli.emeka11@gmail.com
+                      {STUDIO_EMAIL}
                     </a>
                   </nav>
                 </div>

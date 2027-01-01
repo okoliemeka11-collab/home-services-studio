@@ -1132,6 +1132,10 @@ check("Generated drip-queue.json, generated-prospects.json, hunter CSV & contact
     assert.ok(slugSet.has(lead.slug), `drip lead ${lead.slug} missing from generated-prospects.json`);
     assert.equal(lead.preview_url, `https://getfieldward.com/preview/${lead.slug}`);
     assert.ok(!/https?:\/\/|www\./i.test(lead.touch_1), `URL found in Touch 1 for ${lead.slug}`);
+    assert.ok(
+      lead.touch_1.includes('Reply "stop"'),
+      `Missing CAN-SPAM opt-out line in Touch 1 for ${lead.slug}`
+    );
     for (const key of ["touch_1", "touch_2", "touch_3", "touch_4"]) {
       const txt = lead[key];
       assert.ok(txt && txt.length > 20, `Empty ${key} for ${lead.slug}`);
@@ -1282,6 +1286,34 @@ check("Studio autopilot selectDailySocialBatch and formatSocialDigestHtml work c
   assert.ok(html.includes("https://m.me/tierone"));
   assert.ok(html.includes("Tier One Plumbing"));
   assert.ok(!html.includes("\u2014"));
+});
+
+check("Studio autopilot handles site_telemetry preview_view alert with deduplication", () => {
+  const seen = [];
+  const sent = [];
+  const store = {
+    getProcessedEvents: () => seen,
+    markProcessedEvents: (keys) => seen.push(...keys),
+  };
+  const payload = {
+    event_type: "site_telemetry",
+    telemetry_event: "preview_view",
+    slug: "patriot-ac-and-heating",
+    business_name: "Patriot AC & Heating",
+    is_demo: false,
+    path: "/preview/patriot-ac-and-heating",
+  };
+  const r1 = ap.handleWebhookEvent(payload, store, testCfg, (to, subj, body) => {
+    sent.push({ to, subj, body });
+  });
+  const r2 = ap.handleWebhookEvent(payload, store, testCfg, (to, subj, body) => {
+    sent.push({ to, subj, body });
+  });
+  assert.equal(r1.ok, true);
+  assert.equal(r1.duplicate, false);
+  assert.equal(r2.duplicate, true);
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].subj, /HOT: Patriot AC & Heating/);
 });
 
 console.log(`\nTotal passed: ${passed}\n`);

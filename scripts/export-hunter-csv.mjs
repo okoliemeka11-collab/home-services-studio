@@ -449,6 +449,12 @@ const CONTROL_OPENERS = [
   (co) => `Looked at ${co} on my phone just now and spotted an issue.`,
 ];
 
+export function buildCanSpamFooter() {
+  const addr = String(process.env.BUSINESS_POSTAL_ADDRESS || "").trim();
+  const orgLine = addr ? `Fieldward | ${addr}` : "Fieldward | United Kingdom";
+  return `\n\nPS - Reply "stop" anytime and I will remove you immediately.\n${orgLine}`;
+}
+
 export function buildControlCopy(p, idx, campaignType = "owner_direct") {
   const firstName = inferFirstName(p.notes, p.business_name);
   const co = cleanCompany(p.business_name);
@@ -467,7 +473,7 @@ ${opener} Right now, ${bug}. That tends to make ${city} callers bounce.
 
 ${ask}
 
-Emeka`;
+Emeka${buildCanSpamFooter()}`;
 
   const subjects = [
     `quick thing on ${co} mobile site`,
@@ -500,7 +506,7 @@ Tried checking ${co} on my phone earlier. Right now, ${bug}.
 
 ${ask}
 
-Emeka`;
+Emeka${buildCanSpamFooter()}`;
 
   const subjects = [
     `quick question about ${co} site`,
@@ -519,7 +525,7 @@ export function lintHumanCopy(slug, variant, subject, body, opts = {}) {
   const issues = [];
   const allowUrl = Boolean(opts.allowUrl);
   const minWords = opts.minWords ?? 24;
-  const maxWords = opts.maxWords ?? 85;
+  const maxWords = opts.maxWords ?? 110;
   const words = body.trim().split(/\s+/).length;
 
   if (words < minWords || words > maxWords) issues.push(`words=${words}`);

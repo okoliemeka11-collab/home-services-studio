@@ -22,7 +22,7 @@ const TIERS: PricingTier[] = [
   {
     id: "essential",
     name: "Essential",
-    badge: "Founding Rate · 5/mo",
+    badge: "First 5 Partners Only",
     subtitle:
       "For solo trucks and 1-3 crew shops replacing a slow or outdated site.",
     strikePrice: "$695",

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Globe } from "lucide-react";
 import { FieldwardLogo } from "./FieldwardLogo";
 import { openPreviewRequestModal } from "@/components/studio/PreviewRequestModal";
+import { STUDIO_EMAIL } from "@/lib/brand";
 
 const FOOTER_COLUMNS = [
   {
@@ -45,7 +46,7 @@ const FOOTER_COLUMNS = [
   {
     heading: "Company",
     links: [
-      { label: "okoli.emeka11@gmail.com", href: "mailto:okoli.emeka11@gmail.com" },
+      { label: STUDIO_EMAIL, href: `mailto:${STUDIO_EMAIL}` },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
     ],
@@ -163,7 +164,7 @@ export function FieldwardFooter() {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-[12.5px] text-white/50">
-          <p>© 2026 Fieldward. All rights reserved.</p>
+          <p>© 2027 Fieldward. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
             <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy Policy

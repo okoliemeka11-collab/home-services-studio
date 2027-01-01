@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, ExternalLink, X } from "lucide-react";
-
-const STUDIO_EMAIL = "okoli.emeka11@gmail.com";
+import { STUDIO_EMAIL } from "@/lib/brand";
 
 export function openPreviewRequestModal(detail?: {
   trade?: string;
@@ -223,49 +222,49 @@ export function PreviewRequestModal() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-[560px] max-h-[92vh] overflow-y-auto bg-white text-[#1B1714] border border-black/15 shadow-[0_32px_90px_rgba(0,0,0,0.4)] p-6 sm:p-10"
+        className="relative w-full max-w-[560px] max-h-[92vh] overflow-y-auto rounded-2xl bg-white text-[#0E1116] border border-[#E4E2DC] shadow-[0_32px_90px_rgba(14,17,22,0.32)] p-6 sm:p-10"
       >
         <button
           ref={closeBtnRef}
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close preview request modal"
-          className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center border border-black/15 text-[#1B1714] hover:bg-[#1B1714] hover:text-white transition-colors cursor-pointer"
+          className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E2DC] text-[#0E1116] hover:bg-[#0E1116] hover:text-white transition-colors cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
 
         {submitted ? (
           <div className="pt-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#B86B35]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2546F0]">
               {deliveryStatus === "sent"
                 ? "Request Sent"
                 : "Preview Brief Ready"}
             </p>
             <h2
               id="preview-request-title"
-              className="mt-2 font-sans font-bold text-[28px] sm:text-[32px] leading-[1.12] tracking-[-0.025em] text-[#111315] pr-10"
+              className="mt-2 font-sans font-semibold text-[28px] sm:text-[32px] leading-[1.12] tracking-[-0.025em] text-[#0E1116] pr-10"
             >
               {deliveryStatus === "sent"
                 ? "Got it, thanks."
                 : "Ready to send."}
             </h2>
-            <p className="mt-4 text-[14px] leading-[1.6] text-[#635A51]">
+            <p className="mt-4 text-[14px] leading-[1.6] text-[#525866]">
               {deliveryStatus === "sent" ? (
                 <>
                   Your preview request for{" "}
-                  <strong className="text-[#1B1714]">{businessName}</strong>
+                  <strong className="text-[#0E1116]">{businessName}</strong>
                   {tradeCity ? ` (${tradeCity})` : ""} went straight to{" "}
-                  <span className="text-[#1B1714]">{STUDIO_EMAIL}</span>. I&apos;ll
+                  <span className="text-[#0E1116]">{STUDIO_EMAIL}</span>. I&apos;ll
                   reply to{" "}
-                  <strong className="text-[#1B1714]">{email}</strong> within 24
+                  <strong className="text-[#0E1116]">{email}</strong> within 24
                   hours and send a working mockup within 48 hours. All over
                   email, no phone calls.
                 </>
               ) : (
                 <>
                   Your request for{" "}
-                  <strong className="text-[#1B1714]">{businessName}</strong>
+                  <strong className="text-[#0E1116]">{businessName}</strong>
                   {tradeCity ? ` (${tradeCity})` : ""} is ready. Open it in
                   Gmail or copy the text below and I&apos;ll reply within 24
                   hours. All over email, no phone calls.
@@ -273,22 +272,22 @@ export function PreviewRequestModal() {
               )}
             </p>
 
-            <div className="mt-6 border-t border-b border-black/10 py-4 space-y-1.5 text-[13px] font-mono text-[#635A51]">
+            <div className="mt-6 border-t border-b border-[#E4E2DC] py-4 space-y-1.5 text-[13px] font-mono text-[#525866]">
               <p>
-                <span className="text-[#1B1714]">Business:</span> {businessName}
+                <span className="text-[#0E1116]">Business:</span> {businessName}
               </p>
               {tradeCity && (
                 <p>
-                  <span className="text-[#1B1714]">Trade/City:</span> {tradeCity}
+                  <span className="text-[#0E1116]">Trade/City:</span> {tradeCity}
                 </p>
               )}
               {websiteUrl && (
                 <p className="truncate">
-                  <span className="text-[#1B1714]">Site:</span> {websiteUrl}
+                  <span className="text-[#0E1116]">Site:</span> {websiteUrl}
                 </p>
               )}
               <p>
-                <span className="text-[#1B1714]">Email:</span> {email}
+                <span className="text-[#0E1116]">Email:</span> {email}
               </p>
             </div>
 
@@ -297,10 +296,10 @@ export function PreviewRequestModal() {
                 href={gmailComposeHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex flex-1 items-center justify-center gap-2 px-6 py-3.5 text-[13px] font-medium uppercase tracking-[0.08em] transition-colors ${
+                className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[13px] font-semibold transition-colors ${
                   deliveryStatus === "sent"
-                    ? "border border-[#1B1714] text-[#1B1714] hover:bg-[#1B1714] hover:text-white"
-                    : "bg-[#1B1714] text-white hover:bg-[#2B2520]"
+                    ? "border border-[#0E1116] text-[#0E1116] hover:bg-[#0E1116] hover:text-white"
+                    : "bg-[#2546F0] text-white hover:bg-[#1B35C9]"
                 }`}
               >
                 <span>
@@ -313,11 +312,11 @@ export function PreviewRequestModal() {
               <button
                 type="button"
                 onClick={handleCopyBrief}
-                className="inline-flex items-center justify-center gap-2 border border-black/20 px-5 py-3.5 text-[12px] font-mono uppercase tracking-[0.06em] text-[#1B1714] hover:border-black cursor-pointer transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E4E2DC] px-5 py-3.5 text-[12px] font-mono uppercase tracking-[0.06em] text-[#0E1116] hover:border-[#0E1116] cursor-pointer transition-colors"
               >
                 {copiedBrief ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#B86B35]" />
+                    <Check className="h-3.5 w-3.5 text-[#2546F0]" />
                     Copied
                   </>
                 ) : (
@@ -329,7 +328,7 @@ export function PreviewRequestModal() {
               </button>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[12px] font-mono uppercase tracking-[0.08em] text-[#635A51]">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[12px] font-mono uppercase tracking-[0.08em] text-[#525866]">
               <button
                 type="button"
                 onClick={() => {
@@ -340,13 +339,13 @@ export function PreviewRequestModal() {
                   setEmail("");
                   setError("");
                 }}
-                className="underline underline-offset-4 hover:text-[#1B1714] cursor-pointer"
+                className="underline underline-offset-4 hover:text-[#0E1116] cursor-pointer"
               >
                 Send another request
               </button>
               <a
                 href={mailtoHref}
-                className="underline underline-offset-4 hover:text-[#1B1714]"
+                className="underline underline-offset-4 hover:text-[#0E1116]"
               >
                 Open default mail app
               </a>
@@ -354,12 +353,12 @@ export function PreviewRequestModal() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#2546F0]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2546F0]">
               Handled Over Email · No Calls
             </p>
             <h2
               id="preview-request-title"
-              className="mt-2 font-sans font-bold text-[28px] sm:text-[32px] leading-[1.12] tracking-[-0.025em] text-[#0E1116] pr-10"
+              className="mt-2 font-sans font-semibold text-[28px] sm:text-[32px] leading-[1.12] tracking-[-0.025em] text-[#0E1116] pr-10"
             >
               Request Your Free Preview
             </h2>
@@ -373,7 +372,7 @@ export function PreviewRequestModal() {
               <div>
                 <label
                   htmlFor="req-biz"
-                  className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#635A51] mb-1.5"
+                  className="block font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#525866] mb-1.5"
                 >
                   Business Name *
                 </label>
@@ -387,7 +386,7 @@ export function PreviewRequestModal() {
                     if (error) setError("");
                   }}
                   placeholder="e.g., Lone Star Plumbing Co."
-                  className="w-full border border-black/20 px-4 py-3 text-[14px] text-[#1B1714] placeholder:text-[#8E847A] focus:border-[#1B1714] focus:outline-none"
+                  className="w-full rounded-xl border border-[#E4E2DC] px-4 py-3 text-[14px] text-[#0E1116] placeholder:text-[#525866]/65 focus:border-[#2546F0] focus:outline-none"
                 />
               </div>
 
@@ -395,7 +394,7 @@ export function PreviewRequestModal() {
                 <div>
                   <label
                     htmlFor="req-trade"
-                    className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#635A51] mb-1.5"
+                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#525866] mb-1.5"
                   >
                     Trade &amp; City
                   </label>
@@ -405,14 +404,14 @@ export function PreviewRequestModal() {
                     value={tradeCity}
                     onChange={(e) => setTradeCity(e.target.value)}
                     placeholder="e.g., Roofing · Dallas, TX"
-                    className="w-full border border-black/20 px-4 py-3 text-[14px] text-[#1B1714] placeholder:text-[#8E847A] focus:border-[#1B1714] focus:outline-none"
+                    className="w-full rounded-xl border border-[#E4E2DC] px-4 py-3 text-[14px] text-[#0E1116] placeholder:text-[#525866]/65 focus:border-[#2546F0] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="req-email"
-                    className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#635A51] mb-1.5"
+                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#525866] mb-1.5"
                   >
                     Your Email *
                   </label>
@@ -426,7 +425,7 @@ export function PreviewRequestModal() {
                       if (error) setError("");
                     }}
                     placeholder="you@company.com"
-                    className="w-full border border-black/20 px-4 py-3 text-[14px] text-[#1B1714] placeholder:text-[#8E847A] focus:border-[#1B1714] focus:outline-none"
+                    className="w-full rounded-xl border border-[#E4E2DC] px-4 py-3 text-[14px] text-[#0E1116] placeholder:text-[#525866]/65 focus:border-[#2546F0] focus:outline-none"
                   />
                 </div>
               </div>
@@ -434,7 +433,7 @@ export function PreviewRequestModal() {
               <div>
                 <label
                   htmlFor="req-url"
-                  className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#635A51] mb-1.5"
+                  className="block font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#525866] mb-1.5"
                 >
                   Current Website URL (optional)
                 </label>
@@ -444,13 +443,13 @@ export function PreviewRequestModal() {
                   value={websiteUrl}
                   onChange={(e) => setWebsiteUrl(e.target.value)}
                   placeholder="https://yourbusiness.com"
-                  className="w-full border border-black/20 px-4 py-3 text-[14px] text-[#1B1714] placeholder:text-[#8E847A] focus:border-[#1B1714] focus:outline-none"
+                  className="w-full rounded-xl border border-[#E4E2DC] px-4 py-3 text-[14px] text-[#0E1116] placeholder:text-[#525866]/65 focus:border-[#2546F0] focus:outline-none"
                 />
               </div>
             </div>
 
             {error && (
-              <p role="alert" className="mt-3 text-[12px] font-medium text-[#B84A24]">
+              <p role="alert" className="mt-3 text-[12px] font-medium text-[#DC2626]">
                 {error}
               </p>
             )}
@@ -463,12 +462,12 @@ export function PreviewRequestModal() {
               {sending ? "Sending Request..." : "Send Free Preview Request"}
             </button>
 
-            <div className="mt-5 pt-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#635A51]">
+            <div className="mt-5 pt-4 border-t border-[#E4E2DC] flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#525866]">
               <a
                 href={gmailDirectHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#1B1714] underline underline-offset-4 hover:text-[#B86B35]"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#0E1116] underline underline-offset-4 hover:text-[#2546F0]"
               >
                 <span>Open in Gmail</span>
                 <ExternalLink className="h-3 w-3" />
@@ -476,11 +475,11 @@ export function PreviewRequestModal() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#1B1714] underline underline-offset-4 hover:text-[#B86B35] cursor-pointer"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#0E1116] underline underline-offset-4 hover:text-[#2546F0] cursor-pointer"
               >
                 {copiedEmail ? (
                   <>
-                    <Check className="h-3 w-3 text-[#B86B35]" />
+                    <Check className="h-3 w-3 text-[#2546F0]" />
                     Copied
                   </>
                 ) : (
