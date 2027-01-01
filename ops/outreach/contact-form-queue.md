@@ -1,6 +1,6 @@
 # Weekly Top-10 High-Urgency Contact-Form Queue (£0/mo Warmup Bridge)
 
-Generated: `2027-01-01` · Target time: **<10 min/week** while your 3 outreach Gmail accounts warm up.
+Generated: `2027-01-01` · Target time: **<10 min/week** while your outreach Gmail accounts ramp up.
 
 Why these convert fast: **5% to 15%+ reply rate** with zero email-domain warmup needed, because owners read contact-form alerts like customer leads.
 
@@ -92,24 +92,24 @@ Hi R & R Plumbing & Heating team, checked your site on my phone today and spotte
 Emeka
 ```
 
-## 9. Woodson Plumbing (Clearwater, FL) · HIGH: NO EMAIL / SOCIAL + FORM
+## 9. Blue Dragon Plumbing (Austin, TX) · HIGH: CONTACT FORM
+- **Website:** http://www.bluedragonplumbing.com/
+- **Detected Flaw:** none of the phone numbers on your mobile homepage are tap-to-call
+- **Instant Live Preview:** https://getfieldward.com/preview/blue-dragon-plumbing-llc-austin
+- **Copy-Paste Message:**
+```text
+Hi Blue Dragon Plumbing team, checked your site on my phone today and spotted that none of the phone numbers on your mobile homepage are tap-to-call. That tends to cost local calls. I put together a quick cleaner mobile preview if you want to take a look. Reply here with the best email and I'll send it over.
+
+Emeka
+```
+
+## 10. Woodson Plumbing (Clearwater, FL) · HIGH: NO EMAIL / SOCIAL + FORM
 - **Website:** https://woodsonplumbing.com/
 - **Detected Flaw:** the main button on mobile reads "CAII NOW" and the phone links split apart
 - **Instant Live Preview:** https://getfieldward.com/preview/woodson-plumbing-clearwater
 - **Copy-Paste Message:**
 ```text
 Hi James, checked your site on my phone today and spotted that the main button on mobile reads "CAII NOW" and the phone links split apart. That tends to cost local calls. I put together a quick cleaner mobile preview if you want to take a look. Reply here with the best email and I'll send it over.
-
-Emeka
-```
-
-## 10. Passion Plumbing (Dallas, TX) · HIGH: NO EMAIL / SOCIAL + FORM
-- **Website:** https://passionplumbing.com/
-- **Detected Flaw:** a dark box and sideways scroll hide the top screen of your site on phones
-- **Instant Live Preview:** https://getfieldward.com/preview/passion-plumbing
-- **Copy-Paste Message:**
-```text
-Hi Passion Plumbing team, checked your site on my phone today and spotted that a dark box and sideways scroll hide the top screen of your site on phones. That tends to cost local calls. I put together a quick cleaner mobile preview if you want to take a look. Reply here with the best email and I'll send it over.
 
 Emeka
 ```

@@ -13,8 +13,12 @@ import {
   parseArgs,
   parseCsv,
   rootDomain,
-  csvEscape,
 } from "./export-hunter-csv.mjs";
+import {
+  auditPendingLeads,
+  stripUtmParams,
+  writeProspectsCsv,
+} from "./audit-pending-leads.mjs";
 
 const ROOT = process.cwd();
 const PROSPECTS_CSV = path.join(ROOT, "ops", "prospects.csv");
@@ -24,16 +28,44 @@ const CONTACT_FORM_MD = path.join(ROOT, "ops", "outreach", "contact-form-queue.m
 const VERIFIED_CACHE_JSON = path.join(ROOT, "ops", "outreach", "verified-cache.json");
 
 const BASE_PREVIEW_HOST = "https://getfieldward.com";
-const SENDER_SLOTS = [1, 2, 3];
+
+const WEEKLY_METROS = [
+  "Jacksonville, FL",
+  "San Antonio, TX",
+  "Columbus, OH",
+  "Indianapolis, IN",
+  "Kansas City, MO",
+  "Phoenix, AZ",
+  "Denver, CO",
+  "Atlanta, GA",
+  "Las Vegas, NV",
+  "Salt Lake City, UT",
+  "Houston, TX",
+  "Dallas, TX",
+  "Tampa, FL",
+  "Orlando, FL",
+  "Charlotte, NC",
+  "Raleigh, NC",
+  "Nashville, TN",
+  "Austin, TX",
+];
+
+const WEEKLY_TRADES = ["plumbing", "hvac", "roofing"];
 
 const FRANCHISE_BLOCKLIST = [
   "rotorooter",
+  "rooterman",
   "ars.com",
   "serviceexperts",
   "mrrooter",
   "benjaminfranklinplumbing",
   "onehourheatandair",
   "mistersparky",
+  "radiantplumbing",
+  "stansac",
+  "wrenchgroup",
+  "horizonservices",
+  "abchomeandcommercial",
   "angieslist",
   "angi.com",
   "yelp.com",
@@ -49,9 +81,11 @@ const CITY_AREA_CODES = {
   "St. Petersburg": "727",
   Clearwater: "727",
   Orlando: "407",
+  Jacksonville: "904",
   Dallas: "214",
   "Dallas-Fort Worth": "214",
   "Fort Worth": "817",
+  Houston: "713",
   Austin: "512",
   "San Antonio": "210",
   Bedford: "817",
@@ -61,11 +95,36 @@ const CITY_AREA_CODES = {
   Charlotte: "704",
   Raleigh: "919",
   Cary: "919",
+  Phoenix: "602",
+  Denver: "303",
+  Atlanta: "404",
+  Columbus: "614",
+  Indianapolis: "317",
+  "Kansas City": "816",
+  "Las Vegas": "702",
+  "Salt Lake City": "801",
 };
+
+function getIsoWeekNumber(date = new Date()) {
+  const d = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+}
+
+function parseActiveSlots(rawArg) {
+  const raw = String(rawArg || process.env.ACTIVE_SENDER_SLOTS || "1,2");
+  const parsed = raw
+    .split(",")
+    .map((s) => parseInt(s.trim(), 10))
+    .filter((n) => Number.isInteger(n) && n >= 1 && n <= 9);
+  return parsed.length > 0 ? Array.from(new Set(parsed)) : [1, 2];
+}
 
 function readJsonSafe(filePath, fallback) {
   try {
-    return JSON.parse(fs.readFileSync(filePath, "utf8"));
+    return JSON.parse(fs.readFileSync(filePath, "utf8").replace(/^\uFEFF/, ""));
   } catch {
     return fallback;
   }
@@ -82,7 +141,6 @@ function makeShortBrand(businessName) {
 
 function extractPhone(row) {
   const combined = `${row.mobile_flaw || ""} ${row.notes || ""}`;
-  // Avoid wrong/fake dial targets listed in flaw descriptions when a displayed number is mentioned
   const preferred = combined.match(/displayed\s*(\(\d{3}\)\s*\d{3}-\d{4})/i);
   if (preferred) {
     const p = preferred[1];
@@ -134,7 +192,7 @@ function extractYearsLabel(row) {
   if (yrs) return `${yrs[1].replace(/\+$/, "")}+ Years`;
   const since = notes.match(/\bsince\s+(19\d{2}|20[0-2]\d)\b/i);
   if (since) {
-    const diff = Math.max(5, 2026 - Number(since[1]));
+    const diff = Math.max(5, 2027 - Number(since[1]));
     return `${diff}+ Years`;
   }
   return "Local Team";
@@ -177,7 +235,7 @@ function slugify(str) {
     .slice(0, 48);
 }
 
-// ---------- Stage 1: Optional £0/mo Free-API Lead Sourcing (Serper Google Ads + Apify Free Maps) ----------
+// ---------- Stage 1: Free-API Lead Sourcing (Serper Google Ads + Apify Free Maps) ----------
 
 async function fetchActiveGoogleAdsDomains(serperKey, trade, city) {
   const adsDomains = new Set();
@@ -227,14 +285,15 @@ async function fetchApifyMapsLeads(apifyToken, trade, city, maxLeads) {
     const items = await res.json();
     if (!Array.isArray(items)) return [];
     const filtered = items.filter((item) => {
-      const web = String(item.website || "").toLowerCase();
+      const web = stripUtmParams(item.website || "").toLowerCase();
       if (!web || !web.startsWith("http")) return false;
       if (FRANCHISE_BLOCKLIST.some((b) => web.includes(b))) return false;
       const reviews = Number(item.reviewsCount || 0);
       const stars = Number(item.totalScore || 0);
-      return reviews >= 20 && stars >= 4.3;
+      // Keep independent owner-operated shops (skip mega PE roll-ups >1,200 reviews)
+      return reviews >= 20 && reviews <= 1200 && stars >= 4.2;
     });
-    console.log(`  [Apify] Retrieved ${filtered.length} qualified independent shops for "${trade} in ${city}"`);
+    console.log(`  [Apify] Retrieved ${filtered.length} independent shops (20-1200 reviews) for "${trade} in ${city}"`);
     return filtered;
   } catch (err) {
     console.warn(`  [Apify] Skipped: ${err.message}`);
@@ -242,14 +301,14 @@ async function fetchApifyMapsLeads(apifyToken, trade, city, maxLeads) {
   }
 }
 
-// ---------- Stage 2: Optional Reoon Free API Email Verification (20/day free refill) ----------
+// ---------- Stage 2: Reoon Free API Email Verification (20/day free refill) ----------
 
 async function verifyEmailsWithReoon(reoonKey, emails, offline) {
   const cache = readJsonSafe(VERIFIED_CACHE_JSON, {});
   if (offline || !reoonKey) return cache;
 
   let checksDone = 0;
-  const maxChecks = 18; // safely inside Reoon's 20/day permanent free daily allowance
+  const maxChecks = 18;
   for (const rawEmail of emails) {
     const email = String(rawEmail || "").trim().toLowerCase();
     if (!email || !email.includes("@")) continue;
@@ -274,7 +333,7 @@ async function verifyEmailsWithReoon(reoonKey, emails, offline) {
   return cache;
 }
 
-// ---------- Stage 3: Optional Gemini 3.5 Flash-Lite One-Sentence Bug Polisher ----------
+// ---------- Stage 3: Optional Gemini 3.5 Flash-Lite Bug Polisher ----------
 
 async function polishBugWithGemini(geminiKey, company, rawFlaw, fallbackBug) {
   if (!geminiKey) return fallbackBug;
@@ -344,9 +403,11 @@ Emeka`;
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const offline = Boolean(args.offline);
-  const cityArg = String(args.city || "Tampa, FL");
-  const tradeArg = String(args.trade || "plumbing");
+  const weekNum = getIsoWeekNumber();
+  const cityArg = String(args.city || WEEKLY_METROS[weekNum % WEEKLY_METROS.length]);
+  const tradeArg = String(args.trade || WEEKLY_TRADES[weekNum % WEEKLY_TRADES.length]);
   const maxLeads = Math.min(25, Math.max(5, Number(args["max-leads"] || 20)));
+  const activeSlots = parseActiveSlots(args.slots);
 
   const serperKey = offline ? "" : process.env.SERPER_API_KEY || "";
   const apifyToken = offline ? "" : process.env.APIFY_TOKEN || "";
@@ -354,14 +415,14 @@ async function main() {
   const geminiKey = offline ? "" : process.env.GEMINI_API_KEY || "";
 
   console.log(
-    `\n=== Fieldward £0/mo Outreach Pipeline (${offline ? "OFFLINE" : "CLOUD"}) ===`
+    `\n=== Fieldward £0/mo Outreach Pipeline (${offline ? "OFFLINE" : "CLOUD"} | ${tradeArg} · ${cityArg} | slots=${activeSlots.join(",")}) ===`
   );
 
-  // Read existing prospects CSV
   const prospects = parseCsv(fs.readFileSync(PROSPECTS_CSV, "utf8"));
   const existingDomains = new Set(prospects.map((p) => rootDomain(p.current_url)).filter(Boolean));
+  let csvDirty = false;
 
-  // Optional Stage 1: Free API Discovery (Serper Google Ads + Apify Maps)
+  // Stage 1A: Free API Discovery (Serper Google Ads + Apify Maps)
   let activeAdsDomains = new Set();
   if (!offline && serperKey) {
     activeAdsDomains = await fetchActiveGoogleAdsDomains(serperKey, tradeArg, cityArg);
@@ -369,21 +430,20 @@ async function main() {
   if (!offline && apifyToken) {
     const [cityPart, statePart] = cityArg.split(",").map((s) => s.trim());
     const foundPlaces = await fetchApifyMapsLeads(apifyToken, tradeArg, cityArg, maxLeads);
-    const csvHeaders = Object.keys(prospects[0] || {});
-    const appendedLines = [];
     for (const place of foundPlaces) {
-      const dom = rootDomain(place.website);
+      const cleanUrl = stripUtmParams(place.website);
+      const dom = rootDomain(cleanUrl);
       if (!dom || existingDomains.has(dom)) continue;
       existingDomains.add(dom);
       const slug = slugify(`${place.title}-${cityPart}`);
       const isAdSpender = activeAdsDomains.has(dom);
-      const newRow = {
+      prospects.push({
         slug,
         business_name: place.title,
         trade: normalizeTrade(tradeArg),
         city: cityPart || "Local",
         state: statePart || "US",
-        current_url: place.website,
+        current_url: cleanUrl,
         mobile_flaw: "Pending live 390x844 mobile audit",
         contact_email: "",
         fb_ig_url: "",
@@ -393,19 +453,31 @@ async function main() {
         sent_date: "",
         followup_date: "",
         notes: `${place.totalScore || 4.8} stars / ${place.reviewsCount || 0} Google reviews${isAdSpender ? "; active Google Ads spender" : ""}`,
-      };
-      prospects.push(newRow);
-      appendedLines.push(csvHeaders.map((h) => csvEscape(newRow[h] || "")).join(","));
-    }
-    if (appendedLines.length > 0) {
-      fs.appendFileSync(PROSPECTS_CSV, `\n${appendedLines.join("\n")}\n`, "utf8");
-      console.log(`  [CSV] Appended ${appendedLines.length} new Maps leads to ops/prospects.csv`);
+      });
+      csvDirty = true;
     }
   }
 
-  // Stage 2: Build DynamicPreviewProfile[] for EVERY non-demo row in prospects.csv
+  // Stage 1B: Automated Headless 390x844 Mobile Audit + /contact Email Scraper
+  if (!offline) {
+    const auditStats = await auditPendingLeads(prospects, { maxPerRun: 12 });
+    if (auditStats.auditedCount > 0) csvDirty = true;
+  }
+
+  if (csvDirty) {
+    writeProspectsCsv(prospects, PROSPECTS_CSV);
+    console.log(`  [CSV] Saved updated ${PROSPECTS_CSV}`);
+  }
+
+  // Stage 2: Build DynamicPreviewProfile[] for every non-skipped, non-demo row
   const dynamicProfiles = prospects
-    .filter((p) => p.slug && !p.slug.startsWith("demo-") && p.status !== "demo")
+    .filter(
+      (p) =>
+        p.slug &&
+        !p.slug.startsWith("demo-") &&
+        p.status !== "demo" &&
+        !String(p.status || "").startsWith("skipped_")
+    )
     .map(buildDynamicProfile);
 
   fs.mkdirSync(path.dirname(GENERATED_PROSPECTS_JSON), { recursive: true });
@@ -415,7 +487,7 @@ async function main() {
     "utf8"
   );
 
-  // Stage 3: Verify queued emails via Reoon Free API (if configured)
+  // Stage 3: Verify queued emails via Reoon Free API
   const queuedCandidates = prospects.filter(
     (p) =>
       (p.status === "draft_staged" || p.status === "ready_email") &&
@@ -429,7 +501,18 @@ async function main() {
     offline
   );
 
-  // Stage 4: Build clean drip-queue.json assigned round-robin across SENDER_SLOT 1/2/3
+  // Stage 4: Build clean drip-queue.json preserving existing active sender_slot assignments
+  // (prevents duplicate Touch 1 sends if a lead already started in Slot 1 or Slot 2!)
+  const prevQueue = readJsonSafe(DRIP_QUEUE_JSON, { leads: [] });
+  const prevSlotBySlug = new Map();
+  for (const prev of prevQueue.leads || []) {
+    if (prev && prev.slug && activeSlots.includes(Number(prev.sender_slot))) {
+      prevSlotBySlug.set(prev.slug, Number(prev.sender_slot));
+    }
+  }
+  const slotLoad = {};
+  for (const s of activeSlots) slotLoad[s] = 0;
+
   const seenEmails = new Set();
   const seenDomains = new Set();
   const dripLeads = [];
@@ -481,9 +564,19 @@ async function main() {
     const isAdSpender =
       activeAdsDomains.has(dom) || /google ads|lsa|ad spender/i.test(p.notes || "");
 
+    let assignedSlot = prevSlotBySlug.get(p.slug);
+    if (!assignedSlot) {
+      // Pick the least-loaded active slot for brand-new or retired-slot leads
+      assignedSlot = activeSlots[0];
+      for (const s of activeSlots) {
+        if (slotLoad[s] < slotLoad[assignedSlot]) assignedSlot = s;
+      }
+    }
+    slotLoad[assignedSlot] = (slotLoad[assignedSlot] || 0) + 1;
+
     dripLeads.push({
       slug: p.slug,
-      sender_slot: SENDER_SLOTS[dripLeads.length % SENDER_SLOTS.length],
+      sender_slot: assignedSlot,
       email: p.contact_email.trim(),
       first_name: baseCopy.firstName,
       company: co,
@@ -508,21 +601,23 @@ async function main() {
     throw new Error(`Aborted: ${lintFailures} Anti-AI / grammar lint failures in drip-queue.`);
   }
 
+  const slotCounts = { 1: 0, 2: 0, 3: 0 };
+  for (const l of dripLeads) {
+    slotCounts[l.sender_slot] = (slotCounts[l.sender_slot] || 0) + 1;
+  }
+
   const dripPayload = {
     generated_at: new Date().toISOString(),
+    active_slots: activeSlots,
     total_leads: dripLeads.length,
-    slot_counts: {
-      1: dripLeads.filter((l) => l.sender_slot === 1).length,
-      2: dripLeads.filter((l) => l.sender_slot === 2).length,
-      3: dripLeads.filter((l) => l.sender_slot === 3).length,
-    },
+    slot_counts: slotCounts,
     leads: dripLeads,
   };
 
   fs.mkdirSync(path.dirname(DRIP_QUEUE_JSON), { recursive: true });
   fs.writeFileSync(DRIP_QUEUE_JSON, `${JSON.stringify(dripPayload, null, 2)}\n`, "utf8");
 
-  // Stage 5: Build Top-10 High-Urgency Contact-Form Queue (Days 1-14 warmup bridge)
+  // Stage 5: Build Top-10 High-Urgency Contact-Form Queue
   const formCandidates = prospects
     .filter(
       (p) =>
@@ -531,7 +626,7 @@ async function main() {
     )
     .sort((a, b) => {
       const score = (r) => {
-        if (/HTTP\s*500|WordPress critical error/i.test(r.mobile_flaw || "")) return 100;
+        if (/HTTP\s*500|WordPress critical error|broken error page/i.test(r.mobile_flaw || "")) return 100;
         if (r.status === "ready_form") return 60;
         if (/high severity/i.test(r.notes || "")) return 40;
         return 20;
@@ -543,7 +638,7 @@ async function main() {
   const mdLines = [
     "# Weekly Top-10 High-Urgency Contact-Form Queue (£0/mo Warmup Bridge)",
     "",
-    `Generated: \`${new Date().toISOString().slice(0, 10)}\` · Target time: **<10 min/week** while your 3 outreach Gmail accounts warm up.`,
+    `Generated: \`${new Date().toISOString().slice(0, 10)}\` · Target time: **<10 min/week** while your outreach Gmail accounts ramp up.`,
     "",
     "Why these convert fast: **5% to 15%+ reply rate** with zero email-domain warmup needed, because owners read contact-form alerts like customer leads.",
     "",
@@ -552,7 +647,7 @@ async function main() {
   formCandidates.forEach((row, idx) => {
     const msg = buildContactFormMessage(row);
     const previewUrl = `${BASE_PREVIEW_HOST}/preview/${row.slug}`;
-    const urgency = /HTTP\s*500|critical error/i.test(row.mobile_flaw || "")
+    const urgency = /HTTP\s*500|critical error|broken error page/i.test(row.mobile_flaw || "")
       ? "CRITICAL: LIVE CRASH"
       : row.status === "ready_form"
         ? "HIGH: CONTACT FORM"
@@ -573,7 +668,7 @@ async function main() {
   fs.mkdirSync(path.dirname(CONTACT_FORM_MD), { recursive: true });
   fs.writeFileSync(CONTACT_FORM_MD, `${mdLines.join("\n")}\n`, "utf8");
 
-  // Stage 6: Regenerate clean hunter-batch-02.csv using repaired export-hunter-csv.mjs
+  // Stage 6: Regenerate clean hunter-batch-02.csv
   execFileSync(process.execPath, [path.join(ROOT, "scripts", "export-hunter-csv.mjs")], {
     stdio: "inherit",
   });
@@ -581,7 +676,7 @@ async function main() {
   console.log("Pipeline summary:");
   console.log(`  generated-prospects.json : ${dynamicProfiles.length} profiles`);
   console.log(
-    `  drip-queue.json          : ${dripLeads.length} leads (Slot 1: ${dripPayload.slot_counts[1]}, Slot 2: ${dripPayload.slot_counts[2]}, Slot 3: ${dripPayload.slot_counts[3]})`
+    `  drip-queue.json          : ${dripLeads.length} leads (active slots ${activeSlots.join(",")}: ${JSON.stringify(slotCounts)})`
   );
   console.log(`  contact-form-queue.md    : ${formCandidates.length} urgent leads`);
   console.log("  Lint status              : PASS (0 em dashes, 0 clichés, 0 dev jargon, 0 truncations)\n");

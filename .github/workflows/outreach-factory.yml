@@ -2,17 +2,17 @@ name: Fieldward Zero-Budget Outreach Factory
 
 on:
   schedule:
-    - cron: "30 10 * * 0" # Sundays 10:30 UTC
+    - cron: "30 10 * * 0" # Sundays 10:30 UTC (auto-rotates US metro + trade)
   workflow_dispatch:
     inputs:
       city:
-        description: 'Target US metro (e.g. "Tampa, FL")'
+        description: 'Optional US metro override (blank = weekly auto-rotation)'
         required: false
-        default: "Tampa, FL"
+        default: ""
       trade:
-        description: "Trade: plumbing, hvac, or roofing"
+        description: "Optional trade override: plumbing, hvac, or roofing"
         required: false
-        default: "plumbing"
+        default: ""
       max_leads:
         description: "Max Apify Maps leads per run (keep <=25 for $5/mo free tier)"
         required: false
@@ -31,18 +31,28 @@ jobs:
           node-version: "22"
           cache: "npm"
       - run: npm ci
-      - name: Run £0/mo Outreach & Dynamic Preview Pipeline
+      - name: Check headless Chrome binary
+        run: which google-chrome chromium chromium-browser || true
+      - name: Run £0/mo Outreach, Audit & Dynamic Preview Pipeline
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
           REOON_API_KEY: ${{ secrets.REOON_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ACTIVE_SENDER_SLOTS: "1,2"
         run: |
           if [ -z "$APIFY_TOKEN" ] && [ -z "$SERPER_API_KEY" ] && [ -z "$REOON_API_KEY" ] && [ -z "$GEMINI_API_KEY" ]; then
             echo "No optional free API secrets configured yet; running safe --offline rebuild."
             npm run outreach:pipeline -- --offline
           else
-            npm run outreach:pipeline -- --city "${{ github.event.inputs.city || 'Tampa, FL' }}" --trade "${{ github.event.inputs.trade || 'plumbing' }}" --max-leads "${{ github.event.inputs.max_leads || '20' }}"
+            ARGS=(--max-leads "${{ github.event.inputs.max_leads || '20' }}")
+            if [ -n "${{ github.event.inputs.city }}" ]; then
+              ARGS+=(--city "${{ github.event.inputs.city }}")
+            fi
+            if [ -n "${{ github.event.inputs.trade }}" ]; then
+              ARGS+=(--trade "${{ github.event.inputs.trade }}")
+            fi
+            npm run outreach:pipeline -- "${ARGS[@]}"
           fi
       - name: Verify autopilot + queue lint tests
         run: npm run test:autopilot

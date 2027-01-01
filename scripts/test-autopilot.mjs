@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { extractValidEmailsFromHtml, stripUtmParams } from "./audit-pending-leads.mjs";
 
 const root = process.cwd();
 const gsPath = path.join(root, "ops", "automation", "studio-autopilot.gs");
@@ -1102,7 +1103,10 @@ check("Generated drip-queue.json, generated-prospects.json, hunter CSV & contact
     fs.readFileSync(path.join(root, "ops", "outreach", "drip-queue.json"), "utf8")
   );
   assert.ok(dripQueue.leads.length >= 20, "Expected >=20 leads in drip-queue.json");
-  assert.ok(dripQueue.slot_counts[1] > 0 && dripQueue.slot_counts[2] > 0 && dripQueue.slot_counts[3] > 0);
+  assert.ok(
+    dripQueue.slot_counts[1] > 0 && dripQueue.slot_counts[2] > 0 && dripQueue.slot_counts[3] === 0,
+    `Expected all leads routed to active Slots 1 & 2, got ${JSON.stringify(dripQueue.slot_counts)}`
+  );
 
   const jargonRe = /\b(390x844|y=\d+|viewport|H1|CTA|tel:|CORS|attachShadow|mixed-content)\b/i;
   const badTeamRe = /\b(Faith|West|Mad|Military|Harvey|Choice|Graywater|Melo|Bart|Sheffield|Wormley|Tampa|JJM)\s+team\b/i;
@@ -1134,6 +1138,30 @@ check("Generated drip-queue.json, generated-prospects.json, hunter CSV & contact
   assert.ok(!formMd.includes("\u2014"), "Em dash in contact-form-queue.md");
   assert.ok(formMd.includes("double-l-plumbing-service"), "Expected HTTP 500 crash lead in contact-form-queue.md");
   assert.ok(formMd.includes("https://getfieldward.com/preview/"), "Expected live preview URLs in contact-form-queue.md");
+});
+
+check("Auditor email extractor filters junk assets and prefers owner-direct over info@", () => {
+  const html = `
+    <img src="logo@2x.png" />
+    <span>noreply@wixpress.com</span>
+    <span>alerts@sentry.io</span>
+    <a href="mailto:info@joesplumbingtx.com">Email</a>
+    <a href="mailto:joe@joesplumbingtx.com">Owner</a>
+    <span>privacy@joesplumbingtx.com</span>
+  `;
+  const emails = extractValidEmailsFromHtml(html, "joesplumbingtx.com");
+  assert.deepEqual(emails, ["joe@joesplumbingtx.com", "info@joesplumbingtx.com"]);
+});
+
+check("Auditor strips tracking UTM query parameters cleanly", () => {
+  assert.equal(
+    stripUtmParams("https://exampleplumbing.com/contact?utm_source=gbp&utm_medium=organic&ref=1"),
+    "https://exampleplumbing.com/contact?ref=1"
+  );
+  assert.equal(
+    stripUtmParams("https://exampleplumbing.com/?utm_source=gmb&fbclid=abc123"),
+    "https://exampleplumbing.com/"
+  );
 });
 
 console.log(`\nTotal passed: ${passed}\n`);

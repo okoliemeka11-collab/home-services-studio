@@ -14,6 +14,7 @@
     "generate:ig-pack": "node scripts/generate-ig-pack.mjs",
     "export:hunter": "node scripts/export-hunter-csv.mjs",
     "outreach:pipeline": "node scripts/outreach-pipeline.mjs",
+    "outreach:audit": "node scripts/audit-pending-leads.mjs",
     "generate:weekly-content": "node scripts/generate-weekly-content.mjs",
     "test:autopilot": "node scripts/test-autopilot.mjs"
   },

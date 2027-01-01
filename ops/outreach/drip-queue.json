@@ -1,10 +1,14 @@
 {
-  "generated_at": "2027-01-01T13:12:07.737Z",
-  "total_leads": 25,
+  "generated_at": "2027-01-01T13:46:06.672Z",
+  "active_slots": [
+    1,
+    2
+  ],
+  "total_leads": 26,
   "slot_counts": {
-    "1": 9,
-    "2": 8,
-    "3": 8
+    "1": 13,
+    "2": 13,
+    "3": 0
   },
   "leads": [
     {
@@ -51,7 +55,7 @@
     },
     {
       "slug": "tampa-roofing-company",
-      "sender_slot": 3,
+      "sender_slot": 1,
       "email": "tamparoofing@aol.com",
       "first_name": "",
       "company": "Tampa Roofing Company",
@@ -114,7 +118,7 @@
     },
     {
       "slug": "wormley-roofing",
-      "sender_slot": 3,
+      "sender_slot": 2,
       "email": "office@wormleyroofing.com",
       "first_name": "",
       "company": "Wormley Roofing",
@@ -177,7 +181,7 @@
     },
     {
       "slug": "harvey-baker-plumbing-orlando",
-      "sender_slot": 3,
+      "sender_slot": 1,
       "email": "service@harveybakerplumbing.com",
       "first_name": "",
       "company": "Harvey Baker Plumbing",
@@ -240,7 +244,7 @@
     },
     {
       "slug": "son-of-a-plumber-tampa",
-      "sender_slot": 3,
+      "sender_slot": 2,
       "email": "jerry@sonofaplumberinc.com",
       "first_name": "Jerry",
       "company": "Son of a Plumber",
@@ -303,7 +307,7 @@
     },
     {
       "slug": "sheffield-plumbing",
-      "sender_slot": 3,
+      "sender_slot": 1,
       "email": "mary@sheffieldplumbing.com",
       "first_name": "",
       "company": "Sheffield Plumbing",
@@ -366,7 +370,7 @@
     },
     {
       "slug": "ice-hvac-llc",
-      "sender_slot": 3,
+      "sender_slot": 2,
       "email": "Service@ICEHVAC.com",
       "first_name": "Roger",
       "company": "ICE HVAC",
@@ -429,7 +433,7 @@
     },
     {
       "slug": "eagle-roofing-and-contracting",
-      "sender_slot": 3,
+      "sender_slot": 1,
       "email": "info@eagleroofco.com",
       "first_name": "",
       "company": "Eagle Roofing & Contracting",
@@ -492,7 +496,7 @@
     },
     {
       "slug": "mc-1-plumbing",
-      "sender_slot": 3,
+      "sender_slot": 2,
       "email": "MC1Plumbing.csr@gmail.com",
       "first_name": "",
       "company": "MC 1 Plumbing",
@@ -530,6 +534,27 @@
       "touch_1": "Hi there,\n\nI pulled up The Water Boy Plumbing Services on my phone earlier and noticed something quick. Right now, floating badges cover your logo and license number on phones and cut off the Book Service button. That tends to make San Antonio callers bounce.\n\nHappy to send a quick mockup of how I'd clean it up. No pressure if you're already set.\n\nEmeka",
       "touch_2": "Hey there, following up once in case you were out on jobs. The reason I flagged The Water Boy Plumbing Services is that floating badges cover your logo and license number on phones and cut off the Book Service button, and phone visitors searching San Antonio usually tap the next listing in a few seconds. Happy to send over a quick mockup link if you want to see it.\n\nEmeka",
       "touch_3": "Hey there, I already sketched a cleaner mobile version for The Water Boy Plumbing Services showing how the top screen and call button could look on a phone. Want me to drop the link here? Totally fine if you're happy with the current site.\n\nEmeka",
+      "touch_4": "Hey there, no worries at all if updating the website is not on your list right now. I'll leave you to it and won't keep following up. Hope the rest of the month treats you well.\n\nEmeka"
+    },
+    {
+      "slug": "clarke-kent-plumbing-austin",
+      "sender_slot": 2,
+      "email": "dispatch@clarkekentplumbing.com",
+      "first_name": "",
+      "company": "Clarke Kent Plumbing",
+      "trade": "plumbing",
+      "city": "Austin",
+      "state": "TX",
+      "timezone": "America/Chicago",
+      "campaign_type": "gatekeeper",
+      "intent_tier": "high_severity_mobile",
+      "experiment_variant": "challenger",
+      "preview_url": "https://getfieldward.com/preview/clarke-kent-plumbing-austin",
+      "subject": "spotted this on clarke kent plumbing mobile",
+      "custom_bug": "the tall mobile header pushes your main headline and call button down off the first screen",
+      "touch_1": "Hey there,\n\nTried checking Clarke Kent Plumbing on my phone earlier. Right now, the tall mobile header pushes your main headline and call button down off the first screen.\n\nCould you pass this over to whoever handles the site? Happy to send a quick screenshot of what I'm seeing.\n\nEmeka",
+      "touch_2": "Hey there, following up once in case you were out on jobs. The reason I flagged Clarke Kent Plumbing is that the tall mobile header pushes your main headline and call button down off the first screen, and phone visitors searching Austin usually tap the next listing in a few seconds. Happy to send over a quick mockup link if you want to see it.\n\nEmeka",
+      "touch_3": "Hey there, I already sketched a cleaner mobile version for Clarke Kent Plumbing showing how the top screen and call button could look on a phone. Want me to drop the link here? Totally fine if you're happy with the current site.\n\nEmeka",
       "touch_4": "Hey there, no worries at all if updating the website is not on your list right now. I'll leave you to it and won't keep following up. Hope the rest of the month treats you well.\n\nEmeka"
     }
   ]
