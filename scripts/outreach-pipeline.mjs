@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import {
+  buildCanSpamFooter,
   buildChallengerCopy,
   buildControlCopy,
   cleanCompany,
@@ -474,17 +475,18 @@ async function polishBugWithGemini(geminiKey, company, rawFlaw, fallbackBug) {
 
 function buildFollowUpTouches(firstName, co, bug, city) {
   const hi = firstName ? `Hey ${firstName},` : "Hey there,";
+  const footer = buildCanSpamFooter();
   const touch2 = `${hi} following up once in case you were out on jobs. The reason I flagged ${co} is that ${bug}, and phone visitors searching ${city} usually tap the next listing in a few seconds. Happy to send over a quick mockup link if you want to see it.
 
-Emeka`;
+Emeka${footer}`;
 
   const touch3 = `${hi} I already sketched a cleaner mobile version for ${co} showing how the top screen and call button could look on a phone. Want me to drop the link here? Totally fine if you're happy with the current site.
 
-Emeka`;
+Emeka${footer}`;
 
   const touch4 = `${hi} no worries at all if updating the website is not on your list right now. I'll leave you to it and won't keep following up. Hope the rest of the month treats you well.
 
-Emeka`;
+Emeka${footer}`;
 
   return { touch2, touch3, touch4 };
 }

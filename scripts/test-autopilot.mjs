@@ -1139,6 +1139,10 @@ check("Generated drip-queue.json, generated-prospects.json, hunter CSV & contact
     for (const key of ["touch_1", "touch_2", "touch_3", "touch_4"]) {
       const txt = lead[key];
       assert.ok(txt && txt.length > 20, `Empty ${key} for ${lead.slug}`);
+      assert.ok(
+        txt.includes('Reply "stop"'),
+        `Missing CAN-SPAM opt-out line in ${key} for ${lead.slug}`
+      );
       assert.ok(!txt.includes("\u2014"), `Em dash in ${lead.slug} ${key}`);
       assert.ok(!jargonRe.test(txt), `Dev jargon in ${lead.slug} ${key}: ${txt}`);
       assert.ok(!badTeamRe.test(txt), `Mangled greeting in ${lead.slug} ${key}`);
